@@ -127,6 +127,144 @@ export interface ThicknessAnalysis {
   series: Record<string, TreatmentSeries>;
 }
 
+export interface LuminanceDaySeries {
+  date_iso: string;
+  in_paper_window: boolean;
+  raw_mean_bin: Record<string, number | null>;
+  relative_to_s_ctr: Record<string, number | null>;
+}
+
+export interface LuminanceDayHistogram {
+  date_iso: string;
+  source_file: string;
+  bins: number[];
+  groups: Record<
+    string,
+    {
+      missing: boolean;
+      mean_bin: number | null;
+      perc: number[];
+      cumul: number[];
+    }
+  >;
+}
+
+export interface LuminanceAnalysis {
+  generated_at: string;
+  metadata: {
+    zenodo_doi: string;
+    paper_doi: string;
+    total_days: number;
+    date_range: [string, string];
+    paper_window: [string, string];
+    paper_groups: string[];
+    active_groups: string[];
+    caveat: string;
+    formula: string;
+  };
+  groups: Record<string, { label: string; color: string }>;
+  events: { date_iso: string; label: string; kind: string }[];
+  melt_window_summary: Record<
+    string,
+    { mean_rel: number | null; max_rel: number | null; min_rel: number | null }
+  >;
+  dates: string[];
+  daily_series: LuminanceDaySeries[];
+  daily_histograms: Record<string, LuminanceDayHistogram>;
+}
+
+export interface SimbaBuoy {
+  id: string;
+  filename: string;
+  buoy_id: string;
+  area_in_filename: string;
+  readme_start: string | null;
+  readme_end: string | null;
+  note: string;
+  total_steps: number;
+  readme_window_steps: number;
+  depth_spacing_cm: number;
+  nan_count: number;
+  temp_min_c: number;
+  temp_max_c: number;
+  times: string[];
+  in_readme_window: boolean[];
+  depths_cm: number[];
+  z_temp_c: (number | null)[][];
+  ambient_air_c: (number | null)[];
+}
+
+export interface SimbaAnalysis {
+  generated_at: string;
+  metadata: {
+    zenodo_doi: string;
+    paper_doi: string;
+    physical_buoys: number;
+    netcdf_files: number;
+    phase: string;
+    orientation_note: string;
+    discrepancy_note: string;
+    reference_isotherm_c: number;
+    sensitivity_isotherms_c: number[];
+  };
+  buoys: SimbaBuoy[];
+}
+
+export interface SalinitySegment {
+  source_row: number;
+  segment: number;
+  depth_from_cm: number;
+  depth_mid_cm: number;
+  salinity_ppt: number;
+  has_qa_note: boolean;
+}
+
+export interface SalinityCore {
+  core_id: string;
+  date_iso: string;
+  area: string;
+  point: string;
+  treatment_group: string;
+  color: string;
+  num_reices: number;
+  iteration: number;
+  core_length_cm: number | null;
+  max_depth_cm: number;
+  n_segments: number;
+  bulk_mean_ppt: number;
+  top30_mean_ppt: number | null;
+  has_qa_note: boolean;
+  notes: string[];
+  segments: SalinitySegment[];
+}
+
+export interface SalinityDepthBin {
+  depth_from_cm: number;
+  depth_mid_cm: number;
+  mean_ppt: number;
+  std_ppt: number;
+  n: number;
+}
+
+export interface SalinityAnalysis {
+  generated_at: string;
+  metadata: {
+    zenodo_doi: string;
+    paper_doi: string;
+    total_cores: number;
+    total_segments: number;
+    qa_flagged_cores: number;
+    date_range: [string, string];
+    salinity_range_ppt: [number, number];
+    scientific_note: string;
+  };
+  group_profiles: {
+    all: Record<string, SalinityDepthBin[]>;
+    may: Record<string, SalinityDepthBin[]>;
+  };
+  cores: SalinityCore[];
+}
+
 export type Severity = "error" | "warning" | "info";
 
 export interface QAFinding {

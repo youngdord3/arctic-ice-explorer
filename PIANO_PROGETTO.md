@@ -1,7 +1,7 @@
 # Arctic Ice Data Explorer — Piano di Progetto
 
 > Documento di riferimento del progetto. Aggiornalo ogni volta che chiudi una milestone o cambia una decisione.
-> Ultimo aggiornamento: **25 novembre 2026** — M0, M1 e M2 completate (27/27 test `pytest` verdi, Next.js static export pronto).
+> Ultimo aggiornamento: **25 novembre 2026** — M0–M5 completate + Redesign Polar Instrument HUD & MapLibre GL (30/30 test `pytest` verdi, 7 viste statiche Next.js).
 
 ---
 
@@ -297,10 +297,10 @@ arctic-ice-explorer/
 | **M0** | Esame di dataset, documentazione, variabili e licenza | Massima | 2–3 h | ✅ Completata |
 | **M1** | Pipeline Python: caricamento, normalizzazione, QA + `docs/methodology.md` | Massima | 1 weekend | ✅ Completata |
 | **M2** | Thickness Analyzer con riproduzione della Tabella 2 + primo frontend | Massima | 1 weekend | ✅ Completata |
-| **M3** | Luminance Explorer | Alta | 3–5 h | ⏳ Prossima |
-| **M4** | SIMBA Temperature Explorer (fase A) | Alta | 3–5 h | — |
-| **M5** | Salinity Profiler | Media | 3–4 h | — |
-| **M6** | Deploy su Vercel, README tecnico, `methodology.md`, CI | Alta | 3–4 h | — |
+| **M3** | Luminance Explorer (45 giorni + scrubber Worldview + test script originale) | Alta | 3–5 h | ✅ Completata |
+| **M4** | SIMBA Temperature Explorer (fase A: 5 NetCDF heatmap 2D + canale 240) | Alta | 3–5 h | ✅ Completata |
+| **M5** | Salinity Profiler (59 carote verticali + medie per trattamento + QA) + Mappa Cambridge Bay (MapLibre GL) & Polar Instrument HUD | Media | 3–4 h | ✅ Completata |
+| **M6** | Deploy su Vercel, README tecnico, GitHub Actions CI | Alta | 3–4 h | ⏳ Prossima |
 | **M7** | Studio di `RI-ardupilot`, ArduSub, ROS 2, simulazione | Successiva | — | — |
 | **M8** | AI e ottimizzazione delle missioni | Successiva | — | — |
 

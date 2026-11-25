@@ -1,0 +1,6260 @@
+{
+  "generated_at": "2026-11-25T19:17:26+00:00",
+  "metadata": {
+    "zenodo_doi": "10.5281/zenodo.19120738",
+    "paper_doi": "10.1029/2025EF007894",
+    "total_cores": 59,
+    "total_segments": 522,
+    "qa_flagged_cores": 8,
+    "date_range": [
+      "2024-11-29",
+      "2025-05-16"
+    ],
+    "salinity_range_ppt": [
+      0.47,
+      20.74
+    ],
+    "scientific_note": "Unflooded first-year Arctic sea ice typically shows a C-shaped salinity profile (5–7 ppt at top/bottom, 1–4 ppt mid-ice). Artificial flooding introduces brine at the surface (10–20 ppt in the top 20–30 cm); single December floods partially desalinate within ~2 months whereas double-flooded plots retain elevated top salinity."
+  },
+  "group_profiles": {
+    "all": {
+      "Control": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 4.621,
+          "std_ppt": 0.966,
+          "n": 9
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 2.693,
+          "std_ppt": 1.021,
+          "n": 9
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 2.04,
+          "std_ppt": 0.723,
+          "n": 9
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 1.715,
+          "std_ppt": 0.815,
+          "n": 9
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 1.904,
+          "std_ppt": 0.73,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 3.234,
+          "std_ppt": 0.571,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 3.566,
+          "std_ppt": 1.268,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 3.321,
+          "std_ppt": 1.029,
+          "n": 7
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 3.673,
+          "std_ppt": 0.742,
+          "n": 7
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 2.881,
+          "std_ppt": 0.83,
+          "n": 4
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 3.34,
+          "std_ppt": 0.709,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "mean_ppt": 3.453,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 120,
+          "depth_mid_cm": 125,
+          "mean_ppt": 3.463,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 130,
+          "depth_mid_cm": 135,
+          "mean_ppt": 3.6,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 140,
+          "depth_mid_cm": 145,
+          "mean_ppt": 3.506,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 150,
+          "depth_mid_cm": 155,
+          "mean_ppt": 5.774,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-Dec": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 9.806,
+          "std_ppt": 3.807,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 7.436,
+          "std_ppt": 3.861,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 4.581,
+          "std_ppt": 2.454,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 3.339,
+          "std_ppt": 1.762,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 2.374,
+          "std_ppt": 1.089,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.537,
+          "std_ppt": 0.983,
+          "n": 15
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.788,
+          "std_ppt": 1.11,
+          "n": 11
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 3.559,
+          "std_ppt": 1.686,
+          "n": 6
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 3.881,
+          "std_ppt": 0.718,
+          "n": 5
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 3.883,
+          "std_ppt": 0.941,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 4.499,
+          "std_ppt": 0.029,
+          "n": 2
+        }
+      ],
+      "Flood-Jan": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 8.594,
+          "std_ppt": 2.503,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 7.704,
+          "std_ppt": 2.315,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 7.323,
+          "std_ppt": 3.682,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 4.637,
+          "std_ppt": 2.775,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 2.762,
+          "std_ppt": 1.447,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.363,
+          "std_ppt": 1.153,
+          "n": 7
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.234,
+          "std_ppt": 1.23,
+          "n": 7
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 2.822,
+          "std_ppt": 1.117,
+          "n": 7
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 3.135,
+          "std_ppt": 0.399,
+          "n": 4
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 4.097,
+          "std_ppt": 0.554,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 3.413,
+          "std_ppt": 0.917,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "mean_ppt": 3.579,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-DF": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 10.261,
+          "std_ppt": 2.667,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 8.929,
+          "std_ppt": 2.947,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 6.947,
+          "std_ppt": 3.233,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 5.053,
+          "std_ppt": 2.824,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 3.551,
+          "std_ppt": 2.462,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.951,
+          "std_ppt": 1.991,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.652,
+          "std_ppt": 0.809,
+          "n": 11
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 3.006,
+          "std_ppt": 0.714,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 2.844,
+          "std_ppt": 1.43,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 4.046,
+          "std_ppt": 1.968,
+          "n": 6
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 4.245,
+          "std_ppt": 1.23,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "mean_ppt": 2.935,
+          "std_ppt": 0.045,
+          "n": 2
+        }
+      ],
+      "Flood-JF": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 8.914,
+          "std_ppt": 2.993,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 9.282,
+          "std_ppt": 4.426,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 7.586,
+          "std_ppt": 4.238,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 4.493,
+          "std_ppt": 3.074,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 3.441,
+          "std_ppt": 2.277,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.688,
+          "std_ppt": 1.576,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.434,
+          "std_ppt": 1.241,
+          "n": 14
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 2.789,
+          "std_ppt": 0.882,
+          "n": 13
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 3.137,
+          "std_ppt": 0.994,
+          "n": 11
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 3.335,
+          "std_ppt": 1.098,
+          "n": 8
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 3.521,
+          "std_ppt": 0.807,
+          "n": 4
+        }
+      ]
+    },
+    "may": {
+      "Control": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 4.892,
+          "std_ppt": 0.291,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 2.537,
+          "std_ppt": 0.315,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 1.929,
+          "std_ppt": 0.282,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 1.609,
+          "std_ppt": 0.386,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 1.905,
+          "std_ppt": 0.162,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 3.81,
+          "std_ppt": 0.269,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 4.246,
+          "std_ppt": 0.134,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 4.124,
+          "std_ppt": 0.235,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 4.28,
+          "std_ppt": 0.285,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 4.061,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 3.842,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "mean_ppt": 3.453,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 120,
+          "depth_mid_cm": 125,
+          "mean_ppt": 3.463,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 130,
+          "depth_mid_cm": 135,
+          "mean_ppt": 3.6,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 140,
+          "depth_mid_cm": 145,
+          "mean_ppt": 3.506,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 150,
+          "depth_mid_cm": 155,
+          "mean_ppt": 5.774,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-Dec": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 8.926,
+          "std_ppt": 3.34,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 9.593,
+          "std_ppt": 4.241,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 5.657,
+          "std_ppt": 0.022,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 5.674,
+          "std_ppt": 1.882,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 3.529,
+          "std_ppt": 0.901,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.321,
+          "std_ppt": 0.432,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 1.869,
+          "std_ppt": 0.708,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 1.917,
+          "std_ppt": 0.792,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 4.566,
+          "std_ppt": 0.154,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 4.228,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 4.52,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-Jan": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 10.334,
+          "std_ppt": 2.393,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 8.349,
+          "std_ppt": 1.632,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 6.893,
+          "std_ppt": 4.271,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 5.609,
+          "std_ppt": 4.688,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 3.949,
+          "std_ppt": 2.855,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 2.381,
+          "std_ppt": 1.203,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.573,
+          "std_ppt": 0.196,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 2.928,
+          "std_ppt": 1.809,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 2.786,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 4.488,
+          "std_ppt": 0.0,
+          "n": 1
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 4.061,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-DF": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 10.173,
+          "std_ppt": 0.704,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 10.888,
+          "std_ppt": 1.271,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 9.812,
+          "std_ppt": 0.654,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 9.507,
+          "std_ppt": 1.872,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 6.549,
+          "std_ppt": 1.601,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 6.481,
+          "std_ppt": 1.403,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 3.5,
+          "std_ppt": 0.231,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 2.042,
+          "std_ppt": 0.251,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 1.584,
+          "std_ppt": 0.122,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 2.284,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ],
+      "Flood-JF": [
+        {
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "mean_ppt": 12.175,
+          "std_ppt": 0.783,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "mean_ppt": 14.44,
+          "std_ppt": 5.474,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "mean_ppt": 12.881,
+          "std_ppt": 0.173,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "mean_ppt": 8.998,
+          "std_ppt": 2.684,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "mean_ppt": 6.138,
+          "std_ppt": 3.558,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "mean_ppt": 3.866,
+          "std_ppt": 2.671,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "mean_ppt": 2.098,
+          "std_ppt": 1.229,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "mean_ppt": 2.116,
+          "std_ppt": 0.312,
+          "n": 3
+        },
+        {
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "mean_ppt": 2.791,
+          "std_ppt": 1.722,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "mean_ppt": 3.489,
+          "std_ppt": 2.159,
+          "n": 2
+        },
+        {
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "mean_ppt": 2.445,
+          "std_ppt": 0.0,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "cores": [
+    {
+      "core_id": "2024-11-29|C1|Centre",
+      "date_iso": "2024-11-29",
+      "area": "C1",
+      "point": "Centre",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 1,
+      "core_length_cm": 40.0,
+      "max_depth_cm": 40,
+      "n_segments": 4,
+      "bulk_mean_ppt": 2.12,
+      "top30_mean_ppt": 2.49,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 2,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.072,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 3,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.027,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 4,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.379,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 5,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 0.998,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-01|R1|East",
+      "date_iso": "2024-12-01",
+      "area": "R1",
+      "point": "East",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 55.0,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 3.71,
+      "top30_mean_ppt": 5.76,
+      "has_qa_note": true,
+      "notes": [
+        "to be verified"
+      ],
+      "segments": [
+        {
+          "source_row": 6,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 10.914,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 7,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 4.364,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 8,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.016,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 9,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.411,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 10,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.151,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 11,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.434,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-01|R2|East",
+      "date_iso": "2024-12-01",
+      "area": "R2",
+      "point": "East",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 55.0,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 5.56,
+      "top30_mean_ppt": 8.72,
+      "has_qa_note": true,
+      "notes": [
+        "to be verified"
+      ],
+      "segments": [
+        {
+          "source_row": 12,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 13.4,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 13,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.943,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 14,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.81,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 15,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.455,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 16,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.292,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 17,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.453,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-01|R3|East",
+      "date_iso": "2024-12-01",
+      "area": "R3",
+      "point": "East",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 55.0,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 6.31,
+      "top30_mean_ppt": 10.76,
+      "has_qa_note": true,
+      "notes": [
+        "to be verified"
+      ],
+      "segments": [
+        {
+          "source_row": 18,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 14.6,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 19,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 11.38,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 20,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 6.291,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 21,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.413,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 22,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.93,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 23,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.259,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-01|R4|East",
+      "date_iso": "2024-12-01",
+      "area": "R4",
+      "point": "East",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 55.0,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 6.16,
+      "top30_mean_ppt": 9.97,
+      "has_qa_note": true,
+      "notes": [
+        "to be verified"
+      ],
+      "segments": [
+        {
+          "source_row": 24,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 14.6,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 25,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 10.633,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 26,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 4.675,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 27,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.347,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 28,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.145,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 29,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.563,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-06|R1|East",
+      "date_iso": "2024-12-06",
+      "area": "R1",
+      "point": "East",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": null,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 6.41,
+      "top30_mean_ppt": 11.55,
+      "has_qa_note": false,
+      "notes": [
+        "photo"
+      ],
+      "segments": [
+        {
+          "source_row": 30,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 14.0,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 31,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 13.205,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 32,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 7.443,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 33,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.978,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 34,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.818,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 35,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.368,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 36,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.027,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-06|R1|South",
+      "date_iso": "2024-12-06",
+      "area": "R1",
+      "point": "South",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": null,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 3.67,
+      "top30_mean_ppt": 5.37,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 44,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 10.727,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 45,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 3.39,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 46,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.994,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 47,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.628,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 48,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.129,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 49,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.136,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-06|R1|West",
+      "date_iso": "2024-12-06",
+      "area": "R1",
+      "point": "West",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": null,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 6.96,
+      "top30_mean_ppt": 12.43,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 37,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 12.755,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 38,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 14.0,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 39,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 10.539,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 40,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 5.314,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 41,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.38,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 42,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.216,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 43,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.53,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-06|R2|West",
+      "date_iso": "2024-12-06",
+      "area": "R2",
+      "point": "West",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": null,
+      "max_depth_cm": 60,
+      "n_segments": 6,
+      "bulk_mean_ppt": 4.71,
+      "top30_mean_ppt": 7.23,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 50,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 14.9,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 51,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 4.706,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 52,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.08,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 53,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.93,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 54,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.487,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 55,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.168,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-12|C1|Centre",
+      "date_iso": "2024-12-12",
+      "area": "C1",
+      "point": "Centre",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 1,
+      "core_length_cm": 58.0,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 3.48,
+      "top30_mean_ppt": 4.5,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 56,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 5.672,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 57,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.242,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 58,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.594,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 59,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.145,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 60,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.314,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 61,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.348,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 62,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 5.057,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-12|R1|Centre",
+      "date_iso": "2024-12-12",
+      "area": "R1",
+      "point": "Centre",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 79.0,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 6.75,
+      "top30_mean_ppt": 10.69,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 63,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 13.8,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 64,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 11.287,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 65,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 6.995,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 66,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 5.621,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 67,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.495,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 68,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.072,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 69,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.945,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-13|R2|Centre",
+      "date_iso": "2024-12-13",
+      "area": "R2",
+      "point": "Centre",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 77.0,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 5.4,
+      "top30_mean_ppt": 8.51,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 70,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.287,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 71,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.856,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 72,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 5.396,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 73,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.594,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 74,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.009,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 75,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.123,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 76,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.509,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-13|R3|Centre",
+      "date_iso": "2024-12-13",
+      "area": "R3",
+      "point": "Centre",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 76.0,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 8.4,
+      "top30_mean_ppt": 13.33,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 77,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.38,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 78,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 14.9,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 79,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 13.7,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 80,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 6.574,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 81,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 4.903,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 82,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 4.343,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 83,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.019,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2024-12-13|R4|Centre",
+      "date_iso": "2024-12-13",
+      "area": "R4",
+      "point": "Centre",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 1,
+      "core_length_cm": 78.0,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 6.24,
+      "top30_mean_ppt": 9.52,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 84,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.723,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 85,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.656,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 86,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 9.175,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 87,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 7.78,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 88,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.924,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 89,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.027,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 90,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.391,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-15|R1|marker",
+      "date_iso": "2025-01-15",
+      "area": "R1",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 3.48,
+      "top30_mean_ppt": 5.22,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 91,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.839,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 92,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.17,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 93,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.658,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 94,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.016,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 95,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.639,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 96,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.123,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 97,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.506,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 98,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.558,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 99,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.453,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 100,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 2.818,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-15|R2|marker",
+      "date_iso": "2025-01-15",
+      "area": "R2",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 2.77,
+      "top30_mean_ppt": 2.69,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 101,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.135,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 102,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.07,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 103,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.854,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 104,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.314,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 105,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.422,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 106,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.873,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 107,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.821,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 108,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.506,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 109,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.924,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-15|R5|marker",
+      "date_iso": "2025-01-15",
+      "area": "R5",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 0,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 3.58,
+      "top30_mean_ppt": 3.66,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 110,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 5.016,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 111,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 3.4,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 112,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.551,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 113,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.284,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 114,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.551,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 115,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 4.395,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 116,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.706,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 117,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.082,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 118,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.242,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-15|R6|marker",
+      "date_iso": "2025-01-15",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 0,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 2.89,
+      "top30_mean_ppt": 2.51,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 119,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 1.747,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 120,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.498,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 121,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.295,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 122,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.123,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 123,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.658,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 124,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.716,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 125,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.135,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 126,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.977,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 127,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.871,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-18|R5|marker",
+      "date_iso": "2025-01-18",
+      "area": "R5",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 6.42,
+      "top30_mean_ppt": 12.29,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 128,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 12.437,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 129,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 10.821,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 130,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 13.6,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 131,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 7.834,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 132,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.305,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 133,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.15,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 134,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.449,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 135,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.493,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 136,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.653,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-18|R6|marker",
+      "date_iso": "2025-01-18",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 4.66,
+      "top30_mean_ppt": 8.88,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 137,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.885,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 138,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 12.619,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 139,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 4.15,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 140,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.978,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 141,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.595,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 142,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.498,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 143,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.147,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 144,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.983,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 145,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.821,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 146,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.941,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-25|R3|marker",
+      "date_iso": "2025-01-25",
+      "area": "R3",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 5.58,
+      "top30_mean_ppt": 9.35,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 147,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.194,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 148,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.339,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 149,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 7.513,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 150,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 4.488,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 151,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.722,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 152,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.273,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 153,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.498,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-25|R5|marker",
+      "date_iso": "2025-01-25",
+      "area": "R5",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 4.45,
+      "top30_mean_ppt": 8.39,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 154,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 8.026,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 155,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.672,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 156,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 8.467,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 157,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.178,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 158,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.8,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 159,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.227,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 160,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.379,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 161,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.818,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-26|R6|marker",
+      "date_iso": "2025-01-26",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 5.34,
+      "top30_mean_ppt": 8.62,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 162,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.552,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 163,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.394,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 164,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 10.914,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 165,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.273,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 166,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.284,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 167,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 4.343,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 168,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.82,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 169,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.561,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 170,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.499,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 171,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.779,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-28|R4|marker",
+      "date_iso": "2025-01-28",
+      "area": "R4",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 4.4,
+      "top30_mean_ppt": 7.1,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 172,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 12.755,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 173,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.119,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 174,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.432,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 175,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.605,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 176,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.994,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 177,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.327,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 178,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.379,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 179,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.103,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 180,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.915,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 181,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 4.353,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 182,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.426,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-28|R6|+2d",
+      "date_iso": "2025-01-28",
+      "area": "R6",
+      "point": "+2d",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 3.99,
+      "top30_mean_ppt": 6.56,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 194,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.987,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 195,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.723,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 196,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.984,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 197,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.178,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 198,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 5.406,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 199,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.072,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 200,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.924,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 201,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.711,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 202,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 1.357,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 203,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 1.574,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-28|R6|+4d",
+      "date_iso": "2025-01-28",
+      "area": "R6",
+      "point": "+4d",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 5.91,
+      "top30_mean_ppt": 8.86,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 204,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.839,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 205,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.651,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 206,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 11.101,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 207,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 6.554,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 208,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.305,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 209,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.413,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 210,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.519,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-01-28|R6|marker",
+      "date_iso": "2025-01-28",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 2,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 4.24,
+      "top30_mean_ppt": 7.65,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 183,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 10.633,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 184,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.447,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 185,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.884,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 186,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.477,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 187,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.977,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 188,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.93,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 189,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.455,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 190,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.611,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 191,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.484,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 192,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.421,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 193,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 3.358,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-12|C2|marker",
+      "date_iso": "2025-02-12",
+      "area": "C2",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 3.14,
+      "top30_mean_ppt": 3.84,
+      "has_qa_note": false,
+      "notes": [
+        "Cored to bottom of ice stack"
+      ],
+      "segments": [
+        {
+          "source_row": 231,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.079,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 232,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.733,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 233,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.701,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 234,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.188,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 235,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.984,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 236,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.998,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 237,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.737,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 238,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.653,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 239,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.041,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 240,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 2.605,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 241,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 2.839,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-12|R3|marker",
+      "date_iso": "2025-02-12",
+      "area": "R3",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 3.46,
+      "top30_mean_ppt": 5.42,
+      "has_qa_note": false,
+      "notes": [
+        "Not cored to bottom of ice stack"
+      ],
+      "segments": [
+        {
+          "source_row": 211,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.274,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 212,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.15,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 213,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.831,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 214,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.903,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 215,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.768,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 216,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.303,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 217,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.348,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 218,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.21,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 219,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.369,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-12|R7|marker",
+      "date_iso": "2025-02-12",
+      "area": "R7",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 3.97,
+      "top30_mean_ppt": 7.58,
+      "has_qa_note": false,
+      "notes": [
+        "Not cored to bottom of ice stack"
+      ],
+      "segments": [
+        {
+          "source_row": 220,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.684,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 221,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.866,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 222,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 4.176,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 223,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.209,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 224,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.617,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 225,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.053,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 226,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.757,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 227,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.189,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 228,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.569,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 229,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.421,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 230,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.114,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-14|R6|marker",
+      "date_iso": "2025-02-14",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 4.72,
+      "top30_mean_ppt": 7.87,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 242,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 8.271,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 243,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.809,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 244,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 7.542,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 245,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 6.594,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 246,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.818,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 247,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.876,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 248,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.465,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 249,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.357,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-14|R7|marker",
+      "date_iso": "2025-02-14",
+      "area": "R7",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 4.59,
+      "top30_mean_ppt": 9.69,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 250,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 10.435,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 251,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.914,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 252,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 8.73,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 253,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.4,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 254,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.897,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 255,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.172,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 256,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.107,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 257,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.541,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 258,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.506,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 259,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.569,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 260,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.166,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-18|R3|C+10m",
+      "date_iso": "2025-02-18",
+      "area": "R3",
+      "point": "C+10m",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 3.54,
+      "top30_mean_ppt": 5.65,
+      "has_qa_note": false,
+      "notes": [
+        "sequence at increasing distance from pump"
+      ],
+      "segments": [
+        {
+          "source_row": 273,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.493,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 274,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 6.945,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 275,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.506,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 276,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.537,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 277,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.07,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 278,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.725,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 279,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.129,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 280,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.115,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 281,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.548,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 282,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.347,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-18|R3|C+20m",
+      "date_iso": "2025-02-18",
+      "area": "R3",
+      "point": "C+20m",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 120,
+      "n_segments": 12,
+      "bulk_mean_ppt": 3.57,
+      "top30_mean_ppt": 6.55,
+      "has_qa_note": false,
+      "notes": [
+        "sequence at increasing distance from pump"
+      ],
+      "segments": [
+        {
+          "source_row": 283,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.445,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 284,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.274,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 285,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.935,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 286,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.833,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 287,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.357,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 288,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.465,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 289,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.125,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 290,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.305,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 291,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.157,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 292,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.094,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 293,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 2.935,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 294,
+          "segment": 12,
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "salinity_ppt": 2.966,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-18|R3|marker",
+      "date_iso": "2025-02-18",
+      "area": "R3",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 120,
+      "n_segments": 12,
+      "bulk_mean_ppt": 4.95,
+      "top30_mean_ppt": 8.31,
+      "has_qa_note": false,
+      "notes": [
+        "sequence at increasing distance from pump"
+      ],
+      "segments": [
+        {
+          "source_row": 261,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 8.924,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 262,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.73,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 263,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 7.264,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 264,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.516,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 265,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.198,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 266,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.962,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 267,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.22,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 268,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.484,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 269,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.933,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 270,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 7.829,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 271,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 5.376,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 272,
+          "segment": 12,
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "salinity_ppt": 2.903,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-18|R7|marker",
+      "date_iso": "2025-02-18",
+      "area": "R7",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 2.77,
+      "top30_mean_ppt": 2.9,
+      "has_qa_note": true,
+      "notes": [
+        "(now assigned to R7, not R4)",
+        "suspicious for an area re-iced a week before"
+      ],
+      "segments": [
+        {
+          "source_row": 295,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.437,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 296,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.359,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 297,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.897,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 298,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.476,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 299,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.21,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 300,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.516,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 301,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.977,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 302,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.637,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 303,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.38,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-20|R1|marker",
+      "date_iso": "2025-02-20",
+      "area": "R1",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 4.55,
+      "top30_mean_ppt": 4.09,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 335,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 3.873,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 336,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 4.072,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 337,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 4.333,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 338,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 4.623,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 339,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 4.457,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 340,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 4.457,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 341,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.187,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 342,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 6.372,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-20|R2|marker",
+      "date_iso": "2025-02-20",
+      "area": "R2",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 3.85,
+      "top30_mean_ppt": 6.06,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 316,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.694,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 317,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.572,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 318,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.926,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 319,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.005,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 320,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.703,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 321,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.129,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 322,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.252,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 323,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.082,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 324,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.894,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 325,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 4.603,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 326,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.478,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-20|R5|marker",
+      "date_iso": "2025-02-20",
+      "area": "R5",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 5.15,
+      "top30_mean_ppt": 8.7,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 327,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 8.036,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 328,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 8.535,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 329,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 9.522,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 330,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 6.905,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 331,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.115,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 332,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.637,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 333,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.151,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 334,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.292,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-20|R8|marker",
+      "date_iso": "2025-02-20",
+      "area": "R8",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 120,
+      "n_segments": 12,
+      "bulk_mean_ppt": 3.61,
+      "top30_mean_ppt": 6.26,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 304,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 7.74,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 305,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.672,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 306,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 5.376,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 307,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.347,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 308,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.941,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 309,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.368,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 310,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.811,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 311,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.21,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 312,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.86,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 313,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.705,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 314,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 2.765,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 315,
+          "segment": 12,
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "salinity_ppt": 3.579,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-24|C1|marker",
+      "date_iso": "2025-02-24",
+      "area": "C1",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 2.29,
+      "top30_mean_ppt": 2.09,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 343,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 3.347,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 344,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 1.736,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 345,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.194,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 346,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 0.886,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 347,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.227,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 348,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.061,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 349,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.231,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 350,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.903,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 351,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.03,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-24|C2|marker",
+      "date_iso": "2025-02-24",
+      "area": "C2",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 2.74,
+      "top30_mean_ppt": 3.08,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 352,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 3.242,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 353,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.658,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 354,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.326,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 355,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.4,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 356,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.537,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 357,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.722,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 358,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 0.936,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 359,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.346,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 360,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.135,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 361,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 2.123,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-02-24|C3|marker",
+      "date_iso": "2025-02-24",
+      "area": "C3",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 3,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 2.51,
+      "top30_mean_ppt": 2.7,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 362,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.499,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 363,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.231,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 364,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.379,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 365,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 0.987,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 366,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.455,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 367,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.316,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 368,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.828,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 369,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.977,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 370,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.669,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 371,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 2.733,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-03-17|R1|marker",
+      "date_iso": "2025-03-17",
+      "area": "R1",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 4,
+      "core_length_cm": null,
+      "max_depth_cm": 70,
+      "n_segments": 7,
+      "bulk_mean_ppt": 3.35,
+      "top30_mean_ppt": 4.66,
+      "has_qa_note": true,
+      "notes": [
+        "calculated as average (value not measured)",
+        "taken by Brandon, stored outdoors, measured on 10-May-25",
+        "wash 0.473 - 0.488"
+      ],
+      "segments": [
+        {
+          "source_row": 372,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.913,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 373,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 4.717,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 374,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 4.353,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 375,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.852,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 376,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.573,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 377,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.865,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 378,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.151,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-03-17|R3|marker",
+      "date_iso": "2025-03-17",
+      "area": "R3",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 4,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 5.19,
+      "top30_mean_ppt": 6.73,
+      "has_qa_note": false,
+      "notes": [
+        "taken by Brandon, stored outdoors, measured on 10-May-25",
+        "wash 0.505 - 0.573"
+      ],
+      "segments": [
+        {
+          "source_row": 379,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.654,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 380,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 5.17,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 381,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 8.36,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 382,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 7.681,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 383,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 9.05,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 384,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 5.15,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 385,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.062,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 386,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.743,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 387,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 0.665,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 388,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 3.369,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-03-17|R7|marker",
+      "date_iso": "2025-03-17",
+      "area": "R7",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 2,
+      "iteration": 4,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 4.6,
+      "top30_mean_ppt": 9.68,
+      "has_qa_note": false,
+      "notes": [
+        "taken by Brandon, stored outdoors, measured on 10-May-25",
+        "wash 0.524"
+      ],
+      "segments": [
+        {
+          "source_row": 389,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.799,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 390,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.349,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 391,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 9.885,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 392,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 3.642,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 393,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 0.998,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 394,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.444,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 395,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 0.469,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 396,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.338,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 397,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 3.442,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-03-17|R8|marker",
+      "date_iso": "2025-03-17",
+      "area": "R8",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 4,
+      "core_length_cm": null,
+      "max_depth_cm": 50,
+      "n_segments": 5,
+      "bulk_mean_ppt": 4.75,
+      "top30_mean_ppt": 6.65,
+      "has_qa_note": false,
+      "notes": [
+        "taken by Brandon, stored outdoors, measured on 10-May-25",
+        "wash 0.484 - 0.533"
+      ],
+      "segments": [
+        {
+          "source_row": 398,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.825,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 399,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.839,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 400,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 5.283,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 401,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.327,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 402,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.487,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-14|C1|marker",
+      "date_iso": "2025-05-14",
+      "area": "C1",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 3.15,
+      "top30_mean_ppt": 2.81,
+      "has_qa_note": true,
+      "notes": [
+        "snow 11.81 (probably not snow)",
+        "wash 0.505"
+      ],
+      "segments": [
+        {
+          "source_row": 422,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 4.561,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 423,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.231,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 424,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.628,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 425,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.325,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 426,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.059,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 427,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.842,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 428,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.301,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 429,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.27,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 430,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.176,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-14|C3|marker",
+      "date_iso": "2025-05-14",
+      "area": "C3",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 3.38,
+      "top30_mean_ppt": 3.35,
+      "has_qa_note": false,
+      "notes": [
+        "snow 1.29",
+        "wash 0.529"
+      ],
+      "segments": [
+        {
+          "source_row": 440,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 5.006,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 441,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.86,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 442,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 2.188,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 443,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 1.455,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 444,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.919,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 445,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 4.061,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 446,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.093,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 447,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.249,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 448,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.603,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-14|R1|marker",
+      "date_iso": "2025-05-14",
+      "area": "R1",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 4.24,
+      "top30_mean_ppt": 6.27,
+      "has_qa_note": false,
+      "notes": [
+        "snow 0.61"
+      ],
+      "segments": [
+        {
+          "source_row": 403,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 6.564,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 404,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 6.594,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 405,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 5.641,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 406,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 4.343,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 407,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 4.166,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 408,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.626,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 409,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.37,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 410,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.357,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 411,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.457,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-14|R3|marker",
+      "date_iso": "2025-05-14",
+      "area": "R3",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 5.73,
+      "top30_mean_ppt": 9.67,
+      "has_qa_note": true,
+      "notes": [
+        "snow 8.74 (probably not snow)",
+        "wash 0.506"
+      ],
+      "segments": [
+        {
+          "source_row": 412,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 9.675,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 413,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.99,
+          "has_qa_note": true
+        },
+        {
+          "source_row": 414,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 9.349,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 415,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 8.183,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 416,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 5.417,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 417,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 5.488,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 418,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.337,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 419,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.865,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 420,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 1.671,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 421,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 2.284,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-14|R4|marker",
+      "date_iso": "2025-05-14",
+      "area": "R4",
+      "point": "marker",
+      "treatment_group": "Flood-DF",
+      "color": "#6b46c1",
+      "num_reices": 2,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 90,
+      "n_segments": 9,
+      "bulk_mean_ppt": 7.34,
+      "top30_mean_ppt": 10.91,
+      "has_qa_note": false,
+      "notes": [
+        "snow 0.03 (now this is snow)",
+        "wash 0.508"
+      ],
+      "segments": [
+        {
+          "source_row": 431,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 10.671,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 432,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 11.787,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 433,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 10.274,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 434,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 10.83,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 435,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 7.681,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 436,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 7.473,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 437,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.663,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 438,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.22,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 439,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 1.498,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-15|R2|marker",
+      "date_iso": "2025-05-15",
+      "area": "R2",
+      "point": "marker",
+      "treatment_group": "Flood-Dec",
+      "color": "#f5592b",
+      "num_reices": 1,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 5.34,
+      "top30_mean_ppt": 9.85,
+      "has_qa_note": false,
+      "notes": [
+        "wash 0.511",
+        "wash 0.516"
+      ],
+      "segments": [
+        {
+          "source_row": 460,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.287,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 461,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 12.592,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 462,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 5.672,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 463,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 7.005,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 464,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 2.892,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 465,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.016,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 466,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.368,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 467,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.477,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 468,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.675,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 469,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 4.228,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 470,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.52,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-15|R5|marker",
+      "date_iso": "2025-05-15",
+      "area": "R5",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 5.93,
+      "top30_mean_ppt": 10.48,
+      "has_qa_note": false,
+      "notes": [],
+      "segments": [
+        {
+          "source_row": 471,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 12.026,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 472,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 9.502,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 473,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 9.914,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 474,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 8.924,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 475,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 5.967,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 476,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.231,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 477,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.711,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 478,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.649,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 479,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 2.786,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 480,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 4.488,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 481,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 4.061,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-15|R6|marker",
+      "date_iso": "2025-05-15",
+      "area": "R6",
+      "point": "marker",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 2,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 110,
+      "n_segments": 11,
+      "bulk_mean_ppt": 7.71,
+      "top30_mean_ppt": 15.08,
+      "has_qa_note": false,
+      "notes": [
+        "snow 0.03",
+        "wash 0.529"
+      ],
+      "segments": [
+        {
+          "source_row": 449,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.713,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 450,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 20.74,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 451,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 12.8,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 452,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 10.83,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 453,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 10.018,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 454,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 6.935,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 455,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 3.516,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 456,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.263,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 457,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 1.574,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 458,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 1.962,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 459,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 2.445,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-16|C2|marker",
+      "date_iso": "2025-05-16",
+      "area": "C2",
+      "point": "marker",
+      "treatment_group": "Control",
+      "color": "#121e1e",
+      "num_reices": 0,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 160,
+      "n_segments": 16,
+      "bulk_mean_ppt": 3.55,
+      "top30_mean_ppt": 3.2,
+      "has_qa_note": false,
+      "notes": [
+        "snow 0.04",
+        "wash 0.509"
+      ],
+      "segments": [
+        {
+          "source_row": 508,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 5.109,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 509,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 2.519,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 510,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 1.973,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 511,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.048,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 512,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.736,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 513,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 3.527,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 514,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 4.343,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 515,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 3.852,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 516,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.061,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 517,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 4.061,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 518,
+          "segment": 11,
+          "depth_from_cm": 100,
+          "depth_mid_cm": 105,
+          "salinity_ppt": 3.842,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 519,
+          "segment": 12,
+          "depth_from_cm": 110,
+          "depth_mid_cm": 115,
+          "salinity_ppt": 3.453,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 520,
+          "segment": 13,
+          "depth_from_cm": 120,
+          "depth_mid_cm": 125,
+          "salinity_ppt": 3.463,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 521,
+          "segment": 14,
+          "depth_from_cm": 130,
+          "depth_mid_cm": 135,
+          "salinity_ppt": 3.6,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 522,
+          "segment": 15,
+          "depth_from_cm": 140,
+          "depth_mid_cm": 145,
+          "salinity_ppt": 3.506,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 523,
+          "segment": 16,
+          "depth_from_cm": 150,
+          "depth_mid_cm": 155,
+          "salinity_ppt": 5.774,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-16|R7|a",
+      "date_iso": "2025-05-16",
+      "area": "R7",
+      "point": "a",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 2,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 6.55,
+      "top30_mean_ppt": 12.52,
+      "has_qa_note": false,
+      "notes": [
+        "wash 0.533"
+      ],
+      "segments": [
+        {
+          "source_row": 482,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 13.079,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 483,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 11.732,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 484,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 12.764,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 485,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 5.916,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 486,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 3.03,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 487,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.07,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 488,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.444,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 489,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 2.327,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-16|R7|b",
+      "date_iso": "2025-05-16",
+      "area": "R7",
+      "point": "b",
+      "treatment_group": "Flood-JF",
+      "color": "#00c4d1",
+      "num_reices": 2,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 100,
+      "n_segments": 10,
+      "bulk_mean_ppt": 6.6,
+      "top30_mean_ppt": 11.89,
+      "has_qa_note": false,
+      "notes": [
+        "snow 3.14",
+        "wash 0.513"
+      ],
+      "segments": [
+        {
+          "source_row": 490,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 11.732,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 491,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 10.849,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 492,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 13.079,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 493,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 10.246,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 494,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 5.365,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 495,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 2.594,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 496,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 1.335,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 497,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 1.757,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 498,
+          "segment": 9,
+          "depth_from_cm": 80,
+          "depth_mid_cm": 85,
+          "salinity_ppt": 4.009,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 499,
+          "segment": 10,
+          "depth_from_cm": 90,
+          "depth_mid_cm": 95,
+          "salinity_ppt": 5.016,
+          "has_qa_note": false
+        }
+      ]
+    },
+    {
+      "core_id": "2025-05-16|R8|marker",
+      "date_iso": "2025-05-16",
+      "area": "R8",
+      "point": "marker",
+      "treatment_group": "Flood-Jan",
+      "color": "#008fa1",
+      "num_reices": 1,
+      "iteration": 5,
+      "core_length_cm": null,
+      "max_depth_cm": 80,
+      "n_segments": 8,
+      "bulk_mean_ppt": 4.01,
+      "top30_mean_ppt": 6.57,
+      "has_qa_note": false,
+      "notes": [
+        "snow 3.14",
+        "wash 0.518"
+      ],
+      "segments": [
+        {
+          "source_row": 500,
+          "segment": 1,
+          "depth_from_cm": 0,
+          "depth_mid_cm": 5,
+          "salinity_ppt": 8.642,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 501,
+          "segment": 2,
+          "depth_from_cm": 10,
+          "depth_mid_cm": 15,
+          "salinity_ppt": 7.195,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 502,
+          "segment": 3,
+          "depth_from_cm": 20,
+          "depth_mid_cm": 25,
+          "salinity_ppt": 3.873,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 503,
+          "segment": 4,
+          "depth_from_cm": 30,
+          "depth_mid_cm": 35,
+          "salinity_ppt": 2.295,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 504,
+          "segment": 5,
+          "depth_from_cm": 40,
+          "depth_mid_cm": 45,
+          "salinity_ppt": 1.93,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 505,
+          "segment": 6,
+          "depth_from_cm": 50,
+          "depth_mid_cm": 55,
+          "salinity_ppt": 1.53,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 506,
+          "segment": 7,
+          "depth_from_cm": 60,
+          "depth_mid_cm": 65,
+          "salinity_ppt": 2.434,
+          "has_qa_note": false
+        },
+        {
+          "source_row": 507,
+          "segment": 8,
+          "depth_from_cm": 70,
+          "depth_mid_cm": 75,
+          "salinity_ppt": 4.208,
+          "has_qa_note": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Open-source tools to explore and **reproduce** the results of the Real Ice 2024/25 sea-ice flooding experiment in Cambridge Bay, Nunavut (Canada).
 
-> **Status:** M2 completed (Table 2 reproducibility verified via 27/27 `pytest`, static Next.js frontend with Thickness, QA Inspector, and Methodology pages). See [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md) and [`docs/methodology.md`](docs/methodology.md).
+> **Status:** M0–M5 completed — Full **Polar Instrument HUD** static web platform (Interactive Cambridge Bay MapLibre map, Thickness & Table 2, 45-day Luminance Scrubber, SIMBA 2D Thermal Heatmaps, 59-core Salinity Profiler, Data QA Inspector, Methodology) verified by **30/30 `pytest` checks**. Ready for M6 Vercel deploy & CI. See [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md) and [`docs/methodology.md`](docs/methodology.md).
 
 ## Goals
 

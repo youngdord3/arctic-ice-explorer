@@ -1,7 +1,8 @@
-import ThicknessExplorer from "@/components/ThicknessExplorer";
-import { readThicknessAnalysis } from "@/lib/loadStaticData";
+import MissionOverview from "@/components/MissionOverview";
+import { readQAReport, readThicknessAnalysis } from "@/lib/loadStaticData";
 
 export default function HomePage() {
-  const analysis = readThicknessAnalysis();
-  return <ThicknessExplorer analysis={analysis} />;
+  const thickness = readThicknessAnalysis();
+  const qa = readQAReport();
+  return <MissionOverview thickness={thickness} qa={qa} />;
 }

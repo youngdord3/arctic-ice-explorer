@@ -2,67 +2,101 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Activity,
+  BookOpen,
+  Droplets,
+  Globe2,
+  Moon,
+  ShieldCheck,
+  Sun,
+  SunMedium,
+  Thermometer,
+} from "lucide-react";
+import { useTheme } from "@/components/ThemeContext";
 
 const NAV_ITEMS = [
-  { href: "/", label: "Thickness & Table 2" },
-  { href: "/qa/", label: "Data Quality" },
-  { href: "/methodology/", label: "Methodology & Attribution" },
+  { href: "/", label: "Mission Map", icon: Globe2 },
+  { href: "/thickness/", label: "Thickness", icon: Activity },
+  { href: "/luminance/", label: "Luminance", icon: SunMedium },
+  { href: "/simba/", label: "SIMBA Thermal", icon: Thermometer },
+  { href: "/salinity/", label: "Salinity", icon: Droplets },
+  { href: "/qa/", label: "Data QA", icon: ShieldCheck },
+  { href: "/methodology/", label: "Methods", icon: BookOpen },
 ];
 
 export default function NavShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
+  const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="bg-white border-b border-[var(--border-hairline)] sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3 min-w-0">
-            <span
-              className="w-2.5 h-8 bg-[var(--accent-ice)] shrink-0"
-              aria-hidden="true"
-            />
-            <div className="min-w-0">
-              <div className="text-[15px] font-semibold tracking-tight text-[var(--ink-primary)] truncate">
-                Arctic Ice Data Explorer
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+      {/* Polar Instrument Top Command Bar */}
+      <header className="sticky top-0 z-40 h-14 border-b border-[var(--border-hairline)] bg-[var(--bg-hud)] backdrop-blur-md">
+        <div className="max-w-[1440px] mx-auto h-full px-4 sm:px-6 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--accent-ice)]" />
+            </span>
+            <div className="leading-tight">
+              <div className="text-sm font-semibold tracking-tight text-[var(--ink-primary)]">
+                Arctic Ice Explorer
               </div>
-              <div className="text-[12px] font-mono text-[var(--ink-muted)] truncate">
-                Cambridge Bay 2024/25 · Zenodo 10.5281/zenodo.19120738
+              <div className="hidden sm:block text-[10px] font-mono text-[var(--ink-muted)] tracking-wider">
+                69.1°N 105.0°W · CAMBRIDGE BAY 24/25
               </div>
             </div>
           </Link>
 
-          <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
-            {NAV_ITEMS.map((item) => {
-              const normalized = pathname.endsWith("/") ? pathname : `${pathname}/`;
-              const isActive =
-                item.href === "/" ? normalized === "/" : normalized.startsWith(item.href);
+          <nav
+            aria-label="Primary modules"
+            className="flex items-center gap-1 overflow-x-auto py-1 no-scrollbar"
+          >
+            {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
+              const isActive = href === "/" ? normalized === "/" : normalized.startsWith(href);
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`px-3 py-1.5 text-sm font-medium transition-colors border-b-2 ${
+                  key={href}
+                  href={href}
+                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors ${
                     isActive
-                      ? "border-[var(--accent-ice)] text-[var(--ink-primary)]"
-                      : "border-transparent text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                      ? "bg-[var(--accent-ice-soft)] text-[var(--accent-ice)] border border-[var(--border-glow)]"
+                      : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)] border border-transparent"
                   }`}
                 >
-                  {item.label}
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{label}</span>
                 </Link>
               );
             })}
           </nav>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden xl:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] border border-[var(--border-hairline)]">
+              CC BY 4.0 · 30/30 TESTS
+            </span>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+              title={`Switch to ${theme === "dark" ? "Arctic Light" : "Polar Dark"} mode`}
+              className="p-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {children}
-      </main>
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6">{children}</main>
 
-      <footer className="border-t border-[var(--border-hairline)] bg-white mt-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between gap-4 text-xs text-[var(--ink-muted)]">
-          <div className="space-y-1 max-w-2xl">
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] mt-8">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 flex flex-col md:flex-row justify-between gap-4 text-xs text-[var(--ink-muted)]">
+          <div className="space-y-1 max-w-3xl">
             <p className="font-medium text-[var(--ink-secondary)]">
-              Independent open-source research tool. Not affiliated with or endorsed by Real Ice.
+              Independent open-source scientific platform — not affiliated with or endorsed by Real
+              Ice.
             </p>
             <p>
               Data: Real Ice (2026), Zenodo{" "}
@@ -70,7 +104,7 @@ export default function NavShell({ children }: { children: React.ReactNode }) {
                 href="https://doi.org/10.5281/zenodo.19120738"
                 target="_blank"
                 rel="noreferrer"
-                className="underline hover:text-[var(--ink-primary)] font-mono"
+                className="underline hover:text-[var(--accent-ice)] font-mono"
               >
                 10.5281/zenodo.19120738
               </a>{" "}
@@ -80,17 +114,17 @@ export default function NavShell({ children }: { children: React.ReactNode }) {
                 href="https://doi.org/10.1029/2025EF007894"
                 target="_blank"
                 rel="noreferrer"
-                className="underline hover:text-[var(--ink-primary)] font-mono"
+                className="underline hover:text-[var(--accent-ice)] font-mono"
               >
                 10.1029/2025EF007894
               </a>
-              . Field work co-led with Inuit co-researchers of the Ekaluktutiak Hunters &amp;
-              Trappers Organization (EHTO), Cambridge Bay, Nunavut.
+              . Co-researched with Inuit partners of the Ekaluktutiak Hunters &amp; Trappers
+              Organization (EHTO), Cambridge Bay, Nunavut.
             </p>
           </div>
-          <div className="font-mono text-[11px] text-[var(--ink-muted)] md:text-right shrink-0">
-            <div>Static build · zero backend</div>
-            <div>M1 + M2 verified with pytest</div>
+          <div className="font-mono text-[11px] md:text-right shrink-0 space-y-0.5">
+            <div className="text-[var(--ink-secondary)]">Polar Instrument HUD · Static Export</div>
+            <div>Zero backend · Zero cold start</div>
           </div>
         </div>
       </footer>

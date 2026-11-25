@@ -13,6 +13,7 @@ data/raw/*
 web/node_modules/
 web/.next/
 web/out/
+*.tsbuildinfo
 
 # OS / editor
 .DS_Store

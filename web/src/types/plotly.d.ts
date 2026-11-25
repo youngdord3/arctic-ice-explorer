@@ -1,4 +1,4 @@
-declare module "plotly.js-basic-dist-min" {
+declare module "plotly.js-cartesian-dist-min" {
   export interface PlotlyTrace {
     type?: string;
     mode?: string;
@@ -6,7 +6,8 @@ declare module "plotly.js-basic-dist-min" {
     legendgroup?: string;
     showlegend?: boolean;
     x?: (string | number)[];
-    y?: (number | null)[];
+    y?: (number | string | null)[];
+    z?: (number | null)[][];
     text?: string[];
     customdata?: unknown[];
     hovertemplate?: string;
@@ -16,7 +17,16 @@ declare module "plotly.js-basic-dist-min" {
     line?: Record<string, unknown>;
     marker?: Record<string, unknown>;
     yaxis?: string;
+    xaxis?: string;
     opacity?: number;
+    colorscale?: string | [number, string][];
+    reversescale?: boolean;
+    zmin?: number;
+    zmax?: number;
+    zsmooth?: string | boolean;
+    colorbar?: Record<string, unknown>;
+    error_x?: Record<string, unknown>;
+    error_y?: Record<string, unknown>;
   }
 
   export interface PlotlyLayout {
