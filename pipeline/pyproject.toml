@@ -1,0 +1,23 @@
+[project]
+name = "arctic-ice-explorer-pipeline"
+version = "0.1.0"
+description = "Reproducible scientific data pipeline and QA suite for the Real Ice Cambridge Bay 2024/25 dataset"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "xarray>=2024.6",
+    "netCDF4>=1.7",
+    "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

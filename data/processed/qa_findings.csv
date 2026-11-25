@@ -1,0 +1,58 @@
+file,row,column,value,rule,severity,message
+ice_snow_data_final.csv,1053,,25 rows (lines 1053..1077),empty_rows,warning,Found 25 completely blank rows in raw CSV.
+ice_snow_data_final.csv,,Time,100% NaN,unused_empty_column,info,Column 'Time' contains only missing values across all rows.
+ice_snow_data_final.csv,309,Area,'R1 ',area_whitespace,warning,Area label contains trailing/leading whitespace.
+ice_snow_data_final.csv,178,Area,R2-R4,non_standard_area,warning,Combined/non-standard area label cannot be assigned to a single experimental plot.
+ice_snow_data_final.csv,179,Area,R2-R4,non_standard_area,warning,Combined/non-standard area label cannot be assigned to a single experimental plot.
+ice_snow_data_final.csv,180,Area,R2-R4,non_standard_area,warning,Combined/non-standard area label cannot be assigned to a single experimental plot.
+ice_snow_data_final.csv,1042,Thickness,11 rows on 2025-05-20,snow_only_rows,info,11 rows have Snow depth without Thickness (lines 1042..1052). Excluding them reconciles 934 raw snow rows to the 923 snow observations cited in the paper.
+ice_snow_data_final.csv,,Point,160 / 1051 non-empty rows,missing_point_label,info,160 non-empty records have no local Point label.
+ice_snow_data_final.csv,,Point,71 raw -> 65 normalized,point_label_fragmentation,info,"High cardinality and mixed naming conventions in 'Point' (e.g., Center/Centre, Marker/marker, East/E, grid P11-P46)."
+ice_snow_data_final.csv,516,DateReiced2,"Area=R7, Reiced=2, DateReiced=2025-02-16",reiced2_missing_second_date,warning,Row reports Reiced=2 (double-flooded) but DateReiced2 is blank.
+ice_snow_data_final.csv,517,DateReiced2,"Area=R7, Reiced=2, DateReiced=2025-02-16",reiced2_missing_second_date,warning,Row reports Reiced=2 (double-flooded) but DateReiced2 is blank.
+ice_snow_data_final.csv,341,DateReiced,"Area=R5, DateReiced=2024-12-01",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,342,DateReiced,"Area=R5, DateReiced=2024-12-01",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,521,DateReiced,"Area=R7, DateReiced=2024-12-04",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,522,DateReiced,"Area=R7, DateReiced=2024-12-04",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,523,DateReiced,"Area=R7, DateReiced=2024-12-04",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,524,DateReiced,"Area=R7, DateReiced=2024-12-04",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,525,DateReiced,"Area=R7, DateReiced=2024-12-04",cross_schedule_reiced_date,warning,January-first plot carries a December DateReiced value (possible boundary overlap or typo).
+ice_snow_data_final.csv,,Reiced,36 / 160 treated May boreholes,may_treated_area_reiced_mismatch,info,"36 of 160 May 3-15 boreholes inside R1-R8 did not receive the full intended flood count (e.g., unflooded perimeter grid points). Filtering by matches_expected_reiced is essential to reproduce Table 2."
+ice_snow_data_final.csv,575,Thickness,118.0 cm (R4 on 2025-02-21),thickness_statistical_outlier,warning,Thickness exceeds 3x IQR within area R4 on 2025-02-21.
+ice_snow_data_final.csv,1010,Thickness,146.0 cm (R8 on 2025-05-15),thickness_statistical_outlier,warning,Thickness exceeds 3x IQR within area R8 on 2025-05-15.
+ice_snow_data_final.csv,915,Snow,77.0 cm (R1 P12),snow_extreme_value,warning,Snow depth exceeds 50 cm (likely localized snowdrift at unflooded edge point).
+salinity.csv,,date,"M/D/YY (e.g., 11/29/24)",inconsistent_date_format_across_files,info,Uses 'M/D/YY' date format instead of '%d-%b-%y' used in ice_snow_data_final.csv.
+salinity.csv,,core_length,present on 10/59 cores (63 rows),core_length_sparse_and_repeated,info,core_length is populated across 63 segment rows covering only 10 of 59 cores (missing on 49 later cores).
+salinity.csv,,notes,479/522 rows,concatenated_nan_notes,info,"Free-text 'notes' concatenates two columns with ' - ', producing literal 'nan - nan' strings."
+salinity.csv,6,notes,to be verified,field_note_to_be_verified,warning,Row explicitly flagged 'to be verified' in field notes.
+salinity.csv,12,notes,to be verified,field_note_to_be_verified,warning,Row explicitly flagged 'to be verified' in field notes.
+salinity.csv,18,notes,to be verified,field_note_to_be_verified,warning,Row explicitly flagged 'to be verified' in field notes.
+salinity.csv,24,notes,to be verified,field_note_to_be_verified,warning,Row explicitly flagged 'to be verified' in field notes.
+salinity.csv,295,notes,suspicious for an area re-iced a week before,field_note_suspicious,warning,Row flagged as suspicious in field notes.
+salinity.csv,296,notes,"(now assigned to R7, not R4)",field_note_now_assigned,info,Field note indicates core area reassignment.
+salinity.csv,372,notes,"taken by Brandon, stored outdoors, measured on 10-May-25",field_note_stored_outdoors,info,Core stored outdoors and measured on a later date.
+salinity.csv,377,notes,calculated as average (value not measured),field_note_not_measured,warning,Salinity value estimated/averaged rather than directly measured.
+salinity.csv,379,notes,"taken by Brandon, stored outdoors, measured on 10-May-25",field_note_stored_outdoors,info,Core stored outdoors and measured on a later date.
+salinity.csv,389,notes,"taken by Brandon, stored outdoors, measured on 10-May-25",field_note_stored_outdoors,info,Core stored outdoors and measured on a later date.
+salinity.csv,398,notes,"taken by Brandon, stored outdoors, measured on 10-May-25",field_note_stored_outdoors,info,Core stored outdoors and measured on a later date.
+salinity.csv,413,notes,snow 8.74 (probably not snow),field_note_probably_not_snow,warning,Field note questions whether top sample was snow.
+salinity.csv,423,notes,snow 11.81 (probably not snow),field_note_probably_not_snow,warning,Field note questions whether top sample was snow.
+20250704_histogram.csv,,Jan+Feb_perc,100% NaN,histogram_group_missing_for_date,warning,Active luminance group 'Jan+Feb_perc' is completely empty (NaN) in 20250704_histogram.csv.
+*_histogram.csv,,,2 distinct column orders across 45 files,histogram_column_order_varies,warning,Column ordering varies across daily histogram CSVs; parsers must access columns by name.
+*_histogram.csv,,"Dec+Jan (NEXP), Dec+Jan+Feb (NEXP)",100% NaN across all 45 files,empty_nexp_columns,info,Experimental '(NEXP)' histogram columns are empty across all daily files.
+SIMBA4_C1.nc,,temperature,attrs={},netcdf_missing_metadata,info,NetCDF variable 'temperature' has no units or vertical depth attributes.
+SIMBA4_C1.nc,,temperature,91 / 22895 cells,simba_nan_values,warning,Contains 91 NaN temperature readings.
+SIMBA4_C1.nc,,time,"27 / 95 steps outside [2025-01-25, 2025-02-10]",simba_pre_post_deployment_data,warning,Contains 27 pre/post-deployment timesteps outside the README analysis window.
+SIMBA2_R3.nc,,temperature,attrs={},netcdf_missing_metadata,info,NetCDF variable 'temperature' has no units or vertical depth attributes.
+SIMBA2_R3.nc,,nsensors[240],ch240=-27.4C vs ch235..239=-1.5C,simba_channel_240_air_sensor,info,Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader.
+SIMBA3_R4.nc,,temperature,attrs={},netcdf_missing_metadata,info,NetCDF variable 'temperature' has no units or vertical depth attributes.
+SIMBA3_R4.nc,,nsensors[240],ch240=-29.2C vs ch235..239=-1.5C,simba_channel_240_air_sensor,info,Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader.
+SIMBA5_R7.nc,,temperature,attrs={},netcdf_missing_metadata,info,NetCDF variable 'temperature' has no units or vertical depth attributes.
+SIMBA5_R7.nc,,temperature,91 / 158096 cells,simba_nan_values,warning,Contains 91 NaN temperature readings.
+SIMBA5_R7.nc,,nsensors[240],ch240=-27.9C vs ch235..239=-1.5C,simba_channel_240_air_sensor,info,Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader.
+SIMBA2_C2.nc,,temperature,attrs={},netcdf_missing_metadata,info,NetCDF variable 'temperature' has no units or vertical depth attributes.
+SIMBA2_C2.nc,,nsensors[240],ch240=-11.3C vs ch235..239=-0.1C,simba_channel_240_air_sensor,info,Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader.
+SIMBA2_C2.nc,,time,"52 / 241 steps outside [2025-05-15, 2025-07-01]",simba_pre_post_deployment_data,warning,Contains 52 pre/post-deployment timesteps outside the README analysis window.
+SIMBA4_C1.nc / SIMBA2_C2.nc,,filename,C1 (Jan-Feb) vs C2 (May-Jul) swapped vs manuscript text,simba_c1_c2_paper_discrepancy,warning,"Manuscript text states the Jan-Feb wildlife-damaged SIMBA was in C2 and R3 moved to C1 in May, whereas Zenodo filenames and README_data.docx label them SIMBA4_C1.nc (Jan-Feb) and SIMBA2_C2.nc (May-Jul)."
+README_data.docx,,,Note in the paper we don't include,readme_truncated_sentence,info,Official README contains a truncated sentence under Ice_snow_data.csv (likely referring to the 11 snow-only rows on 20-May-25).
+README_data.docx,,,[date]_histrogram.csv,readme_filename_typo,info,Official README misspells '[date]_histogram.csv' as '[date]_histrogram.csv' and references 'Ice_snow_data.csv' instead of 'ice_snow_data_final.csv'.

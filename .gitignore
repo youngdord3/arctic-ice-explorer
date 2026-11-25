@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw data: always re-downloaded from Zenodo with pipeline/src/fetch_zenodo.py
+# (do not redistribute the original files inside this repo)
+data/raw/*
+!data/raw/.gitkeep
+
+# Web
+web/node_modules/
+web/.next/
+web/out/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
