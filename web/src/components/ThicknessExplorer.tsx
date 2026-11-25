@@ -34,7 +34,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
   const [showMismatched, setShowMismatched] = useState<boolean>(false);
 
   const colorFor = (gid: string, rawColor: string) =>
-    gid === "Control" ? (theme === "dark" ? "#94a3b8" : "#1e293b") : rawColor;
+    gid === "Control" ? (theme === "dark" ? "#94a3b8" : "#191c1f") : rawColor;
 
   const toggleGroup = (id: string) => {
     setSelectedArea("ALL");
@@ -73,7 +73,6 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
       const series = analysis.series[gid];
       if (!series) continue;
       const traceColor = colorFor(gid, series.color);
-
       const areaFilterActive = selectedArea !== "ALL" && series.areas.includes(selectedArea);
 
       if (showPoly && showCI && !areaFilterActive) {
@@ -234,8 +233,8 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           x1: analysis.metadata.may_window[1],
           y0: 0,
           y1: 1,
-          fillcolor: "rgba(0, 196, 209, 0.1)",
-          line: { width: 1, color: "rgba(0, 196, 209, 0.4)", dash: "dot" },
+          fillcolor: "rgba(0, 117, 235, 0.08)",
+          line: { width: 1, color: "rgba(0, 117, 235, 0.35)", dash: "dot" },
           layer: "below",
         },
         {
@@ -246,7 +245,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           x1: analysis.metadata.poly2_evaluation_midpoint,
           y0: 0,
           y1: 1,
-          line: { width: 1.4, color: "#00c4d1", dash: "dash" },
+          line: { width: 1.4, color: "#0075eb", dash: "dash" },
         },
       ],
       annotations: [
@@ -258,7 +257,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           text: "May 3–15 window (Table 2)",
           showarrow: false,
           yanchor: "bottom",
-          font: { size: 10, color: "#00c4d1" },
+          font: { size: 10, color: "#0075eb" },
         },
       ],
     }),
@@ -266,25 +265,27 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
   );
 
   return (
-    <div className="space-y-6">
-      <section className="space-y-2 max-w-3xl">
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2">
-          <Activity className="w-6 h-6 text-[var(--accent-ice)]" />
-          Sea-ice thickness &amp; Table 2 reproducibility
+    <div className="space-y-8">
+      <section className="space-y-3 max-w-3xl">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
+          <Activity className="w-3.5 h-3.5" />
+          <span>Ice &amp; Snow Boreholes · Table 2 Verification</span>
+        </div>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+          Sea-ice thickness &amp; polynomial fits
         </h1>
-        <p className="text-sm text-[var(--ink-secondary)]">
+        <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
           Direct field observations paired with bounded order-2 polynomial curves and 95% Student-t
           confidence intervals. Every treatment group in Table 2 of Blanchard-Wrigglesworth et al.
-          (2026) is recalculated directly from <code>ice_snow_data_final.csv</code>.
+          (2026) is recalculated from <code>ice_snow_data_final.csv</code>.
         </p>
       </section>
 
-      {/* Main Chart + Control Rail */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div className="lg:col-span-9 hud-panel p-4 sm:p-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-9 hud-panel p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
                 Seasonal sea-ice thickness trajectory (Nov 2024 – May 2025)
               </h2>
               <p className="text-xs text-[var(--ink-muted)] mt-0.5">
@@ -297,14 +298,14 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
               <button
                 type="button"
                 onClick={() => handleSelectArea("ALL")}
-                className="text-xs font-mono px-2.5 py-1 rounded border border-[var(--border-strong)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+                className="btn-pill-soft h-8 px-4 text-xs"
               >
                 Reset filter ({selectedArea})
               </button>
             )}
           </div>
 
-          <div className="mt-2">
+          <div className="mt-3">
             <PlotlyChart
               data={traces}
               layout={layout}
@@ -314,9 +315,11 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           </div>
         </div>
 
-        <aside className="lg:col-span-3 hud-panel p-4 space-y-5">
+        <aside className="lg:col-span-3 hud-panel p-6 space-y-5">
           <div>
-            <h3 className="text-sm font-semibold text-[var(--ink-primary)]">Treatment groups</h3>
+            <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
+              Treatment groups
+            </h3>
             <div className="mt-3 space-y-2.5">
               {GROUP_ORDER.map((gid) => {
                 const s = analysis.series[gid];
@@ -327,7 +330,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleGroup(gid)}
-                      className="mt-1 accent-[var(--accent-ice)]"
+                      className="mt-1 accent-[var(--accent-blue)]"
                     />
                     <span className="flex-1 min-w-0">
                       <span className="flex items-center gap-2 font-medium text-[var(--ink-primary)]">
@@ -347,8 +350,8 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2 text-xs">
-            <h3 className="text-sm font-semibold text-[var(--ink-primary)]">Layers</h3>
+          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5 text-xs">
+            <h3 className="font-display text-sm font-bold text-[var(--ink-primary)]">Layers</h3>
             {[
               { label: "Raw borehole measurements", checked: showRaw, set: setShowRaw },
               { label: "Order-2 polynomial fit", checked: showPoly, set: setShowPoly },
@@ -362,25 +365,25 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                   checked={item.checked}
                   disabled={item.disabled}
                   onChange={(e) => item.set(e.target.checked)}
-                  className="accent-[var(--accent-ice)]"
+                  className="accent-[var(--accent-blue)]"
                 />
                 <span className={item.disabled ? "opacity-50" : ""}>{item.label}</span>
               </label>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2">
-            <h3 className="text-xs font-mono text-[var(--ink-muted)]">FILTER BY SINGLE PLOT</h3>
+          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5">
+            <h3 className="text-xs font-semibold text-[var(--ink-muted)]">Filter by plot</h3>
             <div className="flex flex-wrap gap-1.5">
               {analysis.areas.map((a) => (
                 <button
                   key={a.area}
                   type="button"
                   onClick={() => handleSelectArea(a.area)}
-                  className={`px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${
+                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-medium cursor-pointer transition-all ${
                     selectedArea === a.area
-                      ? "bg-[var(--accent-ice)] text-[#091016] border-[var(--accent-ice)] font-semibold"
-                      : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border-[var(--border-hairline)]"
+                      ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
+                      : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                   }`}
                 >
                   {a.area}
@@ -391,11 +394,10 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
         </aside>
       </section>
 
-      {/* Table 2 Verification Matrix */}
-      <section className="hud-panel p-5 space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <section className="hud-panel p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
               Paper Table 2 vs pipeline recalculation (May 3–15, 2025)
             </h2>
             <p className="text-xs text-[var(--ink-muted)] mt-0.5">
@@ -404,7 +406,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
               cm, well inside 95% CI; raw May mean is +0.24 cm).
             </p>
           </div>
-          <span className="text-[11px] font-mono px-2.5 py-1 rounded bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
+          <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
             Verified · test_thickness_paper.py
           </span>
         </div>
@@ -413,20 +415,20 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           <table className="w-full text-left border-collapse hairline-table text-sm">
             <thead>
               <tr className="text-xs text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
-                <th className="py-2.5 px-3 font-medium">Treatment</th>
-                <th className="py-2.5 px-3 font-medium">Plots</th>
-                <th className="py-2.5 px-3 font-medium text-right">Paper (cm)</th>
-                <th className="py-2.5 px-3 font-medium text-right">May 3–15 Raw Mean (n)</th>
-                <th className="py-2.5 px-3 font-medium text-right">Diff Raw</th>
-                <th className="py-2.5 px-3 font-medium text-right">Poly-2 @ May 9 (±95% CI)</th>
-                <th className="py-2.5 px-3 font-medium text-right">Δ vs Control</th>
-                <th className="py-2.5 px-3 font-medium">Status</th>
+                <th className="py-3 px-3 font-medium">Treatment</th>
+                <th className="py-3 px-3 font-medium">Plots</th>
+                <th className="py-3 px-3 font-medium text-right">Paper (cm)</th>
+                <th className="py-3 px-3 font-medium text-right">May 3–15 Raw Mean (n)</th>
+                <th className="py-3 px-3 font-medium text-right">Diff Raw</th>
+                <th className="py-3 px-3 font-medium text-right">Poly-2 @ May 9 (±95% CI)</th>
+                <th className="py-3 px-3 font-medium text-right">Δ vs Control</th>
+                <th className="py-3 px-3 font-medium">Status</th>
               </tr>
             </thead>
             <tbody className="font-mono text-[13px] tabular-nums">
               {analysis.table2_reproduction.map((row) => (
                 <tr key={row.treatment} className="hover:bg-[var(--bg-elevated)]">
-                  <td className="py-3 px-3 font-sans font-medium text-[var(--ink-primary)]">
+                  <td className="py-3 px-3 font-sans font-semibold text-[var(--ink-primary)]">
                     <span
                       className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle"
                       style={{ backgroundColor: colorFor(row.treatment, row.color) }}
@@ -465,11 +467,11 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                   </td>
                   <td className="py-3 px-3 font-sans text-xs">
                     {row.within_1cm_raw && row.within_1cm_poly2 ? (
-                      <span className="inline-block px-2 py-0.5 rounded bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-medium">
+                      <span className="inline-block px-2.5 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-medium">
                         Match ≤ 1 cm
                       </span>
                     ) : (
-                      <span className="inline-block px-2 py-0.5 rounded bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-medium">
+                      <span className="inline-block px-2.5 py-1 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-medium">
                         Raw ≤ 1 cm · inside CI
                       </span>
                     )}
@@ -481,28 +483,27 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
         </div>
       </section>
 
-      {/* Transparent Exclusions */}
-      <section className="hud-panel p-5 space-y-3">
-        <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6 space-y-3">
+        <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
           Explicitly tracked exclusions &amp; separations
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse hairline-table text-xs">
             <thead>
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
-                <th className="py-2 px-3 font-medium">Category</th>
-                <th className="py-2 px-3 font-medium text-right">Rows</th>
-                <th className="py-2 px-3 font-medium">Scientific reason</th>
+                <th className="py-2.5 px-3 font-medium">Category</th>
+                <th className="py-2.5 px-3 font-medium text-right">Rows</th>
+                <th className="py-2.5 px-3 font-medium">Scientific reason</th>
               </tr>
             </thead>
             <tbody>
               {analysis.exclusions.map((ex) => (
                 <tr key={ex.category}>
-                  <td className="py-2.5 px-3 font-mono text-[var(--ink-primary)]">{ex.category}</td>
-                  <td className="py-2.5 px-3 font-mono text-right tabular-nums font-semibold">
+                  <td className="py-3 px-3 font-mono text-[var(--ink-primary)]">{ex.category}</td>
+                  <td className="py-3 px-3 font-mono text-right tabular-nums font-semibold">
                     {ex.count}
                   </td>
-                  <td className="py-2.5 px-3 text-[var(--ink-secondary)]">{ex.reason}</td>
+                  <td className="py-3 px-3 text-[var(--ink-secondary)]">{ex.reason}</td>
                 </tr>
               ))}
             </tbody>

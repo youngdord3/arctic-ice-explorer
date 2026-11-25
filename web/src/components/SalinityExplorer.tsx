@@ -7,12 +7,12 @@ import PlotlyChart from "@/components/PlotlyChart";
 import { useTheme } from "@/components/ThemeContext";
 import type { SalinityAnalysis } from "@/lib/types";
 
-const GROUP_COLORS_DARK: Record<string, string> = {
-  Control: "#94a3b8",
-  "Flood-Dec": "#f5592b",
-  "Flood-Jan": "#38bdf8",
-  "Flood-DF": "#a78bfa",
-  "Flood-JF": "#00c4d1",
+const GROUP_COLORS: Record<string, string> = {
+  Control: "#191c1f",
+  "Flood-Dec": "#e5482b",
+  "Flood-Jan": "#0075eb",
+  "Flood-DF": "#7c3aed",
+  "Flood-JF": "#00b4d8",
 };
 
 export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
@@ -26,8 +26,8 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
     group === "Control"
       ? theme === "dark"
         ? "#94a3b8"
-        : "#1e293b"
-      : GROUP_COLORS_DARK[group] ?? "#00c4d1";
+        : "#191c1f"
+      : GROUP_COLORS[group] ?? "#0075eb";
 
   const filteredCores = useMemo(
     () =>
@@ -77,7 +77,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
         marker: {
           size: 8,
           color: selectedCore.segments.map((s) =>
-            s.has_qa_note ? "#f7d354" : colorFor(selectedCore.treatment_group)
+            s.has_qa_note ? "#f7c948" : colorFor(selectedCore.treatment_group)
           ),
         },
         text: selectedCore.segments.map(
@@ -98,41 +98,43 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2">
-            <Droplets className="w-6 h-6 text-[#38bdf8]" />
-            Ice-core vertical salinity profiler (59 cores)
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
+            <Droplets className="w-3.5 h-3.5" />
+            <span>59 Ice Cores · 522 Vertical Segments</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+            Salinity core profiler
           </h1>
-          <p className="text-sm text-[var(--ink-secondary)]">
+          <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
             {data.metadata.scientific_note}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1 bg-[var(--bg-elevated)] p-1 rounded-full border border-[var(--border-hairline)] shrink-0">
           {(["may", "all"] as const).map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setScope(s)}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer border ${
+              className={`px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
                 scope === s
-                  ? "bg-[var(--accent-ice-soft)] text-[var(--accent-ice)] border-[var(--border-glow)]"
-                  : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]"
+                  ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {s === "may" ? "Group Means: May Final" : "Group Means: All 59 Cores"}
+              {s === "may" ? "May Final" : "All 59 Cores"}
             </button>
           ))}
         </div>
       </section>
 
-      {/* Dual Vertical Profile Charts */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="hud-panel p-4">
-          <div className="flex items-baseline justify-between pb-2 border-b border-[var(--border-hairline)]">
-            <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="hud-panel p-6">
+          <div className="flex items-baseline justify-between pb-3 border-b border-[var(--border-hairline)]">
+            <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Mean vertical profiles by treatment (±1 SD)
             </h2>
             <span className="text-[11px] font-mono text-[var(--ink-muted)]">
@@ -147,21 +149,20 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
           />
         </div>
 
-        <div className="hud-panel p-4 flex flex-col">
-          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-hairline)]">
+        <div className="hud-panel p-6 flex flex-col">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+              <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
                 Selected core: {selectedCore?.area} ({selectedCore?.point}) ·{" "}
                 {selectedCore?.date_iso}
               </h2>
               <p className="text-[11px] font-mono text-[var(--ink-muted)]">
-                {selectedCore?.treatment_group} · bulk mean {selectedCore?.bulk_mean_ppt} ppt ·
-                top 30 cm mean {selectedCore?.top30_mean_ppt ?? "—"} ppt ·{" "}
-                {selectedCore?.n_segments} segments
+                {selectedCore?.treatment_group} · bulk {selectedCore?.bulk_mean_ppt} ppt · top 30
+                cm {selectedCore?.top30_mean_ppt ?? "—"} ppt · {selectedCore?.n_segments} segments
               </p>
             </div>
             {selectedCore?.has_qa_note && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
                 <AlertCircle className="w-3 h-3" /> QA field note
               </span>
             )}
@@ -175,19 +176,18 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
           />
 
           {selectedCore && selectedCore.notes.length > 0 && (
-            <div className="mt-2 p-2.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-mono text-[var(--ink-secondary)]">
+            <div className="mt-2 px-4 py-2.5 rounded-2xl bg-[var(--bg-elevated)] text-xs font-mono text-[var(--ink-secondary)]">
               Field notes: {selectedCore.notes.join(" · ")}
             </div>
           )}
         </div>
       </section>
 
-      {/* Filterable 59-Core Selector Table */}
-      <section className="hud-panel p-5 space-y-4">
+      <section className="hud-panel p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-              All 59 ice cores (click any row to inspect vertical profile)
+            <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+              All 59 ice cores (click row to inspect)
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
               Showing {filteredCores.length} of {data.cores.length} cores ·{" "}
@@ -200,7 +200,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               aria-label="Filter cores by treatment"
               value={groupFilter}
               onChange={(e) => setGroupFilter(e.target.value)}
-              className="px-2.5 py-1.5 rounded text-xs font-mono bg-[var(--bg-elevated)] border border-[var(--border-strong)] text-[var(--ink-primary)]"
+              className="px-3.5 py-2 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
             >
               <option value="all">All treatments (59)</option>
               <option value="Control">Control</option>
@@ -210,7 +210,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               <option value="Flood-JF">Flood-JF</option>
             </select>
 
-            <label className="flex items-center gap-1.5 px-2.5 py-1.5 rounded text-xs font-mono bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
+            <label className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyFlagged}
@@ -226,14 +226,14 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
           <table className="w-full text-left border-collapse hairline-table text-xs font-mono tabular-nums">
             <thead className="sticky top-0 bg-[var(--bg-elevated)] text-[var(--ink-muted)]">
               <tr>
-                <th className="py-2 px-3 font-medium">Date</th>
-                <th className="py-2 px-3 font-medium">Area</th>
-                <th className="py-2 px-3 font-medium">Point</th>
-                <th className="py-2 px-3 font-medium">Treatment</th>
-                <th className="py-2 px-3 font-medium text-right">Segments</th>
-                <th className="py-2 px-3 font-medium text-right">Top 30 cm</th>
-                <th className="py-2 px-3 font-medium text-right">Bulk Mean</th>
-                <th className="py-2 px-3 font-medium">QA / Notes</th>
+                <th className="py-2.5 px-3 font-medium">Date</th>
+                <th className="py-2.5 px-3 font-medium">Area</th>
+                <th className="py-2.5 px-3 font-medium">Point</th>
+                <th className="py-2.5 px-3 font-medium">Treatment</th>
+                <th className="py-2.5 px-3 font-medium text-right">Segments</th>
+                <th className="py-2.5 px-3 font-medium text-right">Top 30 cm</th>
+                <th className="py-2.5 px-3 font-medium text-right">Bulk Mean</th>
+                <th className="py-2.5 px-3 font-medium">QA / Notes</th>
               </tr>
             </thead>
             <tbody>
@@ -245,30 +245,30 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
                     onClick={() => setSelectedCoreId(c.core_id)}
                     className={`cursor-pointer transition-colors ${
                       isSelected
-                        ? "bg-[var(--accent-ice-soft)]"
+                        ? "bg-[var(--accent-blue-soft)]"
                         : "hover:bg-[var(--bg-elevated)]"
                     }`}
                   >
-                    <td className="py-2 px-3">{c.date_iso}</td>
-                    <td className="py-2 px-3 font-semibold text-[var(--ink-primary)]">{c.area}</td>
-                    <td className="py-2 px-3 text-[var(--ink-secondary)]">{c.point}</td>
-                    <td className="py-2 px-3 font-sans">
+                    <td className="py-2.5 px-3">{c.date_iso}</td>
+                    <td className="py-2.5 px-3 font-semibold text-[var(--ink-primary)]">{c.area}</td>
+                    <td className="py-2.5 px-3 text-[var(--ink-secondary)]">{c.point}</td>
+                    <td className="py-2.5 px-3 font-sans">
                       <span
                         className="inline-block w-2 h-2 rounded-full mr-1.5"
                         style={{ backgroundColor: colorFor(c.treatment_group) }}
                       />
                       {c.treatment_group}
                     </td>
-                    <td className="py-2 px-3 text-right">{c.n_segments}</td>
-                    <td className="py-2 px-3 text-right">
+                    <td className="py-2.5 px-3 text-right">{c.n_segments}</td>
+                    <td className="py-2.5 px-3 text-right">
                       {c.top30_mean_ppt !== null ? `${c.top30_mean_ppt.toFixed(1)} ppt` : "—"}
                     </td>
-                    <td className="py-2 px-3 text-right font-semibold">
+                    <td className="py-2.5 px-3 text-right font-semibold">
                       {c.bulk_mean_ppt.toFixed(2)} ppt
                     </td>
-                    <td className="py-2 px-3 font-sans">
+                    <td className="py-2.5 px-3 font-sans">
                       {c.has_qa_note ? (
-                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
                           {c.notes[0]?.slice(0, 36)}
                         </span>
                       ) : (

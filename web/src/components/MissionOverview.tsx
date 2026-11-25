@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   Activity,
+  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   Droplets,
   Radio,
   ShieldCheck,
@@ -34,84 +34,82 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
       : null;
 
   return (
-    <div className="space-y-6">
-      {/* Top KPI Telemetry Micro-Strip (ui-ux-pro-max #194 Polar Instrument HUD) */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div className="hud-panel p-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>Max Sea-Ice Thickening</span>
-            <Activity className="w-4 h-4 text-[var(--accent-ice)]" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2.5">
-            <span className="text-2xl font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
-              +32.0 cm
-            </span>
-            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--accent-ice-soft)] text-[var(--accent-ice)]">
-              Flood-JF 193.5 cm
-            </span>
-          </div>
-          <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] font-mono">
-            vs Control 161.5 cm · May 3–15 window
-          </div>
+    <div className="space-y-10 sm:space-y-12">
+      {/* Revolut-style Sculptural Hero Section */}
+      <section className="pt-2 space-y-6">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]" />
+          <span>Cambridge Bay 2024/25 · Real Ice Open Data · CC BY 4.0</span>
         </div>
 
-        <div className="hud-panel p-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>Paper Count Reconciliation</span>
-            <CheckCircle2 className="w-4 h-4 text-[var(--accent-emerald)]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div className="lg:col-span-8 space-y-4">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.06] text-[var(--ink-primary)]">
+              Arctic sea-ice data, verified from raw field records.
+            </h1>
+            <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-2xl leading-relaxed">
+              Explore thickness trajectories, 45 days of drone luminance, 5 SIMBA thermistor
+              strings, and 59 salinity cores from Blanchard-Wrigglesworth et al. (2026) with zero
+              extrapolation.
+            </p>
           </div>
-          <div className="mt-2 flex items-baseline gap-2.5">
-            <span className="text-2xl font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
-              3 / 3 Exact
-            </span>
-            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
-              5/5 Table 2 ≤ 1 cm
-            </span>
-          </div>
-          <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] font-mono">
-            1,040 ice · 923 snow · 59 salinity cores
-          </div>
-        </div>
 
-        <div className="hud-panel p-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>Drone Luminance Time-Series</span>
-            <SunMedium className="w-4 h-4 text-[var(--accent-amber)]" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2.5">
-            <span className="text-2xl font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
-              45 days
-            </span>
-            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
-              17 Feb → 7 Jul
-            </span>
-          </div>
-          <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] font-mono">
-            Verified against relative_luminance_code.py
-          </div>
-        </div>
-
-        <div className="hud-panel p-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between text-xs text-[var(--ink-muted)]">
-            <span>SIMBA Strings &amp; Data Audit</span>
-            <Thermometer className="w-4 h-4 text-[var(--accent-signal)]" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-2.5">
-            <span className="text-2xl font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
-              4 buoys / 5 .nc
-            </span>
-            <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[var(--accent-signal-soft)] text-[var(--accent-signal)]">
-              {qa.summary.total_findings} QA items
-            </span>
-          </div>
-          <div className="mt-1.5 text-[11px] text-[var(--ink-muted)] font-mono">
-            240 ch × 2 cm + ch 240 air sensor · 0 errors
+          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
+            <Link href="/thickness/" className="btn-pill-dark">
+              <span>Explore Thickness</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/qa/" className="btn-pill-soft">
+              <span>Inspect Data QA</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Main Split Spatial-Analytical Mission Canvas (65% Map / 35% Synchronized Inspector) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      {/* Revolut Business "Let's run the numbers" 3-Card Contrast Strip */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+          <div className="text-xs font-medium text-white/65">Max Sea-Ice Thickening (May 3–15)</div>
+          <div className="mt-4">
+            <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
+              +32.0 cm
+            </div>
+            <p className="mt-2 text-xs text-white/75 leading-relaxed">
+              Flood-JF reached 193.5 cm vs Control 161.5 cm. All 5 Table 2 benchmarks match within
+              ±1.0 cm.
+            </p>
+          </div>
+        </div>
+
+        <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+          <div className="text-xs font-medium text-white/65">Published Field Observations</div>
+          <div className="mt-4">
+            <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
+              1,040
+            </div>
+            <p className="mt-2 text-xs text-white/75 leading-relaxed">
+              Exact thickness boreholes reconciled alongside 923 paired snow depths and 59 ice
+              salinity cores (3/3 paper match).
+            </p>
+          </div>
+        </div>
+
+        <div className="showcase-blue p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+          <div className="text-xs font-medium text-white/80">Automated Reproducibility</div>
+          <div className="mt-4">
+            <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
+              30 / 30
+            </div>
+            <p className="mt-2 text-xs text-white/85 leading-relaxed">
+              Pytest checks verifying Table 2 fits, relative_luminance_code.py, SIMBA channel 240
+              separation, and {qa.summary.total_findings} QA rules.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Spatial-Analytical Bento: Map + Synchronized Plot Inspector */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-8">
           <CambridgeBayMap
             areas={thickness.areas}
@@ -120,16 +118,14 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
           />
         </div>
 
-        {/* Synchronized Right Telemetry Rail */}
-        <aside className="lg:col-span-4 flex flex-col gap-4">
-          {/* Quick Plot Selector Strip */}
-          <div className="hud-panel p-4 space-y-3">
+        <aside className="lg:col-span-4 flex flex-col gap-5">
+          <div className="hud-panel p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-                Plot Telemetry Inspector
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                Plot inspector
               </h2>
-              <span className="text-[11px] font-mono text-[var(--ink-muted)]">
-                Click map or plot ID
+              <span className="text-xs font-medium text-[var(--ink-muted)]">
+                Click map or pill
               </span>
             </div>
 
@@ -141,10 +137,10 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                     key={a.area}
                     type="button"
                     onClick={() => setSelectedAreaCode(a.area)}
-                    className={`px-2 py-1 rounded text-xs font-mono cursor-pointer transition-colors border ${
+                    className={`px-3 py-1 rounded-full text-xs font-mono font-medium cursor-pointer transition-all ${
                       active
-                        ? "bg-[var(--accent-ice)] text-[#091016] border-[var(--accent-ice)] font-semibold"
-                        : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] border-[var(--border-hairline)] hover:border-[var(--border-strong)]"
+                        ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
+                        : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                     }`}
                   >
                     {a.area}
@@ -154,49 +150,47 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
             </div>
 
             {selectedArea && (
-              <div className="pt-3 border-t border-[var(--border-hairline)] space-y-3">
+              <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-lg font-mono font-semibold text-[var(--ink-primary)]">
+                    <div className="font-display text-xl font-bold text-[var(--ink-primary)]">
                       Plot {selectedArea.area}
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">{selectedArea.label}</div>
                   </div>
-                  <span
-                    className="px-2.5 py-1 rounded text-[11px] font-mono font-semibold text-[#0a1016]"
-                    style={{
-                      backgroundColor:
-                        selectedArea.treatment_group === "Control" ? "#94a3b8" : selectedArea.color,
-                    }}
-                  >
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
                     {selectedArea.treatment_group}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5">
-                  <div className="p-2.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
-                    <div className="text-[11px] text-[var(--ink-muted)]">May Mean Thickness</div>
-                    <div className="mt-0.5 text-lg font-mono font-semibold tabular-nums">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg-elevated)]">
+                    <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                      May Mean Thickness
+                    </div>
+                    <div className="mt-1 font-display text-xl font-bold tabular-nums text-[var(--ink-primary)]">
                       {selectedArea.may_matched_mean_cm !== null
                         ? `${selectedArea.may_matched_mean_cm.toFixed(1)} cm`
                         : "—"}
                     </div>
                     {selectedDelta !== null && selectedArea.treatment_group !== "Control" && (
-                      <div className="text-[11px] font-mono text-[var(--accent-ice)]">
+                      <div className="text-[11px] font-mono text-[var(--accent-blue)] mt-0.5">
                         {selectedDelta >= 0 ? "+" : ""}
                         {selectedDelta.toFixed(1)} cm vs Control
                       </div>
                     )}
                   </div>
 
-                  <div className="p-2.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
-                    <div className="text-[11px] text-[var(--ink-muted)]">May Snow &amp; Boreholes</div>
-                    <div className="mt-0.5 text-lg font-mono font-semibold tabular-nums">
+                  <div className="p-3.5 rounded-2xl bg-[var(--bg-elevated)]">
+                    <div className="text-[11px] font-medium text-[var(--ink-muted)]">
+                      Snow &amp; Boreholes
+                    </div>
+                    <div className="mt-1 font-display text-xl font-bold tabular-nums text-[var(--ink-primary)]">
                       {selectedArea.may_snow_mean_cm !== null
                         ? `${selectedArea.may_snow_mean_cm.toFixed(1)} cm`
                         : "—"}
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--ink-muted)]">
+                    <div className="text-[11px] font-mono text-[var(--ink-muted)] mt-0.5">
                       {selectedArea.may_matched_n} matched
                       {selectedArea.may_unmatched_n > 0
                         ? ` · ${selectedArea.may_unmatched_n} edge`
@@ -205,26 +199,26 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between p-2.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-xs font-mono">
-                  <span className="flex items-center gap-1.5 text-[var(--ink-secondary)]">
+                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[var(--bg-elevated)] text-xs">
+                  <span className="flex items-center gap-2 text-[var(--ink-secondary)] font-medium">
                     <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
-                    SIMBA Thermistor
+                    SIMBA string
                   </span>
                   {selectedArea.simba_file ? (
                     <Link
                       href="/simba/"
-                      className="text-[var(--accent-amber)] hover:underline inline-flex items-center gap-1"
+                      className="font-mono font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-1"
                     >
                       {selectedArea.simba_file}
-                      <ArrowUpRight className="w-3 h-3" />
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
                   ) : (
-                    <span className="text-[var(--ink-muted)]">Not deployed</span>
+                    <span className="font-mono text-[var(--ink-muted)]">None</span>
                   )}
                 </div>
 
                 {selectedArea.note && (
-                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed bg-[var(--accent-amber-soft)] border border-[var(--border-hairline)] rounded-md p-2.5">
+                  <p className="text-xs text-[var(--ink-secondary)] leading-relaxed rounded-2xl bg-[var(--accent-amber-soft)] px-3.5 py-2.5">
                     {selectedArea.note}
                   </p>
                 )}
@@ -232,31 +226,33 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
             )}
           </div>
 
-          {/* Live Table 2 Treatment Comparison Bar Scorecard */}
-          <div className="hud-panel p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div className="hud-panel p-6 flex-1 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-                Table 2 Verification (May 3–15)
+              <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+                Table 2 May benchmarks
               </h2>
               <Link
                 href="/thickness/"
-                className="text-xs font-mono text-[var(--accent-ice)] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-0.5"
               >
                 Full chart <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {thickness.table2_reproduction.map((row) => {
-                const widthPct = Math.min(100, Math.max(15, ((row.may_raw_mean_cm - 130) / 70) * 100));
-                const barColor = row.treatment === "Control" ? "#94a3b8" : row.color;
+                const widthPct = Math.min(
+                  100,
+                  Math.max(16, ((row.may_raw_mean_cm - 130) / 70) * 100)
+                );
+                const barColor = row.treatment === "Control" ? "#64748b" : row.color;
                 return (
-                  <div key={row.treatment} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                      <span className="font-sans font-medium text-[var(--ink-primary)]">
+                  <div key={row.treatment} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs tabular-nums">
+                      <span className="font-semibold text-[var(--ink-primary)]">
                         {row.treatment}
                       </span>
-                      <span>
+                      <span className="font-mono">
                         <span className="font-semibold text-[var(--ink-primary)]">
                           {row.may_raw_mean_cm.toFixed(1)} cm
                         </span>
@@ -265,7 +261,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                         </span>
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[var(--bg-inset)] overflow-hidden">
+                    <div className="h-2 rounded-full bg-[var(--bg-elevated)] overflow-hidden">
                       <div
                         className="h-full rounded-full"
                         style={{ width: `${widthPct}%`, backgroundColor: barColor }}
@@ -275,75 +271,147 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                 );
               })}
             </div>
-
-            <div className="pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-[11px] font-mono text-[var(--ink-muted)]">
-              <span>All 5 means within ±1.0 cm</span>
-              <span className="text-[var(--accent-emerald)]">pytest verified</span>
-            </div>
           </div>
         </aside>
       </section>
 
-      {/* Direct Module Workbench Launch Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
-        {[
-          {
-            href: "/thickness/",
-            title: "Thickness & Poly-2",
-            stat: "1,040 obs · 5/5 Table 2",
-            desc: "Raw borehole points, bounded order-2 polynomial curves, 95% CI bands, snow overlay.",
-            icon: Activity,
-            accent: "text-[var(--accent-ice)]",
-          },
-          {
-            href: "/luminance/",
-            title: "Luminance Scrubber",
-            stat: "45 daily histograms",
-            desc: "Worldview-style timeline playback (17 Feb → 7 Jul), normalized S.CTR curves, C2 drainage.",
-            icon: SunMedium,
-            accent: "text-[var(--accent-amber)]",
-          },
-          {
-            href: "/simba/",
-            title: "SIMBA 2D Thermal",
-            stat: "5 NetCDF · 240 ch",
-            desc: "Depth × time perceptual heatmaps (0–476 cm) + separated channel-240 air temp sensor.",
-            icon: Thermometer,
-            accent: "text-[var(--accent-signal)]",
-          },
-          {
-            href: "/salinity/",
-            title: "Salinity Core Profiler",
-            stat: "59 cores · 522 seg",
-            desc: "Vertical depth profiles comparing C-shaped controls vs surface flood brine spikes.",
-            icon: Droplets,
-            accent: "text-[#38bdf8]",
-          },
-          {
-            href: "/qa/",
-            title: "Data Quality Audit",
-            stat: `${qa.summary.total_findings} findings · 0 errors`,
-            desc: "Exact CSV line provenance, SIMBA C1/C2 discrepancy, downloadable QA CSV & JSON.",
-            icon: ShieldCheck,
-            accent: "text-[var(--accent-emerald)]",
-          },
-        ].map(({ href, title, stat, desc, icon: Icon, accent }) => (
-          <Link
-            key={href}
-            href={href}
-            className="hud-panel p-4 hover:border-[var(--border-glow)] transition-colors group flex flex-col justify-between gap-2"
-          >
-            <div>
-              <div className="flex items-center justify-between">
-                <Icon className={`w-4 h-4 ${accent}`} />
-                <ArrowUpRight className="w-4 h-4 text-[var(--ink-muted)] group-hover:text-[var(--accent-ice)] transition-colors" />
+      {/* Revolut-inspired Asymmetric 3 + 2 Bento Module Grid */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
+              Scientific workbenches
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)] mt-1">
+              Every module is powered by static JSON exports verified by pytest.
+            </p>
+          </div>
+          <Link href="/methodology/" className="btn-pill-soft text-xs h-9 px-4">
+            Read methodology &amp; caveats
+          </Link>
+        </div>
+
+        {/* Top Row: 3 Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              href: "/thickness/",
+              title: "Thickness & Poly-2",
+              badge: "1,040 obs · 5/5 Table 2",
+              desc: "Compare raw boreholes, order-2 polynomial curves, 95% Student-t CI bands, snow overlay, and excluded perimeter points.",
+              icon: Activity,
+              accentBg: "bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]",
+            },
+            {
+              href: "/luminance/",
+              title: "Luminance Scrubber",
+              badge: "45 daily histograms",
+              desc: "Step or auto-play daily drone orthomosaic brightness from Feb 17 to Jul 7 normalized to Supercontrol (S.CTR = 100).",
+              icon: SunMedium,
+              accentBg: "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]",
+            },
+            {
+              href: "/simba/",
+              title: "SIMBA 2D Thermal",
+              badge: "5 NetCDF · 240 channels",
+              desc: "Inspect 2D depth × time temperature heatmaps (0–476 cm) alongside separated channel-240 ambient air curves.",
+              icon: Thermometer,
+              accentBg: "bg-[var(--accent-signal-soft)] text-[var(--accent-signal)]",
+            },
+          ].map(({ href, title, badge, desc, icon: Icon, accentBg }) => (
+            <Link
+              key={href}
+              href={href}
+              className="hud-panel p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:border-[var(--border-strong)] transition-all"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className={`w-10 h-10 rounded-full flex items-center justify-center ${accentBg}`}>
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
+                    {badge}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[var(--ink-primary)]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm text-[var(--ink-secondary)] leading-relaxed">{desc}</p>
+                </div>
               </div>
-              <h3 className="mt-2.5 text-sm font-semibold text-[var(--ink-primary)]">{title}</h3>
-              <div className="text-[11px] font-mono text-[var(--accent-ice)] mt-0.5">{stat}</div>
-              <p className="mt-1.5 text-xs text-[var(--ink-muted)] leading-relaxed">{desc}</p>
+
+              <div className="flex justify-end">
+                <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-colors">
+                  <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Bottom Row: 2 Wider Bento Cards (including 1 Revolut Dark Showcase Card) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <Link
+            href="/salinity/"
+            className="hud-panel p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:border-[var(--border-strong)] transition-all"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
+                  <Droplets className="w-5 h-5" />
+                </span>
+                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
+                  59 cores · 522 segments
+                </span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-[var(--ink-primary)]">
+                  Salinity Core Profiler
+                </h3>
+                <p className="mt-2 text-sm text-[var(--ink-secondary)] leading-relaxed max-w-lg">
+                  Contrast C-shaped unflooded controls against 10–20 ppt surface brine spikes and
+                  inspect each 10 cm core segment with field QA annotations.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end">
+              <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </div>
           </Link>
-        ))}
+
+          <Link
+            href="/qa/"
+            className="showcase-dark p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:opacity-95 transition-opacity"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-[#22c58b]">
+                  <ShieldCheck className="w-5 h-5" />
+                </span>
+                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-white/10 text-white/90">
+                  {qa.summary.total_findings} findings · 0 parse errors
+                </span>
+              </div>
+              <div>
+                <h3 className="font-display text-2xl font-bold text-white">
+                  Data Quality Audit &amp; Exports
+                </h3>
+                <p className="mt-2 text-sm text-white/75 leading-relaxed max-w-lg">
+                  Full line-by-line anomaly trace across all 54 Zenodo files, C1/C2 SIMBA labeling
+                  audit, 12 explicit transformations, and downloadable QA CSV/JSON.
+                </p>
+              </div>
+            </div>
+            <div className="flex justify-end">
+              <span className="w-9 h-9 rounded-full bg-white text-[#191c1f] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <ArrowRight className="w-4 h-4" />
+              </span>
+            </div>
+          </Link>
+        </div>
       </section>
     </div>
   );

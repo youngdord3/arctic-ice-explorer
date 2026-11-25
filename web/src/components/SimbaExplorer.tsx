@@ -53,15 +53,14 @@ export default function SimbaExplorer() {
     };
     const [zmin, zmax] = bounds[rangeMode];
 
-    // Perceptual diverging polar colorscale (ui-ux-pro-max #124: no rainbow/jet)
     const polarScale: [number, string][] = [
       [0.0, "#081d58"],
       [0.2, "#1d4e89"],
-      [0.4, "#0098a6"],
+      [0.4, "#0075eb"],
       [0.65, "#7dd3fc"],
       [0.82, "#f1f5f9"],
-      [0.92, "#f7d354"],
-      [1.0, "#f5592b"],
+      [0.92, "#f7c948"],
+      [1.0, "#e5482b"],
     ];
 
     return [
@@ -105,7 +104,7 @@ export default function SimbaExplorer() {
         name: "Channel 240 — Ambient air (°C)",
         x: sliced.times,
         y: sliced.air,
-        line: { color: "#00c4d1", width: 1.8 },
+        line: { color: "#0075eb", width: 2 },
         hovertemplate: "Time: %{x}<br>Air temp (ch 240): %{y:.2f} °C<extra></extra>",
       },
     ];
@@ -122,40 +121,42 @@ export default function SimbaExplorer() {
   const hasReadmeWindow = Boolean(buoy.readme_start && buoy.readme_end);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2">
-            <Thermometer className="w-6 h-6 text-[var(--accent-signal)]" />
-            SIMBA thermistor string heatmaps (Phase A)
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-signal-soft)] text-[var(--accent-signal)] text-xs font-semibold">
+            <Thermometer className="w-3.5 h-3.5" />
+            <span>5 NetCDF Strings · 4 Physical Buoys · Phase A</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+            SIMBA thermistor heatmaps
           </h1>
-          <p className="text-sm text-[var(--ink-secondary)]">
-            2D vertical temperature profiles across all <strong>5 NetCDF files</strong> from the{" "}
-            <strong>4 physical SIMBA buoys</strong>. Channels 0–239 run top-down (air → snow → ice →
-            ocean); channel 240 is separated below as the external ambient air reference sensor.
+          <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
+            2D vertical temperature profiles across all <strong>5 NetCDF files</strong>. Channels
+            0–239 run top-down (air → snow → ice → ocean); channel 240 is separated below as the
+            external ambient air sensor.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1 bg-[var(--bg-elevated)] p-1 rounded-full border border-[var(--border-hairline)]">
           {(["winter", "melt", "full"] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setRangeMode(m)}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer border ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
                 rangeMode === m
-                  ? "bg-[var(--accent-ice-soft)] text-[var(--accent-ice)] border-[var(--border-glow)]"
-                  : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]"
+                  ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
-              {m === "winter" ? "Scale: -34..+2°C" : m === "melt" ? "Scale: -4..+10°C" : "Scale: Full"}
+              {m === "winter" ? "-34..+2°C" : m === "melt" ? "-4..+10°C" : "Full range"}
             </button>
           ))}
         </div>
       </section>
 
-      {/* Buoy Selector Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {data.buoys.map((b) => {
           const active = b.id === buoy.id;
           return (
@@ -163,26 +164,22 @@ export default function SimbaExplorer() {
               key={b.id}
               type="button"
               onClick={() => setSelectedId(b.id)}
-              className={`text-left p-3 rounded-lg border cursor-pointer transition-colors ${
+              className={`text-left p-4 rounded-[20px] border cursor-pointer transition-all ${
                 active
-                  ? "bg-[var(--accent-ice-soft)] border-[var(--accent-ice)]"
-                  : "bg-[var(--bg-surface)] border-[var(--border-hairline)] hover:border-[var(--border-strong)]"
+                  ? "showcase-dark !rounded-[20px] !shadow-md"
+                  : "bg-[var(--bg-surface)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] shadow-[var(--shadow-card)]"
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                <span className={`font-display text-sm font-bold ${active ? "text-white" : "text-[var(--ink-primary)]"}`}>
                   {b.id}
                 </span>
-                <Radio
-                  className={`w-3.5 h-3.5 ${
-                    active ? "text-[var(--accent-ice)]" : "text-[var(--ink-muted)]"
-                  }`}
-                />
+                <Radio className={`w-4 h-4 ${active ? "text-[#3b9eff]" : "text-[var(--ink-muted)]"}`} />
               </div>
-              <div className="mt-1 text-[11px] font-mono text-[var(--ink-muted)] tabular-nums">
+              <div className={`mt-1.5 text-[11px] font-mono tabular-nums ${active ? "text-white/75" : "text-[var(--ink-muted)]"}`}>
                 {b.total_steps} steps · {b.temp_min_c}°..{b.temp_max_c}°C
               </div>
-              <div className="mt-1 text-[10px] font-mono text-[var(--accent-amber)]">
+              <div className={`mt-1 text-[10px] font-mono ${active ? "text-[#f7c948]" : "text-[var(--accent-blue)]"}`}>
                 {b.readme_start ? `README: ${b.readme_start}→${b.readme_end}` : "Full record active"}
               </div>
             </button>
@@ -190,19 +187,18 @@ export default function SimbaExplorer() {
         })}
       </div>
 
-      {/* Active Buoy Context + README Window Toggle */}
-      <div className="hud-panel p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="space-y-1">
+      <div className="hud-panel p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
             <span className="font-semibold text-[var(--ink-primary)]">{buoy.filename}</span>
-            <span className="px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
-              Physical unit: {buoy.buoy_id}
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
+              Unit: {buoy.buoy_id}
             </span>
-            <span className="px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
-              Displayed steps: {sliced.times.length} / {buoy.total_steps}
+            <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
+              Steps: {sliced.times.length} / {buoy.total_steps}
             </span>
             {buoy.nan_count > 0 && (
-              <span className="px-2 py-0.5 rounded bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
                 {buoy.nan_count} NaNs
               </span>
             )}
@@ -211,26 +207,25 @@ export default function SimbaExplorer() {
         </div>
 
         {hasReadmeWindow && (
-          <label className="flex items-center gap-2 text-xs font-mono cursor-pointer shrink-0 px-3 py-2 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
+          <label className="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0 px-4 py-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
             <input
               type="checkbox"
               checked={useReadmeWindow}
               onChange={(e) => setUseReadmeWindow(e.target.checked)}
-              className="accent-[var(--accent-ice)]"
+              className="accent-[var(--accent-blue)]"
             />
-            <span>Apply README active window</span>
+            <span>Apply README window</span>
           </label>
         )}
       </div>
 
-      {/* Main 2D Heatmap */}
-      <section className="hud-panel p-4">
-        <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-hairline)]">
-          <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
-            Vertical temperature field — {buoy.id} (channels 0–239, 4 cm display stride)
+      <section className="hud-panel p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+          <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+            Vertical temperature field — {buoy.id} (channels 0–239, 4 cm stride)
           </h2>
-          <span className="text-[11px] font-mono text-[var(--ink-muted)]">
-            Perceptual polar colorscale (no rainbow/jet)
+          <span className="text-xs font-mono text-[var(--ink-muted)]">
+            Perceptual polar colorscale
           </span>
         </div>
         <PlotlyChart
@@ -241,14 +236,13 @@ export default function SimbaExplorer() {
         />
       </section>
 
-      {/* Separated Channel 240 Ambient Air Temperature Strip */}
-      <section className="hud-panel p-4">
-        <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-hairline)]">
-          <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+          <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Separated channel 240 — External ambient air temperature
           </h2>
-          <span className="text-[11px] font-mono text-[var(--accent-ice)]">
-            Prevented from plotting at 480 cm ocean bottom
+          <span className="text-xs font-mono text-[var(--accent-blue)]">
+            Separated from 480 cm ocean bottom
           </span>
         </div>
         <PlotlyChart
@@ -266,7 +260,7 @@ export default function SimbaExplorer() {
                 x1: 1,
                 y0: 0,
                 y1: 0,
-                line: { color: "#f5592b", width: 1, dash: "dot" },
+                line: { color: "#e5482b", width: 1, dash: "dot" },
               },
             ],
           }}
@@ -275,8 +269,7 @@ export default function SimbaExplorer() {
         />
       </section>
 
-      {/* C1/C2 Labeling Discrepancy & Phase B Note */}
-      <div className="hud-panel px-4 py-3 border-l-4 border-l-[var(--accent-amber)] flex items-start gap-2.5 text-xs text-[var(--ink-secondary)]">
+      <div className="hud-panel px-5 py-4 flex items-start gap-3 text-xs text-[var(--ink-secondary)]">
         <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div>
@@ -287,8 +280,8 @@ export default function SimbaExplorer() {
             <strong className="text-[var(--ink-primary)]">Phase B roadmap:</strong> Melt-rate and
             interface thickness estimation (reference isotherm{" "}
             <span className="font-mono">-0.5 °C</span>, sensitivity{" "}
-            <span className="font-mono">-0.2 °C ↔ -1.5 °C</span>) will be added only after full
-            verification against the manuscript&apos;s interface-detection algorithm.
+            <span className="font-mono">-0.2 °C ↔ -1.5 °C</span>) awaits interface-detection
+            verification.
           </div>
         </div>
       </div>

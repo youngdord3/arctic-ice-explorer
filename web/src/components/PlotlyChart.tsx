@@ -27,11 +27,11 @@ export default function PlotlyChart({
     let plotlyModule: typeof import("plotly.js-cartesian-dist-min").default | null = null;
 
     const isDark = theme === "dark";
-    const textColor = isDark ? "#cbd5e1" : "#334155";
-    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#e2e8ec";
-    const axisLineColor = isDark ? "rgba(255,255,255,0.22)" : "#b0c2cc";
-    const hoverBg = isDark ? "#1c222e" : "#ffffff";
-    const hoverBorder = isDark ? "rgba(0,196,209,0.5)" : "#008b99";
+    const textColor = isDark ? "#c7cfd9" : "#4e5863";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#edf1f5";
+    const axisLineColor = isDark ? "rgba(255,255,255,0.16)" : "#d5dde5";
+    const hoverBg = isDark ? "#191c1f" : "#ffffff";
+    const hoverBorder = isDark ? "rgba(59,158,255,0.5)" : "#0075eb";
 
     const mergeAxis = (axis: unknown) => {
       const base = (axis && typeof axis === "object" ? axis : {}) as Record<string, unknown>;
@@ -40,7 +40,7 @@ export default function PlotlyChart({
         linecolor: axisLineColor,
         zerolinecolor: gridColor,
         tickfont: { family: "JetBrains Mono, monospace", size: 11, color: textColor },
-        titlefont: { family: "IBM Plex Sans, system-ui, sans-serif", size: 12, color: textColor },
+        titlefont: { family: "Inter, system-ui, sans-serif", size: 12, color: textColor },
         ...base,
       };
     };
@@ -49,14 +49,18 @@ export default function PlotlyChart({
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: {
-        family: "IBM Plex Sans, system-ui, sans-serif",
+        family: "Inter, system-ui, sans-serif",
         size: 12,
         color: textColor,
       },
       hoverlabel: {
         bgcolor: hoverBg,
         bordercolor: hoverBorder,
-        font: { family: "JetBrains Mono, monospace", size: 11, color: isDark ? "#eef2f6" : "#101d20" },
+        font: {
+          family: "Inter, system-ui, sans-serif",
+          size: 12,
+          color: isDark ? "#ffffff" : "#191c1f",
+        },
       },
       ...layout,
       xaxis: mergeAxis(layout.xaxis),

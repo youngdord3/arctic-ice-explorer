@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import NavShell from "@/components/NavShell";
 import { ThemeProvider } from "@/components/ThemeContext";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-display",
+  weight: ["500", "600", "700", "800"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-body",
   weight: ["400", "500", "600", "700"],
 });
 
@@ -17,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Arctic Ice Explorer — Cambridge Bay 2024/25 Geospatial & Telemetry Platform",
+  title: "Arctic Ice Explorer — Cambridge Bay 2024/25",
   description:
-    "Independent open-source geospatial and scientific data explorer reproducing the Real Ice 2024/25 Cambridge Bay sea-ice campaign (CC BY 4.0).",
+    "Independent open-source geospatial and scientific data platform reproducing the Real Ice 2024/25 Cambridge Bay sea-ice campaign (CC BY 4.0).",
 };
 
 export default function RootLayout({
@@ -30,8 +36,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${ibmPlexSans.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <ThemeProvider>

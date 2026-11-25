@@ -6,19 +6,22 @@ export default function MethodologyPage() {
 
   return (
     <article className="max-w-4xl space-y-6">
-      <header className="space-y-2 border-b border-[var(--border-hairline)] pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2">
-          <BookOpen className="w-6 h-6 text-[var(--accent-ice)]" />
+      <header className="space-y-2.5 pb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>Scientific Provenance &amp; Guardrails</span>
+        </div>
+        <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
           Methodology, caveats &amp; attribution
         </h1>
-        <p className="text-sm text-[var(--ink-secondary)]">
-          Scientific rules, statistical choices, and verified discrepancies documented during the
+        <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
+          Statistical rules, licensing, and verified discrepancies documented during the
           reproduction of the 2024/25 Cambridge Bay artificial flooding dataset.
         </p>
       </header>
 
-      <section className="hud-panel p-5 space-y-3">
-        <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6 space-y-3">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
           1. Sources, license &amp; community credit
         </h2>
         <ul className="space-y-2 text-sm text-[var(--ink-secondary)] list-disc pl-5">
@@ -38,7 +41,7 @@ export default function MethodologyPage() {
               href="https://doi.org/10.5281/zenodo.19120738"
               target="_blank"
               rel="noreferrer"
-              className="font-mono underline text-[var(--accent-ice)]"
+              className="font-mono underline text-[var(--accent-blue)]"
             >
               10.5281/zenodo.19120738
             </a>{" "}
@@ -54,7 +57,7 @@ export default function MethodologyPage() {
               href="https://doi.org/10.1029/2025EF007894"
               target="_blank"
               rel="noreferrer"
-              className="font-mono underline text-[var(--accent-ice)]"
+              className="font-mono underline text-[var(--accent-blue)]"
             >
               10.1029/2025EF007894
             </a>
@@ -71,8 +74,8 @@ export default function MethodologyPage() {
         </ul>
       </section>
 
-      <section className="hud-panel p-5 space-y-2.5 text-sm text-[var(--ink-secondary)]">
-        <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
           2. Statistical rules &amp; reproducibility verification
         </h2>
         <p>{analysis.metadata.method_note}</p>
@@ -81,12 +84,12 @@ export default function MethodologyPage() {
           162.0 cm exact match). All 5 Table 2 values lie inside the 95% Student-t CI of the
           order-2 polynomial evaluated at midpoint <code>2025-05-09</code>. Luminance series match{" "}
           <code>relative_luminance_code.py</code> to <code>&lt; 1e-3</code> across the May 23 – Jul
-          3 window (all verified by 30 automated <code>pytest</code> checks).
+          3 window (verified by 30 automated <code>pytest</code> checks).
         </p>
       </section>
 
-      <section className="hud-panel p-5 space-y-2.5 text-sm text-[var(--ink-secondary)]">
-        <h2 className="text-base font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6 space-y-2.5 text-sm text-[var(--ink-secondary)]">
+        <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
           3. Verified data caveats
         </h2>
         <ul className="space-y-2 list-disc pl-5">

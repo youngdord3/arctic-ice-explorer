@@ -8,7 +8,7 @@ import type { LuminanceAnalysis } from "@/lib/types";
 
 export default function LuminanceExplorer() {
   const [data, setData] = useState<LuminanceAnalysis | null>(null);
-  const [dayIndex, setDayIndex] = useState<number>(18); // Starts near late May melt onset
+  const [dayIndex, setDayIndex] = useState<number>(18);
   const [playing, setPlaying] = useState<boolean>(false);
   const [paperWindowOnly, setPaperWindowOnly] = useState<boolean>(true);
   const [showFeb, setShowFeb] = useState<boolean>(false);
@@ -68,8 +68,8 @@ export default function LuminanceExplorer() {
       x: rows.map((r) => r.date_iso),
       y: rows.map((r) => r.relative_to_s_ctr[g]),
       line: {
-        color: data.groups[g]?.color ?? "#00c4d1",
-        width: g === "S.CTR" ? 1.5 : 2.3,
+        color: data.groups[g]?.color ?? "#0075eb",
+        width: g === "S.CTR" ? 1.5 : 2.4,
         dash: g === "S.CTR" ? "dash" : "solid",
       },
       marker: { size: 4 },
@@ -93,7 +93,7 @@ export default function LuminanceExplorer() {
           x1: "2025-05-29",
           y0: 0,
           y1: 1,
-          line: { color: "#10b981", width: 1.4, dash: "dot" },
+          line: { color: "#0b875b", width: 1.4, dash: "dot" },
         },
         ...(currentDate
           ? [
@@ -105,7 +105,7 @@ export default function LuminanceExplorer() {
                 x1: currentDate,
                 y0: 0,
                 y1: 1,
-                line: { color: "#f7d354", width: 2 },
+                line: { color: "#0075eb", width: 2 },
               },
             ]
           : []),
@@ -119,7 +119,7 @@ export default function LuminanceExplorer() {
           text: "C2 pond drainage (29 May)",
           showarrow: false,
           yanchor: "bottom",
-          font: { size: 10, color: "#10b981" },
+          font: { size: 10, color: "#0b875b" },
         },
       ],
     }),
@@ -136,7 +136,7 @@ export default function LuminanceExplorer() {
         name: g,
         x: currentHist.bins,
         y: currentHist.groups[g].perc,
-        line: { color: data.groups[g]?.color ?? "#00c4d1", width: 2 },
+        line: { color: data.groups[g]?.color ?? "#0075eb", width: 2.2 },
         hovertemplate: `<b>${g}</b> · Bin %{x}: %{y:.2f}%<extra></extra>`,
       }));
   }, [data, currentHist, activeGroups]);
@@ -151,7 +151,7 @@ export default function LuminanceExplorer() {
         name: g,
         x: currentHist.bins,
         y: currentHist.groups[g].cumul,
-        line: { color: data.groups[g]?.color ?? "#00c4d1", width: 2 },
+        line: { color: data.groups[g]?.color ?? "#0075eb", width: 2.2 },
         hovertemplate: `<b>${g}</b> · Bin %{x}: %{y:.1f}% cumulative<extra></extra>`,
       }));
   }, [data, currentHist, activeGroups]);
@@ -167,17 +167,20 @@ export default function LuminanceExplorer() {
   const missingOnDay = activeGroups.filter((g) => currentHist?.groups[g]?.missing);
 
   return (
-    <div className="space-y-5 pb-24">
+    <div className="space-y-6 pb-24">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-        <div className="space-y-1.5 max-w-3xl">
-          <h1 className="text-2xl font-semibold tracking-tight text-[var(--ink-primary)] flex items-center gap-2">
-            <SunMedium className="w-6 h-6 text-[var(--accent-amber)]" />
-            Drone relative luminance explorer (45 days)
+        <div className="space-y-2.5 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] text-xs font-semibold">
+            <SunMedium className="w-3.5 h-3.5" />
+            <span>Drone Orthomosaics · 45 Daily Histograms</span>
+          </div>
+          <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+            Relative luminance explorer
           </h1>
-          <p className="text-sm text-[var(--ink-secondary)]">
+          <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
             Reproduces <code className="font-mono">relative_luminance_code.py</code> from Zenodo
             (weighted mean luminance bin normalized to Supercontrol{" "}
-            <code className="font-mono">S.CTR = 100</code>) and lets you scrub every daily 100-bin
+            <code className="font-mono">S.CTR = 100</code>) and scrubs every daily 100-bin
             distribution across winter and melt season.
           </p>
         </div>
@@ -186,10 +189,10 @@ export default function LuminanceExplorer() {
           <button
             type="button"
             onClick={() => setPaperWindowOnly((v) => !v)}
-            className={`px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer border ${
+            className={`px-4 h-10 rounded-full text-xs font-semibold cursor-pointer transition-all ${
               paperWindowOnly
-                ? "bg-[var(--accent-ice-soft)] text-[var(--accent-ice)] border-[var(--border-glow)]"
-                : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border-[var(--border-hairline)]"
+                ? "bg-[var(--ink-primary)] text-[var(--bg-surface)]"
+                : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border border-[var(--border-hairline)]"
             }`}
           >
             {paperWindowOnly ? "Window: 23 May – 3 Jul (Paper)" : "Window: All 45 Days (Feb – Jul)"}
@@ -197,15 +200,14 @@ export default function LuminanceExplorer() {
           <button
             type="button"
             onClick={() => setShowFeb((v) => !v)}
-            className="px-3 py-1.5 rounded-md text-xs font-mono cursor-pointer bg-[var(--bg-surface)] text-[var(--ink-secondary)] border border-[var(--border-hairline)] hover:border-[var(--border-strong)]"
+            className="btn-pill-soft h-10 px-4 text-xs"
           >
             {showFeb ? "Hide Feb column" : "Include Feb column"}
           </button>
         </div>
       </section>
 
-      {/* Scientific Caveat Strip */}
-      <div className="hud-panel px-4 py-3 border-l-4 border-l-[var(--accent-amber)] flex items-start gap-2.5 text-xs text-[var(--ink-secondary)]">
+      <div className="hud-panel px-5 py-3.5 flex items-start gap-3 text-xs text-[var(--ink-secondary)]">
         <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" />
         <div>
           <strong className="text-[var(--ink-primary)]">Scientific caveat:</strong>{" "}
@@ -213,7 +215,6 @@ export default function LuminanceExplorer() {
         </div>
       </div>
 
-      {/* Group Toggles */}
       <div className="flex flex-wrap gap-2">
         {(showFeb ? data.metadata.active_groups : data.metadata.paper_groups).map((g) => {
           const active = visibleGroups[g] ?? true;
@@ -224,14 +225,14 @@ export default function LuminanceExplorer() {
               key={g}
               type="button"
               onClick={() => setVisibleGroups((prev) => ({ ...prev, [g]: !active }))}
-              className={`px-3 py-1.5 rounded-md text-xs font-mono flex items-center gap-2 border cursor-pointer transition-opacity ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-mono flex items-center gap-2 border cursor-pointer transition-all ${
                 active
-                  ? "bg-[var(--bg-surface)] border-[var(--border-strong)] opacity-100"
-                  : "bg-[var(--bg-inset)] border-[var(--border-hairline)] opacity-45"
+                  ? "bg-[var(--bg-surface)] border-[var(--border-strong)] shadow-sm opacity-100"
+                  : "bg-[var(--bg-elevated)] border-transparent opacity-45"
               }`}
             >
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: meta?.color }} />
-              <span className="text-[var(--ink-primary)]">{g}</span>
+              <span className="text-[var(--ink-primary)] font-semibold">{g}</span>
               <span className="text-[var(--ink-muted)] tabular-nums">
                 {val !== null && val !== undefined ? val.toFixed(1) : "NaN"}
               </span>
@@ -240,14 +241,13 @@ export default function LuminanceExplorer() {
         })}
       </div>
 
-      {/* Normalized Daily Time-Series */}
-      <section className="hud-panel p-4">
-        <div className="flex items-baseline justify-between gap-2 pb-2 border-b border-[var(--border-hairline)]">
-          <h2 className="text-sm font-semibold text-[var(--ink-primary)]">
+      <section className="hud-panel p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
+          <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Relative luminance normalized to Supercontrol (S.CTR = 100)
           </h2>
-          <span className="text-xs font-mono text-[var(--accent-amber)]">
-            Active scrubber cursor: {currentDate}
+          <span className="text-xs font-mono font-semibold text-[var(--accent-blue)]">
+            Cursor: {currentDate}
           </span>
         </div>
         <PlotlyChart
@@ -258,18 +258,17 @@ export default function LuminanceExplorer() {
         />
       </section>
 
-      {/* Active Day Histogram + CDF Pair */}
       {missingOnDay.length > 0 && (
-        <div className="hud-panel px-4 py-2.5 border-l-4 border-l-[var(--accent-signal)] text-xs font-mono text-[var(--accent-signal)]">
+        <div className="hud-panel px-5 py-3 text-xs font-mono text-[var(--accent-signal)] bg-[var(--accent-signal-soft)]">
           QA notice on {currentDate} ({currentHist?.source_file}): {missingOnDay.join(", ")} column
           is 100% NaN in the source Zenodo CSV.
         </div>
       )}
 
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="hud-panel p-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
-            <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="hud-panel p-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
+            <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Luminance distribution ({currentDate})
             </h3>
             <span className="text-[11px] font-mono text-[var(--ink-muted)]">
@@ -289,13 +288,13 @@ export default function LuminanceExplorer() {
           />
         </div>
 
-        <div className="hud-panel p-4">
-          <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
-            <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+        <div className="hud-panel p-6">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
+            <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Cumulative distribution CDF ({currentDate})
             </h3>
             <span className="text-[11px] font-mono text-[var(--ink-muted)]">
-              Right-shifted curve = brighter surface
+              Right-shifted = brighter surface
             </span>
           </div>
           <PlotlyChart
@@ -312,14 +311,14 @@ export default function LuminanceExplorer() {
         </div>
       </section>
 
-      {/* Docked NASA Worldview-style Bottom Timeline Scrubber */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-4xl hud-glass px-4 py-3 shadow-2xl">
+      {/* Docked Pill Timeline Scrubber */}
+      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-3xl hud-glass !rounded-full px-5 py-2.5">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause playback" : "Play timeline"}
-            className="p-2 rounded-md bg-[var(--accent-ice)] text-[#091016] hover:opacity-90 cursor-pointer shrink-0"
+            className="w-9 h-9 rounded-full bg-[var(--accent-blue)] text-white flex items-center justify-center hover:bg-[var(--accent-blue-hover)] cursor-pointer shrink-0"
           >
             {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
@@ -331,14 +330,14 @@ export default function LuminanceExplorer() {
               setDayIndex((i) => Math.max(0, i - 1));
             }}
             aria-label="Previous day"
-            className="p-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] cursor-pointer shrink-0"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
 
-          <div className="flex-1 min-w-0 space-y-1">
+          <div className="flex-1 min-w-0 space-y-0.5">
             <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-              <span className="font-semibold text-[var(--accent-ice)]">{currentDate}</span>
+              <span className="font-semibold text-[var(--accent-blue)]">{currentDate}</span>
               <span className="text-[var(--ink-muted)]">
                 Day {dayIndex + 1} / {data.dates.length}
               </span>
@@ -353,7 +352,7 @@ export default function LuminanceExplorer() {
                 setPlaying(false);
                 setDayIndex(Number(e.target.value));
               }}
-              className="w-full accent-[var(--accent-ice)] cursor-pointer"
+              className="w-full accent-[var(--accent-blue)] cursor-pointer"
             />
           </div>
 
@@ -364,7 +363,7 @@ export default function LuminanceExplorer() {
               setDayIndex((i) => Math.min(data.dates.length - 1, i + 1));
             }}
             aria-label="Next day"
-            className="p-1.5 rounded border border-[var(--border-hairline)] bg-[var(--bg-elevated)] hover:border-[var(--border-strong)] cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] cursor-pointer shrink-0"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
