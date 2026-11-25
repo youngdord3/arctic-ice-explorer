@@ -2,7 +2,7 @@
 
 Open-source tools to explore and **reproduce** the results of the Real Ice 2024/25 sea-ice flooding experiment in Cambridge Bay, Nunavut (Canada).
 
-> **Status:** M1 completed (data loaders, QA engine, methodology notes, 23/23 `pytest` passing). See [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md) and [`docs/methodology.md`](docs/methodology.md).
+> **Status:** M2 completed (Table 2 reproducibility verified via 27/27 `pytest`, static Next.js frontend with Thickness, QA Inspector, and Methodology pages). See [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md) and [`docs/methodology.md`](docs/methodology.md).
 
 ## Goals
 
@@ -13,18 +13,25 @@ Open-source tools to explore and **reproduce** the results of the Real Ice 2024/
 ## Quick start
 
 ```powershell
+# 1. Python pipeline
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r pipeline\requirements.txt
 
 # Download the official dataset from Zenodo (checksums verified, videos skipped)
 .\.venv\Scripts\python.exe pipeline\src\fetch_zenodo.py
 
-# Run the M1 QA engine (generates data/processed/qa_report.json & qa_findings.csv)
+# Export processed JSON/CSV artifacts (data/processed/ and web/public/data/)
 $env:PYTHONPATH = "pipeline\src"
-.\.venv\Scripts\python.exe pipeline\src\qa.py
+.\.venv\Scripts\python.exe pipeline\src\export.py
 
-# Run the test suite
+# Run the reproducibility & QA test suite (27 tests)
 .\.venv\Scripts\python.exe -m pytest -c pipeline\pyproject.toml pipeline\tests -v
+
+# 2. Static web frontend (Next.js + Plotly)
+cd web
+npm install
+npm run dev       # http://localhost:3000
+npm run build     # static export into web/out/
 ```
 
 Raw data is **not** stored in this repository: it is always downloaded from the original Zenodo record.

@@ -1,0 +1,704 @@
+{
+  "generated_at": "2026-11-25T18:57:14+00:00",
+  "raw_dir": "C:\\Users\\Dorde\\Desktop\\arctic-ice-explorer\\data\\raw",
+  "summary": {
+    "total_findings": 57,
+    "by_severity": {
+      "error": 0,
+      "warning": 32,
+      "info": 25
+    },
+    "total_transformations": 12,
+    "counts": {
+      "ice_snow": {
+        "raw_rows": 1076,
+        "non_empty_rows": 1051,
+        "ice_thickness_observations": 1040,
+        "snow_depth_raw_observations": 934,
+        "snow_depth_paired_observations": 923,
+        "snow_only_rows": 11
+      },
+      "salinity": {
+        "rows": 522,
+        "salinity_cores": 59,
+        "segment_1_rows": 59,
+        "core_length_non_null_rows": 63
+      },
+      "luminance": {
+        "histogram_files": 45,
+        "distinct_column_layouts": 2,
+        "rows_standardized": 4500
+      },
+      "simba": {
+        "simba_files": 5,
+        "physical_buoys": 4
+      }
+    }
+  },
+  "count_reconciliation": [
+    {
+      "metric": "Ice thickness observations",
+      "dataset_raw": 1040,
+      "dataset_reconciled": 1040,
+      "paper_reported": 1040,
+      "matches_paper": true,
+      "note": "Exact match after dropping 25 blank CSV rows and 11 snow-only rows on 20-May-25."
+    },
+    {
+      "metric": "Snow depth observations",
+      "dataset_raw": 934,
+      "dataset_reconciled": 923,
+      "paper_reported": 923,
+      "matches_paper": true,
+      "note": "934 raw minus 11 snow-only Marker rows on 20-May-25 (Thickness=NaN) = 923 exact match."
+    },
+    {
+      "metric": "Salinity ice cores",
+      "dataset_raw": 59,
+      "dataset_reconciled": 59,
+      "paper_reported": 59,
+      "matches_paper": true,
+      "note": "59 unique cores (matching segment==1 count); 63 non-null core_length cells reflect repetition across segments of the first 10 cores."
+    }
+  ],
+  "transformations": [
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "drop_empty_rows",
+      "count": 25,
+      "description": "Dropped completely blank (all-null) rows from raw CSV.",
+      "example_rows": [
+        1053,
+        1054,
+        1055,
+        1056,
+        1057,
+        1058,
+        1059,
+        1060,
+        1061,
+        1062
+      ]
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "drop_all_null_column",
+      "count": 1,
+      "description": "Dropped unused 'Time' column (100% NaN across all rows).",
+      "example_rows": []
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "strip_area_whitespace",
+      "count": 1,
+      "description": "Stripped leading/trailing whitespace in 'Area' while preserving 'area_raw'.",
+      "example_rows": [
+        309
+      ]
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "normalize_dates_iso8601",
+      "count": 1051,
+      "description": "Parsed Date/DateReiced/DateReiced2 from '%d-%b-%y' to ISO 8601 (YYYY-MM-DD).",
+      "example_rows": []
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "normalize_point_labels",
+      "count": 44,
+      "description": "Standardized case/spelling aliases in 'Point' (e.g., Center->Centre, marker->Marker, East->E) into 'point_norm'.",
+      "example_rows": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        374,
+        375,
+        376,
+        377,
+        378
+      ]
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "tag_non_standard_area",
+      "count": 3,
+      "description": "Tagged combined/non-standard Area labels (e.g., 'R2-R4') as 'Unassigned (Combined)' rather than dropping them.",
+      "example_rows": [
+        178,
+        179,
+        180
+      ]
+    },
+    {
+      "dataset": "ice_snow_data_final.csv",
+      "rule": "tag_snow_only_rows",
+      "count": 11,
+      "description": "Tagged snow-only rows (Thickness=NaN, Snow present; 20-May-25) via 'is_snow_only' to reconcile 934 raw vs 923 paired snow obs.",
+      "example_rows": [
+        1042,
+        1043,
+        1044,
+        1045,
+        1046,
+        1047,
+        1048,
+        1049,
+        1050,
+        1051
+      ]
+    },
+    {
+      "dataset": "salinity.csv",
+      "rule": "normalize_dates_iso8601",
+      "count": 522,
+      "description": "Unified 'M/D/YY' dates (different from ice_snow_data_final.csv) into ISO 8601 (YYYY-MM-DD).",
+      "example_rows": []
+    },
+    {
+      "dataset": "salinity.csv",
+      "rule": "split_and_clean_notes",
+      "count": 479,
+      "description": "Split concatenated 'notes' ('primary - secondary') and converted literal 'nan - nan' strings to null.",
+      "example_rows": []
+    },
+    {
+      "dataset": "*_histogram.csv",
+      "rule": "align_column_layouts_by_name",
+      "count": 2,
+      "description": "Aligned 2 distinct CSV column orderings across 45 histogram files by reading strictly by column name.",
+      "example_rows": []
+    },
+    {
+      "dataset": "*_histogram.csv",
+      "rule": "exclude_empty_nexp_columns",
+      "count": 45,
+      "description": "Excluded always-NaN '(NEXP)' columns (Dec+Jan, Dec+Jan+Feb) from standardized table.",
+      "example_rows": []
+    },
+    {
+      "dataset": "SIMBA*.nc",
+      "rule": "separate_air_sensor_channel_240",
+      "count": 5,
+      "description": "Separated channel index 240 (ambient air reference sensor) from channels 0..239 (240 thermistors, 2 cm top-down spacing) and attached CF-style units ('degC').",
+      "example_rows": []
+    }
+  ],
+  "findings": [
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 1053,
+      "column": null,
+      "value": "25 rows (lines 1053..1077)",
+      "rule": "empty_rows",
+      "severity": "warning",
+      "message": "Found 25 completely blank rows in raw CSV."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": null,
+      "column": "Time",
+      "value": "100% NaN",
+      "rule": "unused_empty_column",
+      "severity": "info",
+      "message": "Column 'Time' contains only missing values across all rows."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 309,
+      "column": "Area",
+      "value": "'R1 '",
+      "rule": "area_whitespace",
+      "severity": "warning",
+      "message": "Area label contains trailing/leading whitespace."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 178,
+      "column": "Area",
+      "value": "R2-R4",
+      "rule": "non_standard_area",
+      "severity": "warning",
+      "message": "Combined/non-standard area label cannot be assigned to a single experimental plot."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 179,
+      "column": "Area",
+      "value": "R2-R4",
+      "rule": "non_standard_area",
+      "severity": "warning",
+      "message": "Combined/non-standard area label cannot be assigned to a single experimental plot."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 180,
+      "column": "Area",
+      "value": "R2-R4",
+      "rule": "non_standard_area",
+      "severity": "warning",
+      "message": "Combined/non-standard area label cannot be assigned to a single experimental plot."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 1042,
+      "column": "Thickness",
+      "value": "11 rows on 2025-05-20",
+      "rule": "snow_only_rows",
+      "severity": "info",
+      "message": "11 rows have Snow depth without Thickness (lines 1042..1052). Excluding them reconciles 934 raw snow rows to the 923 snow observations cited in the paper."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": null,
+      "column": "Point",
+      "value": "160 / 1051 non-empty rows",
+      "rule": "missing_point_label",
+      "severity": "info",
+      "message": "160 non-empty records have no local Point label."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": null,
+      "column": "Point",
+      "value": "71 raw -> 65 normalized",
+      "rule": "point_label_fragmentation",
+      "severity": "info",
+      "message": "High cardinality and mixed naming conventions in 'Point' (e.g., Center/Centre, Marker/marker, East/E, grid P11-P46)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 516,
+      "column": "DateReiced2",
+      "value": "Area=R7, Reiced=2, DateReiced=2025-02-16",
+      "rule": "reiced2_missing_second_date",
+      "severity": "warning",
+      "message": "Row reports Reiced=2 (double-flooded) but DateReiced2 is blank."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 517,
+      "column": "DateReiced2",
+      "value": "Area=R7, Reiced=2, DateReiced=2025-02-16",
+      "rule": "reiced2_missing_second_date",
+      "severity": "warning",
+      "message": "Row reports Reiced=2 (double-flooded) but DateReiced2 is blank."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 341,
+      "column": "DateReiced",
+      "value": "Area=R5, DateReiced=2024-12-01",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 342,
+      "column": "DateReiced",
+      "value": "Area=R5, DateReiced=2024-12-01",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 521,
+      "column": "DateReiced",
+      "value": "Area=R7, DateReiced=2024-12-04",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 522,
+      "column": "DateReiced",
+      "value": "Area=R7, DateReiced=2024-12-04",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 523,
+      "column": "DateReiced",
+      "value": "Area=R7, DateReiced=2024-12-04",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 524,
+      "column": "DateReiced",
+      "value": "Area=R7, DateReiced=2024-12-04",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 525,
+      "column": "DateReiced",
+      "value": "Area=R7, DateReiced=2024-12-04",
+      "rule": "cross_schedule_reiced_date",
+      "severity": "warning",
+      "message": "January-first plot carries a December DateReiced value (possible boundary overlap or typo)."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": null,
+      "column": "Reiced",
+      "value": "36 / 160 treated May boreholes",
+      "rule": "may_treated_area_reiced_mismatch",
+      "severity": "info",
+      "message": "36 of 160 May 3-15 boreholes inside R1-R8 did not receive the full intended flood count (e.g., unflooded perimeter grid points). Filtering by matches_expected_reiced is essential to reproduce Table 2."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 575,
+      "column": "Thickness",
+      "value": "118.0 cm (R4 on 2025-02-21)",
+      "rule": "thickness_statistical_outlier",
+      "severity": "warning",
+      "message": "Thickness exceeds 3x IQR within area R4 on 2025-02-21."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 1010,
+      "column": "Thickness",
+      "value": "146.0 cm (R8 on 2025-05-15)",
+      "rule": "thickness_statistical_outlier",
+      "severity": "warning",
+      "message": "Thickness exceeds 3x IQR within area R8 on 2025-05-15."
+    },
+    {
+      "file": "ice_snow_data_final.csv",
+      "row": 915,
+      "column": "Snow",
+      "value": "77.0 cm (R1 P12)",
+      "rule": "snow_extreme_value",
+      "severity": "warning",
+      "message": "Snow depth exceeds 50 cm (likely localized snowdrift at unflooded edge point)."
+    },
+    {
+      "file": "salinity.csv",
+      "row": null,
+      "column": "date",
+      "value": "M/D/YY (e.g., 11/29/24)",
+      "rule": "inconsistent_date_format_across_files",
+      "severity": "info",
+      "message": "Uses 'M/D/YY' date format instead of '%d-%b-%y' used in ice_snow_data_final.csv."
+    },
+    {
+      "file": "salinity.csv",
+      "row": null,
+      "column": "core_length",
+      "value": "present on 10/59 cores (63 rows)",
+      "rule": "core_length_sparse_and_repeated",
+      "severity": "info",
+      "message": "core_length is populated across 63 segment rows covering only 10 of 59 cores (missing on 49 later cores)."
+    },
+    {
+      "file": "salinity.csv",
+      "row": null,
+      "column": "notes",
+      "value": "479/522 rows",
+      "rule": "concatenated_nan_notes",
+      "severity": "info",
+      "message": "Free-text 'notes' concatenates two columns with ' - ', producing literal 'nan - nan' strings."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 6,
+      "column": "notes",
+      "value": "to be verified",
+      "rule": "field_note_to_be_verified",
+      "severity": "warning",
+      "message": "Row explicitly flagged 'to be verified' in field notes."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 12,
+      "column": "notes",
+      "value": "to be verified",
+      "rule": "field_note_to_be_verified",
+      "severity": "warning",
+      "message": "Row explicitly flagged 'to be verified' in field notes."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 18,
+      "column": "notes",
+      "value": "to be verified",
+      "rule": "field_note_to_be_verified",
+      "severity": "warning",
+      "message": "Row explicitly flagged 'to be verified' in field notes."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 24,
+      "column": "notes",
+      "value": "to be verified",
+      "rule": "field_note_to_be_verified",
+      "severity": "warning",
+      "message": "Row explicitly flagged 'to be verified' in field notes."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 295,
+      "column": "notes",
+      "value": "suspicious for an area re-iced a week before",
+      "rule": "field_note_suspicious",
+      "severity": "warning",
+      "message": "Row flagged as suspicious in field notes."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 296,
+      "column": "notes",
+      "value": "(now assigned to R7, not R4)",
+      "rule": "field_note_now_assigned",
+      "severity": "info",
+      "message": "Field note indicates core area reassignment."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 372,
+      "column": "notes",
+      "value": "taken by Brandon, stored outdoors, measured on 10-May-25",
+      "rule": "field_note_stored_outdoors",
+      "severity": "info",
+      "message": "Core stored outdoors and measured on a later date."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 377,
+      "column": "notes",
+      "value": "calculated as average (value not measured)",
+      "rule": "field_note_not_measured",
+      "severity": "warning",
+      "message": "Salinity value estimated/averaged rather than directly measured."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 379,
+      "column": "notes",
+      "value": "taken by Brandon, stored outdoors, measured on 10-May-25",
+      "rule": "field_note_stored_outdoors",
+      "severity": "info",
+      "message": "Core stored outdoors and measured on a later date."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 389,
+      "column": "notes",
+      "value": "taken by Brandon, stored outdoors, measured on 10-May-25",
+      "rule": "field_note_stored_outdoors",
+      "severity": "info",
+      "message": "Core stored outdoors and measured on a later date."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 398,
+      "column": "notes",
+      "value": "taken by Brandon, stored outdoors, measured on 10-May-25",
+      "rule": "field_note_stored_outdoors",
+      "severity": "info",
+      "message": "Core stored outdoors and measured on a later date."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 413,
+      "column": "notes",
+      "value": "snow 8.74 (probably not snow)",
+      "rule": "field_note_probably_not_snow",
+      "severity": "warning",
+      "message": "Field note questions whether top sample was snow."
+    },
+    {
+      "file": "salinity.csv",
+      "row": 423,
+      "column": "notes",
+      "value": "snow 11.81 (probably not snow)",
+      "rule": "field_note_probably_not_snow",
+      "severity": "warning",
+      "message": "Field note questions whether top sample was snow."
+    },
+    {
+      "file": "20250704_histogram.csv",
+      "row": null,
+      "column": "Jan+Feb_perc",
+      "value": "100% NaN",
+      "rule": "histogram_group_missing_for_date",
+      "severity": "warning",
+      "message": "Active luminance group 'Jan+Feb_perc' is completely empty (NaN) in 20250704_histogram.csv."
+    },
+    {
+      "file": "*_histogram.csv",
+      "row": null,
+      "column": null,
+      "value": "2 distinct column orders across 45 files",
+      "rule": "histogram_column_order_varies",
+      "severity": "warning",
+      "message": "Column ordering varies across daily histogram CSVs; parsers must access columns by name."
+    },
+    {
+      "file": "*_histogram.csv",
+      "row": null,
+      "column": "Dec+Jan (NEXP), Dec+Jan+Feb (NEXP)",
+      "value": "100% NaN across all 45 files",
+      "rule": "empty_nexp_columns",
+      "severity": "info",
+      "message": "Experimental '(NEXP)' histogram columns are empty across all daily files."
+    },
+    {
+      "file": "SIMBA4_C1.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "attrs={}",
+      "rule": "netcdf_missing_metadata",
+      "severity": "info",
+      "message": "NetCDF variable 'temperature' has no units or vertical depth attributes."
+    },
+    {
+      "file": "SIMBA4_C1.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "91 / 22895 cells",
+      "rule": "simba_nan_values",
+      "severity": "warning",
+      "message": "Contains 91 NaN temperature readings."
+    },
+    {
+      "file": "SIMBA4_C1.nc",
+      "row": null,
+      "column": "time",
+      "value": "27 / 95 steps outside [2025-01-25, 2025-02-10]",
+      "rule": "simba_pre_post_deployment_data",
+      "severity": "warning",
+      "message": "Contains 27 pre/post-deployment timesteps outside the README analysis window."
+    },
+    {
+      "file": "SIMBA2_R3.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "attrs={}",
+      "rule": "netcdf_missing_metadata",
+      "severity": "info",
+      "message": "NetCDF variable 'temperature' has no units or vertical depth attributes."
+    },
+    {
+      "file": "SIMBA2_R3.nc",
+      "row": null,
+      "column": "nsensors[240]",
+      "value": "ch240=-27.4C vs ch235..239=-1.5C",
+      "rule": "simba_channel_240_air_sensor",
+      "severity": "info",
+      "message": "Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader."
+    },
+    {
+      "file": "SIMBA3_R4.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "attrs={}",
+      "rule": "netcdf_missing_metadata",
+      "severity": "info",
+      "message": "NetCDF variable 'temperature' has no units or vertical depth attributes."
+    },
+    {
+      "file": "SIMBA3_R4.nc",
+      "row": null,
+      "column": "nsensors[240]",
+      "value": "ch240=-29.2C vs ch235..239=-1.5C",
+      "rule": "simba_channel_240_air_sensor",
+      "severity": "info",
+      "message": "Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader."
+    },
+    {
+      "file": "SIMBA5_R7.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "attrs={}",
+      "rule": "netcdf_missing_metadata",
+      "severity": "info",
+      "message": "NetCDF variable 'temperature' has no units or vertical depth attributes."
+    },
+    {
+      "file": "SIMBA5_R7.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "91 / 158096 cells",
+      "rule": "simba_nan_values",
+      "severity": "warning",
+      "message": "Contains 91 NaN temperature readings."
+    },
+    {
+      "file": "SIMBA5_R7.nc",
+      "row": null,
+      "column": "nsensors[240]",
+      "value": "ch240=-27.9C vs ch235..239=-1.5C",
+      "rule": "simba_channel_240_air_sensor",
+      "severity": "info",
+      "message": "Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader."
+    },
+    {
+      "file": "SIMBA2_C2.nc",
+      "row": null,
+      "column": "temperature",
+      "value": "attrs={}",
+      "rule": "netcdf_missing_metadata",
+      "severity": "info",
+      "message": "NetCDF variable 'temperature' has no units or vertical depth attributes."
+    },
+    {
+      "file": "SIMBA2_C2.nc",
+      "row": null,
+      "column": "nsensors[240]",
+      "value": "ch240=-11.3C vs ch235..239=-0.1C",
+      "rule": "simba_channel_240_air_sensor",
+      "severity": "info",
+      "message": "Channel index 240 tracks ambient air temperature rather than ocean bottom; separated by loader."
+    },
+    {
+      "file": "SIMBA2_C2.nc",
+      "row": null,
+      "column": "time",
+      "value": "52 / 241 steps outside [2025-05-15, 2025-07-01]",
+      "rule": "simba_pre_post_deployment_data",
+      "severity": "warning",
+      "message": "Contains 52 pre/post-deployment timesteps outside the README analysis window."
+    },
+    {
+      "file": "SIMBA4_C1.nc / SIMBA2_C2.nc",
+      "row": null,
+      "column": "filename",
+      "value": "C1 (Jan-Feb) vs C2 (May-Jul) swapped vs manuscript text",
+      "rule": "simba_c1_c2_paper_discrepancy",
+      "severity": "warning",
+      "message": "Manuscript text states the Jan-Feb wildlife-damaged SIMBA was in C2 and R3 moved to C1 in May, whereas Zenodo filenames and README_data.docx label them SIMBA4_C1.nc (Jan-Feb) and SIMBA2_C2.nc (May-Jul)."
+    },
+    {
+      "file": "README_data.docx",
+      "row": null,
+      "column": null,
+      "value": "Note in the paper we don't include",
+      "rule": "readme_truncated_sentence",
+      "severity": "info",
+      "message": "Official README contains a truncated sentence under Ice_snow_data.csv (likely referring to the 11 snow-only rows on 20-May-25)."
+    },
+    {
+      "file": "README_data.docx",
+      "row": null,
+      "column": null,
+      "value": "[date]_histrogram.csv",
+      "rule": "readme_filename_typo",
+      "severity": "info",
+      "message": "Official README misspells '[date]_histogram.csv' as '[date]_histrogram.csv' and references 'Ice_snow_data.csv' instead of 'ice_snow_data_final.csv'."
+    }
+  ]
+}

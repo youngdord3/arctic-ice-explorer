@@ -1,7 +1,7 @@
 # Arctic Ice Data Explorer — Piano di Progetto
 
 > Documento di riferimento del progetto. Aggiornalo ogni volta che chiudi una milestone o cambia una decisione.
-> Ultimo aggiornamento: **25 novembre 2026** — M0 e M1 completate (23/23 test `pytest` verdi).
+> Ultimo aggiornamento: **25 novembre 2026** — M0, M1 e M2 completate (27/27 test `pytest` verdi, Next.js static export pronto).
 
 ---
 
@@ -296,8 +296,8 @@ arctic-ice-explorer/
 | :-: | :--- | :-: | :-: | :-: |
 | **M0** | Esame di dataset, documentazione, variabili e licenza | Massima | 2–3 h | ✅ Completata |
 | **M1** | Pipeline Python: caricamento, normalizzazione, QA + `docs/methodology.md` | Massima | 1 weekend | ✅ Completata |
-| **M2** | Thickness Analyzer con riproduzione della Tabella 2 + primo frontend | Massima | 1 weekend | ⏳ Prossima |
-| **M3** | Luminance Explorer | Alta | 3–5 h | — |
+| **M2** | Thickness Analyzer con riproduzione della Tabella 2 + primo frontend | Massima | 1 weekend | ✅ Completata |
+| **M3** | Luminance Explorer | Alta | 3–5 h | ⏳ Prossima |
 | **M4** | SIMBA Temperature Explorer (fase A) | Alta | 3–5 h | — |
 | **M5** | Salinity Profiler | Media | 3–4 h | — |
 | **M6** | Deploy su Vercel, README tecnico, `methodology.md`, CI | Alta | 3–4 h | — |
@@ -313,12 +313,11 @@ arctic-ice-explorer/
 - [x] `test_load.py` e `test_qa.py`: **23/23 test verdi** con `pytest` (dati reali + test sintetici su errori).
 - [x] Repository Git inizializzato (con `data/raw/` ignorato).
 
-### M2 — Checklist dettagliata
-- [ ] `thickness.py`: aggregazione per gruppo e data, fit di 2° grado sulle finestre del paper, intervalli di confidenza.
-- [ ] `test_thickness_paper.py`: riproduzione Tabella 2.
-- [ ] `export.py`: JSON per il frontend.
-- [ ] Scaffold Next.js con export statico, layout base, pagina Thickness, pagina QA.
-- [ ] Pagina *Methodology & Attribution*.
+### M2 — Checklist completata (25/11/2026)
+- [x] `thickness.py`: aggregazione per gruppo e area, fit polinomiale di 2° grado OLS con intervalli di confidenza Student-t al 95% (estrapolazione bloccata da `ValueError`), tracciamento esplicito delle esclusioni.
+- [x] `test_thickness_paper.py`: riproduzione Tabella 2 verificata (**5/5 gruppi ≤ 1 cm** sulla media 3–15 maggio; **5/5 dentro il 95% CI** del fit Poly-2 al 9 maggio, con `Flood-Dec` documentato a `+1.01 cm` senza tuning post-hoc; mediana Control esatta `162.0 cm`). **27/27 test verdi.**
+- [x] `export.py`: esportazione JSON/CSV in `data/processed/` e mirror in `web/public/data/`.
+- [x] Frontend Next.js 15 (export statico, Tailwind CSS v4, Plotly): pagine `/` (*Thickness & Table 2*), `/qa/` (*Data Quality Inspector* con filtri e download CSV/JSON) e `/methodology/` (*Methodology & Attribution*). Build statica verificata con zero errori.
 
 ---
 
