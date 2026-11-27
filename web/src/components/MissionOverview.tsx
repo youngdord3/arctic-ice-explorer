@@ -35,29 +35,24 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      {/* Revolut-style Sculptural Hero Section */}
-      <section className="pt-2 space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-blue)]" />
-          <span>Cambridge Bay 2024/25 · Real Ice Open Data · CC BY 4.0</span>
-        </div>
-
+      {/* Revolut-style Sculptural Hero Section (no AI kicker pill above headline) */}
+      <section className="pt-2">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8 space-y-4">
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.035em] leading-[1.06] text-[var(--ink-primary)]">
               Arctic sea-ice data, verified from raw field records.
             </h1>
             <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-2xl leading-relaxed">
-              Explore thickness trajectories, 45 days of drone luminance, 5 SIMBA thermistor
-              strings, and 59 salinity cores from Blanchard-Wrigglesworth et al. (2026) with zero
-              extrapolation.
+              Thickness trajectories, 45 days of drone luminance, 5 SIMBA thermistor strings, and
+              59 salinity cores from the 2024/25 Cambridge Bay campaign (Blanchard-Wrigglesworth et
+              al., 2026).
             </p>
           </div>
 
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-            <Link href="/thickness/" className="btn-pill-dark">
+            <Link href="/thickness/" className="btn-pill-dark btn-has-trailing-icon">
               <span>Explore Thickness</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
             <Link href="/qa/" className="btn-pill-soft">
               <span>Inspect Data QA</span>
@@ -66,43 +61,43 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
         </div>
       </section>
 
-      {/* Revolut Business "Let's run the numbers" 3-Card Contrast Strip */}
+      {/* Revolut Business 3-Card Contrast Strip */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
-          <div className="text-xs font-medium text-white/65">Max Sea-Ice Thickening (May 3–15)</div>
+          <div className="text-xs font-medium text-white/70">Max sea-ice thickening (May 3–15)</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
               +32.0 cm
             </div>
             <p className="mt-2 text-xs text-white/75 leading-relaxed">
-              Flood-JF reached 193.5 cm vs Control 161.5 cm. All 5 Table 2 benchmarks match within
-              ±1.0 cm.
+              Flood-JF reached 193.5 cm against Control at 161.5 cm. All five Table 2 treatments
+              agree within 1.0 cm.
             </p>
           </div>
         </div>
 
         <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
-          <div className="text-xs font-medium text-white/65">Published Field Observations</div>
+          <div className="text-xs font-medium text-white/70">Published field observations</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
               1,040
             </div>
             <p className="mt-2 text-xs text-white/75 leading-relaxed">
-              Exact thickness boreholes reconciled alongside 923 paired snow depths and 59 ice
-              salinity cores (3/3 paper match).
+              Ice thickness boreholes reconciled with 923 paired snow depths and 59 ice salinity
+              cores from the published record.
             </p>
           </div>
         </div>
 
         <div className="showcase-blue p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
-          <div className="text-xs font-medium text-white/80">Automated Reproducibility</div>
+          <div className="text-xs font-medium text-white/80">Reproducibility checks</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
               30 / 30
             </div>
             <p className="mt-2 text-xs text-white/85 leading-relaxed">
-              Pytest checks verifying Table 2 fits, relative_luminance_code.py, SIMBA channel 240
-              separation, and {qa.summary.total_findings} QA rules.
+              Automated tests checking Table 2 fits, drone luminance reproduction, SIMBA channel
+              240 separation, and {qa.summary.total_findings} file audit rules.
             </p>
           </div>
         </div>
@@ -125,7 +120,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                 Plot inspector
               </h2>
               <span className="text-xs font-medium text-[var(--ink-muted)]">
-                Click map or pill
+                Select on map or below
               </span>
             </div>
 
@@ -137,7 +132,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                     key={a.area}
                     type="button"
                     onClick={() => setSelectedAreaCode(a.area)}
-                    className={`px-3 py-1 rounded-full text-xs font-mono font-medium cursor-pointer transition-all ${
+                    className={`min-h-[32px] px-3 rounded-full text-xs font-mono font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                       active
                         ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                         : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -166,7 +161,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3.5 rounded-2xl bg-[var(--bg-elevated)]">
                     <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                      May Mean Thickness
+                      May mean thickness
                     </div>
                     <div className="mt-1 font-display text-xl font-bold tabular-nums text-[var(--ink-primary)]">
                       {selectedArea.may_matched_mean_cm !== null
@@ -174,7 +169,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                         : "—"}
                     </div>
                     {selectedDelta !== null && selectedArea.treatment_group !== "Control" && (
-                      <div className="text-[11px] font-mono text-[var(--accent-blue)] mt-0.5">
+                      <div className="text-[11px] font-mono tabular-nums text-[var(--accent-blue)] mt-0.5">
                         {selectedDelta >= 0 ? "+" : ""}
                         {selectedDelta.toFixed(1)} cm vs Control
                       </div>
@@ -183,14 +178,14 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
 
                   <div className="p-3.5 rounded-2xl bg-[var(--bg-elevated)]">
                     <div className="text-[11px] font-medium text-[var(--ink-muted)]">
-                      Snow &amp; Boreholes
+                      Snow &amp; boreholes
                     </div>
                     <div className="mt-1 font-display text-xl font-bold tabular-nums text-[var(--ink-primary)]">
                       {selectedArea.may_snow_mean_cm !== null
                         ? `${selectedArea.may_snow_mean_cm.toFixed(1)} cm`
                         : "—"}
                     </div>
-                    <div className="text-[11px] font-mono text-[var(--ink-muted)] mt-0.5">
+                    <div className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)] mt-0.5">
                       {selectedArea.may_matched_n} matched
                       {selectedArea.may_unmatched_n > 0
                         ? ` · ${selectedArea.may_unmatched_n} edge`
@@ -201,7 +196,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
 
                 <div className="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[var(--bg-elevated)] text-xs">
                   <span className="flex items-center gap-2 text-[var(--ink-secondary)] font-medium">
-                    <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
+                    <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" strokeWidth={1.75} />
                     SIMBA string
                   </span>
                   {selectedArea.simba_file ? (
@@ -210,7 +205,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                       className="font-mono font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-1"
                     >
                       {selectedArea.simba_file}
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
                     </Link>
                   ) : (
                     <span className="font-mono text-[var(--ink-muted)]">None</span>
@@ -235,7 +230,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                 href="/thickness/"
                 className="text-xs font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-0.5"
               >
-                Full chart <ArrowUpRight className="w-3.5 h-3.5" />
+                Full chart <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
               </Link>
             </div>
 
@@ -277,17 +272,18 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
 
       {/* Revolut-inspired Asymmetric 3 + 2 Bento Module Grid */}
       <section className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-2">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ink-primary)]">
-              Scientific workbenches
+              Analysis modules
             </h2>
             <p className="text-sm text-[var(--ink-secondary)] mt-1">
-              Every module is powered by static JSON exports verified by pytest.
+              Borehole thickness, drone brightness, thermistor profiles, ice-core salinity, and raw
+              file checks.
             </p>
           </div>
-          <Link href="/methodology/" className="btn-pill-soft text-xs h-9 px-4">
-            Read methodology &amp; caveats
+          <Link href="/methodology/" className="btn-pill-soft text-xs h-10 px-4">
+            Methodology &amp; caveats
           </Link>
         </div>
 
@@ -297,41 +293,37 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
             {
               href: "/thickness/",
               title: "Thickness & Poly-2",
-              badge: "1,040 obs · 5/5 Table 2",
-              desc: "Compare raw boreholes, order-2 polynomial curves, 95% Student-t CI bands, snow overlay, and excluded perimeter points.",
+              stat: "1,040 obs",
+              desc: "Raw boreholes, order-2 polynomial curves, 95% Student-t intervals, snow overlay, and excluded edge points.",
               icon: Activity,
-              accentBg: "bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]",
+              iconColor: "text-[var(--accent-blue)]",
             },
             {
               href: "/luminance/",
               title: "Luminance Scrubber",
-              badge: "45 daily histograms",
-              desc: "Step or auto-play daily drone orthomosaic brightness from Feb 17 to Jul 7 normalized to Supercontrol (S.CTR = 100).",
+              stat: "45 days",
+              desc: "Step or auto-play daily drone orthomosaic brightness from Feb 17 to Jul 7 relative to Supercontrol (S.CTR = 100).",
               icon: SunMedium,
-              accentBg: "bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]",
+              iconColor: "text-[var(--accent-amber)]",
             },
             {
               href: "/simba/",
               title: "SIMBA 2D Thermal",
-              badge: "5 NetCDF · 240 channels",
-              desc: "Inspect 2D depth × time temperature heatmaps (0–476 cm) alongside separated channel-240 ambient air curves.",
+              stat: "5 NetCDF",
+              desc: "Depth-by-time temperature heatmaps (0 to 476 cm) paired with separated channel-240 ambient air readings.",
               icon: Thermometer,
-              accentBg: "bg-[var(--accent-signal-soft)] text-[var(--accent-signal)]",
+              iconColor: "text-[var(--accent-signal)]",
             },
-          ].map(({ href, title, badge, desc, icon: Icon, accentBg }) => (
+          ].map(({ href, title, stat, desc, icon: Icon, iconColor }) => (
             <Link
               key={href}
               href={href}
-              className="hud-panel p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:border-[var(--border-strong)] transition-all"
+              className="hud-panel hud-panel-interactive p-6 sm:p-7 flex flex-col justify-between gap-6 group"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className={`w-10 h-10 rounded-full flex items-center justify-center ${accentBg}`}>
-                    <Icon className="w-5 h-5" />
-                  </span>
-                  <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
-                    {badge}
-                  </span>
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between text-xs">
+                  <Icon className={`w-5 h-5 ${iconColor}`} strokeWidth={1.75} />
+                  <span className="font-mono tabular-nums text-[var(--ink-muted)]">{stat}</span>
                 </div>
                 <div>
                   <h3 className="font-display text-xl font-bold text-[var(--ink-primary)]">
@@ -342,8 +334,8 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
               </div>
 
               <div className="flex justify-end">
-                <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-colors">
-                  <ArrowRight className="w-4 h-4" />
+                <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-[background-color,color] duration-150">
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
                 </span>
               </div>
             </Link>
@@ -354,14 +346,12 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <Link
             href="/salinity/"
-            className="hud-panel p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:border-[var(--border-strong)] transition-all"
+            className="hud-panel hud-panel-interactive p-6 sm:p-7 flex flex-col justify-between gap-6 group"
           >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]">
-                  <Droplets className="w-5 h-5" />
-                </span>
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between text-xs">
+                <Droplets className="w-5 h-5 text-[var(--accent-blue)]" strokeWidth={1.75} />
+                <span className="font-mono tabular-nums text-[var(--ink-muted)]">
                   59 cores · 522 segments
                 </span>
               </div>
@@ -371,27 +361,25 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                 </h3>
                 <p className="mt-2 text-sm text-[var(--ink-secondary)] leading-relaxed max-w-lg">
                   Contrast C-shaped unflooded controls against 10–20 ppt surface brine spikes and
-                  inspect each 10 cm core segment with field QA annotations.
+                  inspect each 10 cm segment with field QA notes.
                 </p>
               </div>
             </div>
             <div className="flex justify-end">
-              <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-colors">
-                <ArrowRight className="w-4 h-4" />
+              <span className="w-9 h-9 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-primary)] flex items-center justify-center group-hover:bg-[var(--ink-primary)] group-hover:text-[var(--bg-surface)] transition-[background-color,color] duration-150">
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
               </span>
             </div>
           </Link>
 
           <Link
             href="/qa/"
-            className="showcase-dark p-6 sm:p-7 flex flex-col justify-between gap-6 group hover:opacity-95 transition-opacity"
+            className="showcase-dark showcase-dark-interactive p-6 sm:p-7 flex flex-col justify-between gap-6 group"
           >
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="w-10 h-10 rounded-full flex items-center justify-center bg-white/10 text-[#22c58b]">
-                  <ShieldCheck className="w-5 h-5" />
-                </span>
-                <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-white/10 text-white/90">
+            <div className="space-y-3.5">
+              <div className="flex items-center justify-between text-xs">
+                <ShieldCheck className="w-5 h-5 text-[#22c58b]" strokeWidth={1.75} />
+                <span className="font-mono tabular-nums text-white/70">
                   {qa.summary.total_findings} findings · 0 parse errors
                 </span>
               </div>
@@ -400,14 +388,14 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                   Data Quality Audit &amp; Exports
                 </h3>
                 <p className="mt-2 text-sm text-white/75 leading-relaxed max-w-lg">
-                  Full line-by-line anomaly trace across all 54 Zenodo files, C1/C2 SIMBA labeling
-                  audit, 12 explicit transformations, and downloadable QA CSV/JSON.
+                  Line-by-line anomaly trace across all 54 Zenodo files, C1/C2 SIMBA labeling
+                  audit, 12 logged transformations, and downloadable CSV/JSON reports.
                 </p>
               </div>
             </div>
             <div className="flex justify-end">
-              <span className="w-9 h-9 rounded-full bg-white text-[#191c1f] flex items-center justify-center group-hover:scale-105 transition-transform">
-                <ArrowRight className="w-4 h-4" />
+              <span className="w-9 h-9 rounded-full bg-white text-[#191c1f] flex items-center justify-center transition-transform duration-150 ease-[var(--ease-out)] group-hover:scale-105">
+                <ArrowRight className="w-4 h-4" strokeWidth={1.75} />
               </span>
             </div>
           </Link>

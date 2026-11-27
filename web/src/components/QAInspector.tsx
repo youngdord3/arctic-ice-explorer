@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Download, ShieldCheck } from "lucide-react";
+import { Download } from "lucide-react";
 import type { QAReport, Severity } from "@/lib/types";
 
 const SEVERITY_STYLES: Record<Severity, string> = {
@@ -40,27 +40,23 @@ export default function QAInspector({ report }: { report: QAReport }) {
     <div className="space-y-8">
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="max-w-3xl space-y-2.5">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>54 Zenodo Files Audited · Zero Silent Fixes</span>
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
             Data quality audit
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-            Automated schema, chronology, outlier, and cross-file check across the entire dataset.
-            Every line index points directly to the 1-based row number in the source CSV.
+            Schema, chronology, outlier, and cross-file checks across all 54 Zenodo files. Each row
+            index points to the 1-based line number in the original CSV.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2.5 shrink-0">
           <a href="/data/qa_findings.csv" download="qa_findings.csv" className="btn-pill-blue">
-            <Download className="w-4 h-4" />
-            <span>qa_findings.csv</span>
+            <Download className="w-4 h-4" strokeWidth={1.75} />
+            <span>Download CSV</span>
           </a>
           <a href="/data/qa_report.json" download="qa_report.json" className="btn-pill-soft">
-            <Download className="w-4 h-4" />
-            <span>qa_report.json</span>
+            <Download className="w-4 h-4" strokeWidth={1.75} />
+            <span>Download JSON</span>
           </a>
         </div>
       </section>
@@ -71,7 +67,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-[var(--accent-emerald)]">
             {report.summary.by_severity.error}
           </div>
-          <div className="mt-1 text-xs text-[var(--ink-muted)]">Zero broken dates or types</div>
+          <div className="mt-1 text-xs text-[var(--ink-muted)]">No broken dates or types</div>
         </div>
         <div className="hud-panel p-5">
           <div className="text-xs text-[var(--ink-muted)] font-medium">Warnings flagged</div>
@@ -90,11 +86,11 @@ export default function QAInspector({ report }: { report: QAReport }) {
           <div className="mt-1 text-xs text-[var(--ink-muted)]">Metadata &amp; schema checks</div>
         </div>
         <div className="showcase-dark p-5">
-          <div className="text-xs text-white/65 font-medium">Logged transformations</div>
+          <div className="text-xs text-white/70 font-medium">Logged transformations</div>
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-white">
             {report.summary.total_transformations}
           </div>
-          <div className="mt-1 text-xs text-white/75">Every cleanup explicitly tracked</div>
+          <div className="mt-1 text-xs text-white/75">Every cleanup recorded</div>
         </div>
       </section>
 
@@ -102,7 +98,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
           Paper count reconciliation
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-sm">
             <thead>
               <tr className="text-xs text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
@@ -147,7 +143,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
       <section className="hud-panel p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] tabular-nums">
               Traceable findings ({filtered.length} of {report.findings.length})
             </h2>
             <p className="text-xs text-[var(--ink-muted)]">
@@ -160,7 +156,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
               aria-label="Filter by severity"
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             >
               <option value="all">All severities ({report.findings.length})</option>
               <option value="error">Errors ({report.summary.by_severity.error})</option>
@@ -172,7 +168,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
               aria-label="Filter by file"
               value={fileFilter}
               onChange={(e) => setFileFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             >
               <option value="all">All files ({files.length})</option>
               {files.map((f) => (
@@ -184,15 +180,17 @@ export default function QAInspector({ report }: { report: QAReport }) {
 
             <input
               type="search"
+              enterKeyHint="search"
+              aria-label="Search audit findings"
               placeholder="Search rule, value, message..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="px-4 py-2 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] min-w-[210px]"
+              className="min-h-[38px] px-4 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] min-w-[210px]"
             />
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-xs">
             <thead>
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
@@ -250,10 +248,10 @@ export default function QAInspector({ report }: { report: QAReport }) {
       </section>
 
       <section className="hud-panel p-6 space-y-3">
-        <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+        <h2 className="font-display text-base font-bold text-[var(--ink-primary)] tabular-nums">
           Logged pipeline transformations ({report.transformations.length})
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-xs">
             <thead>
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">

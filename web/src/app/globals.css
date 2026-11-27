@@ -2,10 +2,10 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 /* ==========================================================================
-   REVOLUT + PAYPAL FINTECH-EDITORIAL DESIGN SYSTEM
+   REVOLUT + PAYPAL FINTECH-EDITORIAL DESIGN SYSTEM (Polished)
    - Default Light Mode: crisp #FFFFFF / #F5F7FA canvas, #191C1F jet ink,
-     signature #0075EB / #003087 blues, 24px bento cards, 50px pill buttons,
-     Revolut 3-layer diffused shadow, and high-contrast #191C1F / #000000 blocks.
+     signature #0075EB / #003087 blues, 24px bento cards, pill buttons,
+     layered transparent shadow rings, and high-contrast #191C1F blocks.
    - Dark Mode Toggle: Revolut #000000 canvas + #191C1F charcoal cards.
    ========================================================================== */
 
@@ -15,7 +15,7 @@
   --bg-surface: #ffffff;
   --bg-elevated: #f1f4f8;
   --bg-inset: #e8edf4;
-  --bg-hud: rgba(255, 255, 255, 0.88);
+  --bg-hud: rgba(255, 255, 255, 0.9);
   --bg-contrast: #191c1f;
   --bg-contrast-deep: #000000;
   --bg-navy: #001c64;
@@ -26,9 +26,9 @@
 
   --ink-primary: #191c1f;
   --ink-secondary: #4e5863;
-  --ink-muted: #76808c;
+  --ink-muted: #687380;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: rgba(255, 255, 255, 0.68);
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.72);
 
   --accent-blue: #0075eb;
   --accent-blue-hover: #0061c2;
@@ -40,13 +40,26 @@
   --accent-signal-soft: rgba(229, 72, 43, 0.1);
   --accent-emerald: #0b875b;
   --accent-emerald-soft: rgba(11, 135, 91, 0.1);
-  --accent-amber: #b4690e;
-  --accent-amber-soft: rgba(180, 105, 14, 0.12);
+  --accent-amber: #a85f08;
+  --accent-amber-soft: rgba(168, 95, 8, 0.11);
 
-  --shadow-card: 0 -1px 0 rgba(25, 28, 31, 0.04),
+  --media-outline: oklch(0 0 0 / 0.1);
+
+  /* Layered transparent shadow ring + Revolut diffused elevation */
+  --shadow-card:
+    0 0 0 1px oklch(0 0 0 / 0.06),
     0 8px 16px rgba(25, 28, 31, 0.04),
     0 14px 28px rgba(25, 28, 31, 0.04);
-  --shadow-float: 0 10px 30px rgba(25, 28, 31, 0.12);
+  --shadow-card-hover:
+    0 0 0 1px oklch(0 0 0 / 0.1),
+    0 10px 22px rgba(25, 28, 31, 0.07),
+    0 18px 34px rgba(25, 28, 31, 0.06);
+  --shadow-float:
+    0 0 0 1px oklch(0 0 0 / 0.07),
+    0 10px 30px rgba(25, 28, 31, 0.12);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-icon: cubic-bezier(0.2, 0, 0, 1);
 }
 
 [data-theme="dark"] {
@@ -54,7 +67,7 @@
   --bg-surface: #191c1f;
   --bg-elevated: #23272c;
   --bg-inset: #111316;
-  --bg-hud: rgba(25, 28, 31, 0.88);
+  --bg-hud: rgba(25, 28, 31, 0.9);
   --bg-contrast: #191c1f;
   --bg-contrast-deep: #0e1013;
   --bg-navy: #001c64;
@@ -65,9 +78,9 @@
 
   --ink-primary: #ffffff;
   --ink-secondary: #b9c1cc;
-  --ink-muted: #848e9c;
+  --ink-muted: #8f99a8;
   --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: rgba(255, 255, 255, 0.68);
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.72);
 
   --accent-blue: #3b9eff;
   --accent-blue-hover: #60b1ff;
@@ -82,8 +95,17 @@
   --accent-amber: #f7c948;
   --accent-amber-soft: rgba(247, 201, 72, 0.16);
 
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 12px 36px rgba(0, 0, 0, 0.55);
+  --media-outline: oklch(1 0 0 / 0.1);
+
+  --shadow-card:
+    0 0 0 1px oklch(1 0 0 / 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover:
+    0 0 0 1px oklch(1 0 0 / 0.15),
+    0 14px 36px rgba(0, 0, 0, 0.55);
+  --shadow-float:
+    0 0 0 1px oklch(1 0 0 / 0.1),
+    0 12px 36px rgba(0, 0, 0, 0.55);
 }
 
 @layer base {
@@ -91,6 +113,9 @@
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     color-scheme: light;
   }
 
@@ -104,15 +129,64 @@
     color: var(--ink-primary);
     line-height: 1.5;
     letter-spacing: -0.008em;
+    caret-color: var(--accent-blue);
   }
 
-  h1, h2, h3, .font-display {
+  ::selection {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
     font-family: var(--font-display), var(--font-body), sans-serif;
     letter-spacing: -0.028em;
   }
 
-  code, pre, .font-mono {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  code,
+  pre,
+  .font-mono {
     font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
   }
 }
 
@@ -120,21 +194,75 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Revolut 24px Bento Card with signature 3-layer diffused elevation */
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: -80px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: var(--ink-primary);
+  color: var(--bg-surface);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* Revolut 24px Bento Card with transparent shadow ring + diffused elevation */
 .hud-panel {
   background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
   border-radius: 24px;
   box-shadow: var(--shadow-card);
 }
 
-/* Revolut Dark Showcase Contrast Card (always crisp high-contrast dark) */
+.hud-panel-interactive {
+  transition-property: box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hud-panel-interactive:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+}
+
+.hud-panel-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Revolut Dark Showcase Contrast Card */
 .showcase-dark {
   background: linear-gradient(155deg, #191c1f 0%, #0d1014 100%);
   color: #ffffff;
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 16px 36px rgba(15, 20, 30, 0.16);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.08),
+    0 16px 36px rgba(15, 20, 30, 0.16);
+}
+
+.showcase-dark-interactive {
+  transition-property: box-shadow, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .showcase-dark-interactive:hover {
+    box-shadow:
+      0 0 0 1px oklch(1 0 0 / 0.16),
+      0 20px 42px rgba(15, 20, 30, 0.24);
+    transform: translateY(-2px);
+  }
+}
+
+.showcase-dark-interactive:active {
+  transform: scale(0.985);
 }
 
 /* PayPal Deep-Blue Feature Accent Card */
@@ -142,20 +270,27 @@
   background: linear-gradient(145deg, #003087 0%, #0075eb 100%);
   color: #ffffff;
   border-radius: 24px;
-  box-shadow: 0 16px 36px rgba(0, 48, 135, 0.22);
+  box-shadow:
+    0 0 0 1px oklch(1 0 0 / 0.12),
+    0 16px 36px rgba(0, 48, 135, 0.22);
 }
 
-/* Translucent Floating Pill / Overlay HUD */
+/* Translucent Floating Overlay HUD (concentric 16px inside 24px map frame) */
 .hud-glass {
   background-color: var(--bg-hud);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border-hairline);
-  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 16px;
   box-shadow: var(--shadow-float);
 }
 
-/* Pill Buttons (Revolut 50px radius, crisp hover) */
+/* Neutral inset outline for imagery / satellite map canvas */
+.media-frame {
+  outline: 1px solid var(--media-outline);
+  outline-offset: -1px;
+}
+
+/* Pill Buttons (Revolut 50px radius, tactile 0.96 press, gated hover) */
 .btn-pill-dark {
   display: inline-flex;
   align-items: center;
@@ -168,12 +303,10 @@
   font-size: 14px;
   background-color: var(--ink-primary);
   color: var(--bg-surface);
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition-property: transform, opacity, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
   cursor: pointer;
-}
-
-.btn-pill-dark:hover {
-  opacity: 0.88;
 }
 
 .btn-pill-blue {
@@ -188,12 +321,10 @@
   font-size: 14px;
   background-color: var(--accent-blue);
   color: #ffffff;
-  transition: background-color 0.15s ease;
+  transition-property: transform, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
   cursor: pointer;
-}
-
-.btn-pill-blue:hover {
-  background-color: var(--accent-blue-hover);
 }
 
 .btn-pill-soft {
@@ -208,19 +339,88 @@
   font-size: 14px;
   background-color: var(--bg-elevated);
   color: var(--ink-primary);
-  border: 1px solid var(--border-hairline);
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  box-shadow: 0 0 0 1px var(--border-hairline);
+  transition-property: transform, background-color, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
   cursor: pointer;
 }
 
-.btn-pill-soft:hover {
-  background-color: var(--bg-inset);
-  border-color: var(--border-strong);
+/* Optical alignment: 2-4px less padding on the trailing icon side */
+.btn-has-trailing-icon {
+  padding-left: 22px;
+  padding-right: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-pill-dark:hover {
+    opacity: 0.88;
+  }
+
+  .btn-pill-blue:hover {
+    background-color: var(--accent-blue-hover);
+  }
+
+  .btn-pill-soft:hover {
+    background-color: var(--bg-inset);
+    box-shadow: 0 0 0 1px var(--border-strong);
+  }
+}
+
+.btn-pill-dark:active,
+.btn-pill-blue:active,
+.btn-pill-soft:active {
+  transform: scale(0.96);
+}
+
+/* Contextual icon crossfade (opacity + scale 0.25->1 + blur 4px->0) */
+.theme-icon {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: opacity, transform, filter;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-icon);
+}
+
+.theme-icon-active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.theme-icon-hidden {
+  opacity: 0;
+  transform: scale(0.25);
+  filter: blur(4px);
+  pointer-events: none;
 }
 
 .hairline-table th,
 .hairline-table td {
   border-bottom: 1px solid var(--border-hairline);
+}
+
+.custom-scroll {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -231,11 +431,24 @@
   scrollbar-width: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hud-panel-interactive,
+  .showcase-dark-interactive,
+  .btn-pill-dark,
+  .btn-pill-blue,
+  .btn-pill-soft,
+  .theme-icon {
+    transition-property: opacity, background-color, box-shadow, color;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
 /* MapLibre popup styled to match Revolut 16px floating cards */
 .maplibregl-popup-content {
   background: var(--bg-surface) !important;
   color: var(--ink-primary) !important;
-  border: 1px solid var(--border-hairline) !important;
+  border: none !important;
   border-radius: 16px !important;
   padding: 12px 14px !important;
   box-shadow: var(--shadow-float) !important;
@@ -249,12 +462,12 @@
 .maplibregl-ctrl-group {
   border-radius: 14px !important;
   overflow: hidden;
-  border: 1px solid var(--border-hairline) !important;
+  border: none !important;
   box-shadow: var(--shadow-card) !important;
 }
 
 .maplibregl-ctrl-attrib {
-  font-size: 10px !important;
+  font-size: 11px !important;
   background: var(--bg-hud) !important;
   color: var(--ink-muted) !important;
   border-radius: 9999px !important;

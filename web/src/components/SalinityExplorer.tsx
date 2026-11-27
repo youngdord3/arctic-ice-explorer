@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AlertCircle, Droplets } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import type { PlotlyLayout, PlotlyTrace } from "plotly.js-cartesian-dist-min";
 import PlotlyChart from "@/components/PlotlyChart";
 import { useTheme } from "@/components/ThemeContext";
@@ -101,10 +101,6 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
     <div className="space-y-8">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2.5 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
-            <Droplets className="w-3.5 h-3.5" />
-            <span>59 Ice Cores · 522 Vertical Segments</span>
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
             Salinity core profiler
           </h1>
@@ -119,7 +115,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               key={s}
               type="button"
               onClick={() => setScope(s)}
-              className={`px-4 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
+              className={`min-h-[34px] px-4 rounded-full text-xs font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 scope === s
                   ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -156,14 +152,14 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
                 Selected core: {selectedCore?.area} ({selectedCore?.point}) ·{" "}
                 {selectedCore?.date_iso}
               </h2>
-              <p className="text-[11px] font-mono text-[var(--ink-muted)]">
+              <p className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
                 {selectedCore?.treatment_group} · bulk {selectedCore?.bulk_mean_ppt} ppt · top 30
                 cm {selectedCore?.top30_mean_ppt ?? "—"} ppt · {selectedCore?.n_segments} segments
               </p>
             </div>
             {selectedCore?.has_qa_note && (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
-                <AlertCircle className="w-3 h-3" /> QA field note
+                <AlertCircle className="w-3 h-3" strokeWidth={1.75} /> QA field note
               </span>
             )}
           </div>
@@ -189,7 +185,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
             <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
               All 59 ice cores (click row to inspect)
             </h2>
-            <p className="text-xs text-[var(--ink-muted)]">
+            <p className="text-xs text-[var(--ink-muted)] tabular-nums">
               Showing {filteredCores.length} of {data.cores.length} cores ·{" "}
               {data.metadata.qa_flagged_cores} carry field QA notes.
             </p>
@@ -200,7 +196,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               aria-label="Filter cores by treatment"
               value={groupFilter}
               onChange={(e) => setGroupFilter(e.target.value)}
-              className="px-3.5 py-2 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
+              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
             >
               <option value="all">All treatments (59)</option>
               <option value="Control">Control</option>
@@ -210,7 +206,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               <option value="Flood-JF">Flood-JF</option>
             </select>
 
-            <label className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
+            <label className="flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyFlagged}
@@ -222,7 +218,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
           </div>
         </div>
 
-        <div className="overflow-x-auto max-h-[380px] overflow-y-auto">
+        <div className="overflow-x-auto max-h-[380px] overflow-y-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-xs font-mono tabular-nums">
             <thead className="sticky top-0 bg-[var(--bg-elevated)] text-[var(--ink-muted)]">
               <tr>
@@ -243,7 +239,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
                   <tr
                     key={c.core_id}
                     onClick={() => setSelectedCoreId(c.core_id)}
-                    className={`cursor-pointer transition-colors ${
+                    className={`cursor-pointer transition-colors duration-100 ${
                       isSelected
                         ? "bg-[var(--accent-blue-soft)]"
                         : "hover:bg-[var(--bg-elevated)]"
@@ -278,6 +274,13 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
                   </tr>
                 );
               })}
+              {filteredCores.length === 0 && (
+                <tr>
+                  <td colSpan={8} className="py-6 px-3 text-center font-sans text-[var(--ink-muted)]">
+                    No cores match the active filter.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

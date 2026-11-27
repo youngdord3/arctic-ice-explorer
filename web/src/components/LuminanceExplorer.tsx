@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ChevronLeft, ChevronRight, Pause, Play, SunMedium } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, ChevronLeft, ChevronRight, Pause, Play, RefreshCw } from "lucide-react";
 import type { PlotlyLayout, PlotlyTrace } from "plotly.js-cartesian-dist-min";
 import PlotlyChart from "@/components/PlotlyChart";
 import type { LuminanceAnalysis } from "@/lib/types";
 
 export default function LuminanceExplorer() {
   const [data, setData] = useState<LuminanceAnalysis | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [dayIndex, setDayIndex] = useState<number>(18);
   const [playing, setPlaying] = useState<boolean>(false);
   const [paperWindowOnly, setPaperWindowOnly] = useState<boolean>(true);
@@ -21,21 +22,30 @@ export default function LuminanceExplorer() {
     "Jan+Feb": true,
   });
 
-  useEffect(() => {
+  const loadData = useCallback(() => {
+    setError(null);
     let active = true;
     fetch("/data/luminance_analysis.json")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((json: LuminanceAnalysis) => {
         if (!active) return;
         setData(json);
         const may29 = json.dates.indexOf("2025-05-29");
         setDayIndex(may29 >= 0 ? may29 : 0);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!active) return;
+        setError("Could not load luminance_analysis.json. Check that static data files are available and try again.");
+      });
     return () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => loadData(), [loadData]);
 
   useEffect(() => {
     if (!playing || !data) return;
@@ -156,10 +166,35 @@ export default function LuminanceExplorer() {
       }));
   }, [data, currentHist, activeGroups]);
 
+  if (error) {
+    return (
+      <div className="hud-panel p-8 space-y-4 max-w-xl">
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[var(--accent-signal)] shrink-0 mt-0.5" strokeWidth={1.75} />
+          <div className="space-y-1">
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+              Luminance data failed to load
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)]">{error}</p>
+          </div>
+        </div>
+        <button type="button" onClick={() => loadData()} className="btn-pill-dark">
+          <RefreshCw className="w-4 h-4" strokeWidth={1.75} />
+          <span>Retry</span>
+        </button>
+      </div>
+    );
+  }
+
   if (!data) {
     return (
-      <div className="hud-panel p-8 text-center font-mono text-sm text-[var(--ink-muted)]">
-        Loading 45 daily drone luminance histograms...
+      <div className="space-y-6" aria-busy="true" aria-label="Loading luminance data">
+        <div className="h-24 rounded-3xl bg-[var(--bg-elevated)] animate-pulse max-w-2xl" />
+        <div className="hud-panel p-6 h-[380px] animate-pulse" />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="hud-panel p-6 h-[340px] animate-pulse" />
+          <div className="hud-panel p-6 h-[340px] animate-pulse" />
+        </div>
       </div>
     );
   }
@@ -167,21 +202,16 @@ export default function LuminanceExplorer() {
   const missingOnDay = activeGroups.filter((g) => currentHist?.groups[g]?.missing);
 
   return (
-    <div className="space-y-6 pb-24">
+    <div className="space-y-6 pb-28">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2.5 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] text-xs font-semibold">
-            <SunMedium className="w-3.5 h-3.5" />
-            <span>Drone Orthomosaics · 45 Daily Histograms</span>
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
             Relative luminance explorer
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
             Reproduces <code className="font-mono">relative_luminance_code.py</code> from Zenodo
-            (weighted mean luminance bin normalized to Supercontrol{" "}
-            <code className="font-mono">S.CTR = 100</code>) and scrubs every daily 100-bin
-            distribution across winter and melt season.
+            (weighted mean bin normalized to Supercontrol{" "}
+            <code className="font-mono">S.CTR = 100</code>) across 45 daily 100-bin drone surveys.
           </p>
         </div>
 
@@ -189,13 +219,13 @@ export default function LuminanceExplorer() {
           <button
             type="button"
             onClick={() => setPaperWindowOnly((v) => !v)}
-            className={`px-4 h-10 rounded-full text-xs font-semibold cursor-pointer transition-all ${
+            className={`px-4 h-10 rounded-full text-xs font-semibold cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
               paperWindowOnly
                 ? "bg-[var(--ink-primary)] text-[var(--bg-surface)]"
                 : "bg-[var(--bg-surface)] text-[var(--ink-secondary)] border border-[var(--border-hairline)]"
             }`}
           >
-            {paperWindowOnly ? "Window: 23 May – 3 Jul (Paper)" : "Window: All 45 Days (Feb – Jul)"}
+            {paperWindowOnly ? "Window: May 23 – Jul 3 (Paper)" : "Window: All 45 Days (Feb – Jul)"}
           </button>
           <button
             type="button"
@@ -208,11 +238,8 @@ export default function LuminanceExplorer() {
       </section>
 
       <div className="hud-panel px-5 py-3.5 flex items-start gap-3 text-xs text-[var(--ink-secondary)]">
-        <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" />
-        <div>
-          <strong className="text-[var(--ink-primary)]">Scientific caveat:</strong>{" "}
-          {data.metadata.caveat}
-        </div>
+        <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" strokeWidth={1.75} />
+        <p>{data.metadata.caveat}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -225,7 +252,7 @@ export default function LuminanceExplorer() {
               key={g}
               type="button"
               onClick={() => setVisibleGroups((prev) => ({ ...prev, [g]: !active }))}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-mono flex items-center gap-2 border cursor-pointer transition-all ${
+              className={`min-h-[36px] px-3.5 rounded-full text-xs font-mono flex items-center gap-2 border cursor-pointer transition-[background-color,opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 active
                   ? "bg-[var(--bg-surface)] border-[var(--border-strong)] shadow-sm opacity-100"
                   : "bg-[var(--bg-elevated)] border-transparent opacity-45"
@@ -246,7 +273,7 @@ export default function LuminanceExplorer() {
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Relative luminance normalized to Supercontrol (S.CTR = 100)
           </h2>
-          <span className="text-xs font-mono font-semibold text-[var(--accent-blue)]">
+          <span className="text-xs font-mono tabular-nums font-semibold text-[var(--accent-blue)]">
             Cursor: {currentDate}
           </span>
         </div>
@@ -260,8 +287,8 @@ export default function LuminanceExplorer() {
 
       {missingOnDay.length > 0 && (
         <div className="hud-panel px-5 py-3 text-xs font-mono text-[var(--accent-signal)] bg-[var(--accent-signal-soft)]">
-          QA notice on {currentDate} ({currentHist?.source_file}): {missingOnDay.join(", ")} column
-          is 100% NaN in the source Zenodo CSV.
+          On {currentDate} ({currentHist?.source_file}), {missingOnDay.join(", ")} is 100% NaN in
+          the source Zenodo CSV.
         </div>
       )}
 
@@ -279,7 +306,7 @@ export default function LuminanceExplorer() {
             data={percTraces}
             layout={{
               margin: { t: 20, r: 16, b: 48, l: 52 },
-              xaxis: { title: { text: "Luminance bin (0 = dark pond → 99 = bright snow/ice)" } },
+              xaxis: { title: { text: "Luminance bin (0 = dark pond, 99 = bright snow/ice)" } },
               yaxis: { title: { text: "Pixels (%)" } },
               legend: { orientation: "h", y: -0.25, x: 0, font: { size: 10 } },
             }}
@@ -311,16 +338,20 @@ export default function LuminanceExplorer() {
         </div>
       </section>
 
-      {/* Docked Pill Timeline Scrubber */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-3xl hud-glass !rounded-full px-5 py-2.5">
-        <div className="flex items-center gap-3">
+      {/* Docked Pill Timeline Scrubber (safe-area aware, 40px touch targets, optical play icon) */}
+      <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-3xl hud-glass !rounded-full px-4 sm:px-5 py-2.5">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setPlaying((p) => !p)}
             aria-label={playing ? "Pause playback" : "Play timeline"}
-            className="w-9 h-9 rounded-full bg-[var(--accent-blue)] text-white flex items-center justify-center hover:bg-[var(--accent-blue-hover)] cursor-pointer shrink-0"
+            className="w-10 h-10 rounded-full bg-[var(--accent-blue)] text-white flex items-center justify-center hover:bg-[var(--accent-blue-hover)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer shrink-0"
           >
-            {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+            {playing ? (
+              <Pause className="w-4 h-4" strokeWidth={1.75} />
+            ) : (
+              <Play className="w-4 h-4 translate-x-[1px]" strokeWidth={1.75} />
+            )}
           </button>
 
           <button
@@ -330,9 +361,9 @@ export default function LuminanceExplorer() {
               setDayIndex((i) => Math.max(0, i - 1));
             }}
             aria-label="Previous day"
-            className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] cursor-pointer shrink-0"
+            className="w-10 h-10 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer shrink-0"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-4 h-4" strokeWidth={1.75} />
           </button>
 
           <div className="flex-1 min-w-0 space-y-0.5">
@@ -363,9 +394,9 @@ export default function LuminanceExplorer() {
               setDayIndex((i) => Math.min(data.dates.length - 1, i + 1));
             }}
             aria-label="Next day"
-            className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] cursor-pointer shrink-0"
+            className="w-10 h-10 rounded-full bg-[var(--bg-elevated)] flex items-center justify-center hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer shrink-0"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-4 h-4" strokeWidth={1.75} />
           </button>
         </div>
       </div>

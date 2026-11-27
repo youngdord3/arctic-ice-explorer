@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AlertTriangle, Radio, Thermometer } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, Radio, RefreshCw } from "lucide-react";
 import type { PlotlyLayout, PlotlyTrace } from "plotly.js-cartesian-dist-min";
 import PlotlyChart from "@/components/PlotlyChart";
 import type { SimbaAnalysis } from "@/lib/types";
@@ -10,22 +10,33 @@ type ColorRangeMode = "winter" | "melt" | "full";
 
 export default function SimbaExplorer() {
   const [data, setData] = useState<SimbaAnalysis | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string>("SIMBA3_R4");
   const [useReadmeWindow, setUseReadmeWindow] = useState<boolean>(true);
   const [rangeMode, setRangeMode] = useState<ColorRangeMode>("winter");
 
-  useEffect(() => {
+  const loadData = useCallback(() => {
+    setError(null);
     let active = true;
     fetch("/data/simba_analysis.json")
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((json: SimbaAnalysis) => {
         if (active) setData(json);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (active) {
+          setError("Could not load simba_analysis.json. Check that static data files are available and try again.");
+        }
+      });
     return () => {
       active = false;
     };
   }, []);
+
+  useEffect(() => loadData(), [loadData]);
 
   const buoy = useMemo(
     () => data?.buoys.find((b) => b.id === selectedId) ?? data?.buoys[0] ?? null,
@@ -101,7 +112,7 @@ export default function SimbaExplorer() {
       {
         type: "scatter",
         mode: "lines",
-        name: "Channel 240 — Ambient air (°C)",
+        name: "Channel 240: ambient air (°C)",
         x: sliced.times,
         y: sliced.air,
         line: { color: "#0075eb", width: 2 },
@@ -110,10 +121,36 @@ export default function SimbaExplorer() {
     ];
   }, [sliced]);
 
+  if (error) {
+    return (
+      <div className="hud-panel p-8 space-y-4 max-w-xl">
+        <div className="flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[var(--accent-signal)] shrink-0 mt-0.5" strokeWidth={1.75} />
+          <div className="space-y-1">
+            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+              SIMBA data failed to load
+            </h2>
+            <p className="text-sm text-[var(--ink-secondary)]">{error}</p>
+          </div>
+        </div>
+        <button type="button" onClick={() => loadData()} className="btn-pill-dark">
+          <RefreshCw className="w-4 h-4" strokeWidth={1.75} />
+          <span>Retry</span>
+        </button>
+      </div>
+    );
+  }
+
   if (!data || !buoy || !sliced) {
     return (
-      <div className="hud-panel p-8 text-center font-mono text-sm text-[var(--ink-muted)]">
-        Loading 5 SIMBA NetCDF thermistor matrices...
+      <div className="space-y-6" aria-busy="true" aria-label="Loading SIMBA thermistor strings">
+        <div className="h-24 rounded-3xl bg-[var(--bg-elevated)] animate-pulse max-w-2xl" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <div key={i} className="h-24 rounded-[20px] bg-[var(--bg-elevated)] animate-pulse" />
+          ))}
+        </div>
+        <div className="hud-panel p-6 h-[460px] animate-pulse" />
       </div>
     );
   }
@@ -124,16 +161,12 @@ export default function SimbaExplorer() {
     <div className="space-y-6">
       <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="space-y-2.5 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-signal-soft)] text-[var(--accent-signal)] text-xs font-semibold">
-            <Thermometer className="w-3.5 h-3.5" />
-            <span>5 NetCDF Strings · 4 Physical Buoys · Phase A</span>
-          </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
             SIMBA thermistor heatmaps
           </h1>
           <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-            2D vertical temperature profiles across all <strong>5 NetCDF files</strong>. Channels
-            0–239 run top-down (air → snow → ice → ocean); channel 240 is separated below as the
+            Vertical temperature profiles across all 5 NetCDF files from 4 physical buoys. Channels
+            0 to 239 run top-down (air, snow, ice, ocean), while channel 240 sits below as the
             external ambient air sensor.
           </p>
         </div>
@@ -144,7 +177,7 @@ export default function SimbaExplorer() {
               key={m}
               type="button"
               onClick={() => setRangeMode(m)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-all ${
+              className={`min-h-[34px] px-3.5 rounded-full text-xs font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 rangeMode === m
                   ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -164,23 +197,26 @@ export default function SimbaExplorer() {
               key={b.id}
               type="button"
               onClick={() => setSelectedId(b.id)}
-              className={`text-left p-4 rounded-[20px] border cursor-pointer transition-all ${
+              className={`text-left p-4 rounded-[20px] cursor-pointer transition-[box-shadow,transform,background-color] duration-150 ease-[var(--ease-out)] active:scale-[0.97] ${
                 active
-                  ? "showcase-dark !rounded-[20px] !shadow-md"
-                  : "bg-[var(--bg-surface)] border-[var(--border-hairline)] hover:border-[var(--border-strong)] shadow-[var(--shadow-card)]"
+                  ? "showcase-dark !rounded-[20px]"
+                  : "bg-[var(--bg-surface)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)]"
               }`}
             >
               <div className="flex items-center justify-between">
                 <span className={`font-display text-sm font-bold ${active ? "text-white" : "text-[var(--ink-primary)]"}`}>
                   {b.id}
                 </span>
-                <Radio className={`w-4 h-4 ${active ? "text-[#3b9eff]" : "text-[var(--ink-muted)]"}`} />
+                <Radio
+                  className={`w-4 h-4 ${active ? "text-[#3b9eff]" : "text-[var(--ink-muted)]"}`}
+                  strokeWidth={1.75}
+                />
               </div>
               <div className={`mt-1.5 text-[11px] font-mono tabular-nums ${active ? "text-white/75" : "text-[var(--ink-muted)]"}`}>
                 {b.total_steps} steps · {b.temp_min_c}°..{b.temp_max_c}°C
               </div>
-              <div className={`mt-1 text-[10px] font-mono ${active ? "text-[#f7c948]" : "text-[var(--accent-blue)]"}`}>
-                {b.readme_start ? `README: ${b.readme_start}→${b.readme_end}` : "Full record active"}
+              <div className={`mt-1 text-[10px] font-mono tabular-nums ${active ? "text-[#f7c948]" : "text-[var(--accent-blue)]"}`}>
+                {b.readme_start ? `README: ${b.readme_start} to ${b.readme_end}` : "Full record active"}
               </div>
             </button>
           );
@@ -189,7 +225,7 @@ export default function SimbaExplorer() {
 
       <div className="hud-panel p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
             <span className="font-semibold text-[var(--ink-primary)]">{buoy.filename}</span>
             <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--ink-secondary)]">
               Unit: {buoy.buoy_id}
@@ -207,7 +243,7 @@ export default function SimbaExplorer() {
         </div>
 
         {hasReadmeWindow && (
-          <label className="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0 px-4 py-2 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
+          <label className="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0 min-h-[38px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
             <input
               type="checkbox"
               checked={useReadmeWindow}
@@ -222,7 +258,7 @@ export default function SimbaExplorer() {
       <section className="hud-panel p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            Vertical temperature field — {buoy.id} (channels 0–239, 4 cm stride)
+            Vertical temperature field ({buoy.id}, channels 0–239, 4 cm stride)
           </h2>
           <span className="text-xs font-mono text-[var(--ink-muted)]">
             Perceptual polar colorscale
@@ -239,7 +275,7 @@ export default function SimbaExplorer() {
       <section className="hud-panel p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            Separated channel 240 — External ambient air temperature
+            Channel 240: external ambient air temperature
           </h2>
           <span className="text-xs font-mono text-[var(--accent-blue)]">
             Separated from 480 cm ocean bottom
@@ -270,19 +306,14 @@ export default function SimbaExplorer() {
       </section>
 
       <div className="hud-panel px-5 py-4 flex items-start gap-3 text-xs text-[var(--ink-secondary)]">
-        <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <div>
-            <strong className="text-[var(--ink-primary)]">C1/C2 labeling audit:</strong>{" "}
-            {data.metadata.discrepancy_note}
-          </div>
-          <div>
-            <strong className="text-[var(--ink-primary)]">Phase B roadmap:</strong> Melt-rate and
-            interface thickness estimation (reference isotherm{" "}
-            <span className="font-mono">-0.5 °C</span>, sensitivity{" "}
-            <span className="font-mono">-0.2 °C ↔ -1.5 °C</span>) awaits interface-detection
-            verification.
-          </div>
+        <AlertTriangle className="w-4 h-4 text-[var(--accent-amber)] shrink-0 mt-0.5" strokeWidth={1.75} />
+        <div className="space-y-1.5">
+          <p>{data.metadata.discrepancy_note}</p>
+          <p>
+            Interface thickness and melt-rate estimates are not included yet (planned reference
+            isotherm <span className="font-mono">-0.5 °C</span>, sensitivity{" "}
+            <span className="font-mono">-0.2 °C to -1.5 °C</span>).
+          </p>
         </div>
       </div>
     </div>

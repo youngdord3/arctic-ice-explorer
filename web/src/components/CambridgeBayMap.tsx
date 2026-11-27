@@ -56,7 +56,7 @@ function buildBasemapSpec(style: BasemapStyle) {
       tiles: [
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       ],
-      attribution: "Tiles © Esri — Maxar, Earthstar Geographics",
+      attribution: "Tiles © Esri, Maxar, Earthstar Geographics",
     },
     light: {
       tiles: [
@@ -214,7 +214,9 @@ export default function CambridgeBayMap({
   const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
-    setBasemap((prev) => (prev === "satellite" ? "satellite" : theme === "dark" ? "dark" : "light"));
+    setBasemap((prev) =>
+      prev === "satellite" ? "satellite" : theme === "dark" ? "dark" : "light"
+    );
   }, [theme]);
 
   useEffect(() => {
@@ -240,7 +242,10 @@ export default function CambridgeBayMap({
 
       mapInstance.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
       mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: true }), "top-right");
-      mapInstance.addControl(new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }), "bottom-right");
+      mapInstance.addControl(
+        new maplibregl.ScaleControl({ maxWidth: 110, unit: "metric" }),
+        "bottom-right"
+      );
 
       mapInstance.on("load", () => {
         if (!mapInstance || !mounted) return;
@@ -355,7 +360,7 @@ export default function CambridgeBayMap({
           el.appendChild(title);
 
           const stat = document.createElement("div");
-          stat.className = "font-mono";
+          stat.className = "font-mono tabular-nums";
           stat.textContent = `May mean: ${Number(props.may_mean).toFixed(1)} cm (n=${props.may_n})`;
           el.appendChild(stat);
 
@@ -433,13 +438,13 @@ export default function CambridgeBayMap({
   };
 
   return (
-    <div className="relative w-full h-[540px] lg:h-[600px] rounded-[24px] overflow-hidden border border-[var(--border-hairline)] shadow-[var(--shadow-card)] bg-[#0b1524]">
+    <div className="relative w-full h-[540px] lg:h-[600px] rounded-[24px] overflow-hidden media-frame shadow-[var(--shadow-card)] bg-[#0b1524]">
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Top-Left Floating Revolut Pill Controls */}
+      {/* Top-Left Floating Pill Controls */}
       <div className="absolute top-4 left-4 z-10 hud-glass p-3 space-y-2.5 max-w-[248px]">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
-          <Satellite className="w-3.5 h-3.5 text-[var(--accent-blue)]" />
+          <Satellite className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
           <span>Map style</span>
         </div>
         <div className="grid grid-cols-3 gap-1 bg-[var(--bg-elevated)] p-1 rounded-full">
@@ -448,7 +453,7 @@ export default function CambridgeBayMap({
               key={mode}
               type="button"
               onClick={() => setBasemap(mode)}
-              className={`px-2 py-1 rounded-full text-[11px] font-medium capitalize cursor-pointer transition-all ${
+              className={`px-2 py-1.5 rounded-full text-[11px] font-medium capitalize cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 basemap === mode
                   ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -460,24 +465,24 @@ export default function CambridgeBayMap({
         </div>
 
         <div className="pt-1.5 border-t border-[var(--border-hairline)] flex flex-col gap-1.5 text-xs">
-          <label className="flex items-center gap-2 cursor-pointer text-[var(--ink-secondary)]">
+          <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
             <input
               type="checkbox"
               checked={showGrid}
               onChange={(e) => setShowGrid(e.target.checked)}
               className="accent-[var(--accent-blue)]"
             />
-            <Layers className="w-3.5 h-3.5 text-[var(--accent-blue)]" />
+            <Layers className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
             <span>1 × 1 km grid</span>
           </label>
-          <label className="flex items-center gap-2 cursor-pointer text-[var(--ink-secondary)]">
+          <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
             <input
               type="checkbox"
               checked={showSimbaRings}
               onChange={(e) => setShowSimbaRings(e.target.checked)}
               className="accent-[var(--accent-amber)]"
             />
-            <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
+            <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" strokeWidth={1.75} />
             <span>SIMBA buoys</span>
           </label>
         </div>
@@ -486,23 +491,23 @@ export default function CambridgeBayMap({
           <button
             type="button"
             onClick={() => flyTo(STUDY_CENTER, 13.6)}
-            className="flex items-center justify-center gap-1 py-1.5 rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] cursor-pointer"
+            className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
           >
-            <Compass className="w-3 h-3 text-[var(--accent-blue)]" />
-            Study grid
+            <Compass className="w-3 h-3 text-[var(--accent-blue)]" strokeWidth={1.75} />
+            <span>Study grid</span>
           </button>
           <button
             type="button"
             onClick={() => flyTo([-104.99, 69.102], 11.2)}
-            className="flex items-center justify-center gap-1 py-1.5 rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] cursor-pointer"
+            className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
           >
-            <MapPin className="w-3 h-3 text-[var(--accent-signal)]" />
-            Full bay
+            <MapPin className="w-3 h-3 text-[var(--accent-signal)]" strokeWidth={1.75} />
+            <span>Full bay</span>
           </button>
         </div>
       </div>
 
-      {/* Bottom-Left Floating Pill Legend + Schematic Disclaimer */}
+      {/* Bottom-Left Floating Legend + Schematic Disclaimer */}
       <div className="absolute bottom-4 left-4 z-10 hud-glass px-4 py-3 max-w-[340px] space-y-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
           <span className="flex items-center gap-1.5">
@@ -525,9 +530,9 @@ export default function CambridgeBayMap({
           </span>
         </div>
         <p className="text-[11px] text-[var(--ink-muted)] leading-snug">
-          Anchored at <span className="font-mono text-[var(--ink-secondary)]">69.1°N, 105°W</span>.
-          Internal positions of the 11 circular plots are schematic (public CSVs omit per-borehole
-          GPS).
+          Anchored at <span className="font-mono text-[var(--ink-secondary)] tabular-nums">69.1°N, 105°W</span>.
+          Internal positions of the 11 circular plots are schematic because the public CSVs omit
+          per-borehole GPS.
         </p>
       </div>
     </div>

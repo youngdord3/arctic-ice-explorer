@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import NavShell from "@/components/NavShell";
 import { ThemeProvider } from "@/components/ThemeContext";
@@ -22,10 +22,20 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Arctic Ice Explorer — Cambridge Bay 2024/25",
+  title: "Arctic Ice Explorer: Cambridge Bay 2024/25",
   description:
-    "Independent open-source geospatial and scientific data platform reproducing the Real Ice 2024/25 Cambridge Bay sea-ice campaign (CC BY 4.0).",
+    "Independent open-source scientific platform reproducing the Real Ice 2024/25 Cambridge Bay sea-ice field campaign (CC BY 4.0).",
 };
 
 export default function RootLayout({

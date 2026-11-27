@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Activity } from "lucide-react";
 import type { PlotlyLayout, PlotlyTrace } from "plotly.js-cartesian-dist-min";
 import PlotlyChart from "@/components/PlotlyChart";
 import { useTheme } from "@/components/ThemeContext";
@@ -267,15 +266,11 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
   return (
     <div className="space-y-8">
       <section className="space-y-3 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-blue-soft)] text-[var(--accent-blue)] text-xs font-semibold">
-          <Activity className="w-3.5 h-3.5" />
-          <span>Ice &amp; Snow Boreholes · Table 2 Verification</span>
-        </div>
         <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
           Sea-ice thickness &amp; polynomial fits
         </h1>
         <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-          Direct field observations paired with bounded order-2 polynomial curves and 95% Student-t
+          Direct field boreholes paired with bounded order-2 polynomial curves and 95% Student-t
           confidence intervals. Every treatment group in Table 2 of Blanchard-Wrigglesworth et al.
           (2026) is recalculated from <code>ice_snow_data_final.csv</code>.
         </p>
@@ -286,11 +281,11 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
             <div>
               <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-                Seasonal sea-ice thickness trajectory (Nov 2024 – May 2025)
+                Seasonal sea-ice thickness trajectory (Nov 2024 to May 2025)
               </h2>
               <p className="text-xs text-[var(--ink-muted)] mt-0.5">
                 {selectedArea === "ALL"
-                  ? "Boreholes matching each plot's intended flood count (Reiced == expected). Polynomial curves never extrapolate past observed dates."
+                  ? "Boreholes matching each plot's intended flood count (Reiced == expected). Polynomial curves stay strictly within observed dates."
                   : `Filtered to plot ${selectedArea} alongside Control reference.`}
               </p>
             </div>
@@ -298,7 +293,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
               <button
                 type="button"
                 onClick={() => handleSelectArea("ALL")}
-                className="btn-pill-soft h-8 px-4 text-xs"
+                className="btn-pill-soft h-9 px-4 text-xs"
               >
                 Reset filter ({selectedArea})
               </button>
@@ -340,7 +335,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                         />
                         {s.label}
                       </span>
-                      <span className="block text-[11px] font-mono text-[var(--ink-muted)]">
+                      <span className="block text-[11px] font-mono tabular-nums text-[var(--ink-muted)]">
                         {s.areas.join(", ")} · n={s.fit_summary.n} · R²={s.fit_summary.r2.toFixed(2)}
                       </span>
                     </span>
@@ -350,7 +345,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2.5 text-xs">
+          <div className="pt-4 border-t border-[var(--border-hairline)] space-y-2 text-xs">
             <h3 className="font-display text-sm font-bold text-[var(--ink-primary)]">Layers</h3>
             {[
               { label: "Raw borehole measurements", checked: showRaw, set: setShowRaw },
@@ -359,7 +354,10 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
               { label: "Snow depth mean (right axis)", checked: showSnow, set: setShowSnow },
               { label: "Excluded perimeter points (×)", checked: showMismatched, set: setShowMismatched },
             ].map((item) => (
-              <label key={item.label} className="flex items-center gap-2 cursor-pointer text-[var(--ink-secondary)]">
+              <label
+                key={item.label}
+                className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]"
+              >
                 <input
                   type="checkbox"
                   checked={item.checked}
@@ -380,7 +378,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                   key={a.area}
                   type="button"
                   onClick={() => handleSelectArea(a.area)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-mono font-medium cursor-pointer transition-all ${
+                  className={`min-h-[32px] px-3 rounded-full text-[11px] font-mono font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                     selectedArea === a.area
                       ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                       : "bg-[var(--bg-elevated)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -398,20 +396,20 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Paper Table 2 vs pipeline recalculation (May 3–15, 2025)
+              Paper Table 2 vs recalculation (May 3–15, 2025)
             </h2>
             <p className="text-xs text-[var(--ink-muted)] mt-0.5">
               Control median is {analysis.table2_reproduction[0]?.may_raw_median_cm.toFixed(1)} cm
-              (exact match to paper 162 cm). Flood-Dec Poly-2 @ May 9 sits at 175.01 ± 2.4 cm (+1.01
-              cm, well inside 95% CI; raw May mean is +0.24 cm).
+              (matching the published 162 cm). Flood-Dec Poly-2 at May 9 sits at 175.01 ± 2.4 cm
+              (+1.01 cm, inside the 95% CI; raw May mean is +0.24 cm).
             </p>
           </div>
-          <span className="px-3 py-1 rounded-full text-[11px] font-mono font-medium bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]">
-            Verified · test_thickness_paper.py
+          <span className="text-xs font-mono text-[var(--accent-emerald)] font-medium">
+            5 / 5 groups within 1.0 cm raw mean
           </span>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-sm">
             <thead>
               <tr className="text-xs text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
@@ -485,9 +483,9 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
 
       <section className="hud-panel p-6 space-y-3">
         <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-          Explicitly tracked exclusions &amp; separations
+          Tracked exclusions &amp; separations
         </h2>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto custom-scroll">
           <table className="w-full text-left border-collapse hairline-table text-xs">
             <thead>
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
