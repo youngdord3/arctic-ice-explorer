@@ -15,7 +15,7 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 function syncThemeColorMeta(mode: ThemeMode) {
-  const color = mode === "dark" ? "#000000" : "#f5f7fa";
+  const color = mode === "dark" ? "#000000" : "#e9eef4";
   const existing = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
   if (existing) {
     existing.content = color;

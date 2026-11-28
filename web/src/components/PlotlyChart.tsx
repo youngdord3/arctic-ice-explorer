@@ -27,10 +27,10 @@ export default function PlotlyChart({
     let plotlyModule: typeof import("plotly.js-cartesian-dist-min").default | null = null;
 
     const isDark = theme === "dark";
-    const textColor = isDark ? "#c7cfd9" : "#4e5863";
-    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "#edf1f5";
-    const axisLineColor = isDark ? "rgba(255,255,255,0.16)" : "#d5dde5";
-    const hoverBg = isDark ? "#191c1f" : "#ffffff";
+    const textColor = isDark ? "#c7cfd9" : "#434e59";
+    const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(22, 27, 32, 0.08)";
+    const axisLineColor = isDark ? "rgba(255,255,255,0.16)" : "rgba(22, 27, 32, 0.18)";
+    const hoverBg = isDark ? "#191c1f" : "#f4f7fa";
     const hoverBorder = isDark ? "rgba(59,158,255,0.5)" : "#0075eb";
 
     const mergeAxis = (axis: unknown) => {

@@ -27,13 +27,13 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f7fa" },
+    { media: "(prefers-color-scheme: light)", color: "#e9eef4" },
     { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
 export const metadata: Metadata = {
-  title: "Arctic Ice Explorer: Cambridge Bay 2024/25",
+  title: "Real Ice Explorer: Cambridge Bay 2024/25 Open Data",
   description:
     "Independent open-source scientific platform reproducing the Real Ice 2024/25 Cambridge Bay sea-ice field campaign (CC BY 4.0).",
 };

@@ -11,52 +11,52 @@
 
 :root,
 [data-theme="light"] {
-  --bg-canvas: #f5f7fa;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f1f4f8;
-  --bg-inset: #e8edf4;
-  --bg-hud: rgba(255, 255, 255, 0.9);
+  --bg-canvas: #e9eef4;
+  --bg-surface: #f4f7fa;
+  --bg-elevated: #e2e8f0;
+  --bg-inset: #d6dfe9;
+  --bg-hud: rgba(233, 238, 244, 0.9);
   --bg-contrast: #191c1f;
   --bg-contrast-deep: #000000;
   --bg-navy: #001c64;
 
-  --border-hairline: rgba(25, 28, 31, 0.08);
-  --border-strong: rgba(25, 28, 31, 0.16);
+  --border-hairline: rgba(22, 27, 32, 0.09);
+  --border-strong: rgba(22, 27, 32, 0.18);
   --border-glow: rgba(0, 117, 235, 0.35);
 
-  --ink-primary: #191c1f;
-  --ink-secondary: #4e5863;
-  --ink-muted: #687380;
+  --ink-primary: #161b20;
+  --ink-secondary: #434e59;
+  --ink-muted: #5d6a77;
   --ink-on-dark: #ffffff;
   --ink-on-dark-muted: rgba(255, 255, 255, 0.72);
 
   --accent-blue: #0075eb;
   --accent-blue-hover: #0061c2;
-  --accent-blue-soft: rgba(0, 117, 235, 0.1);
+  --accent-blue-soft: rgba(0, 117, 235, 0.11);
   --accent-navy: #003087;
   --accent-ice: #0075eb;
-  --accent-ice-soft: rgba(0, 117, 235, 0.1);
+  --accent-ice-soft: rgba(0, 117, 235, 0.11);
   --accent-signal: #e5482b;
-  --accent-signal-soft: rgba(229, 72, 43, 0.1);
+  --accent-signal-soft: rgba(229, 72, 43, 0.11);
   --accent-emerald: #0b875b;
-  --accent-emerald-soft: rgba(11, 135, 91, 0.1);
+  --accent-emerald-soft: rgba(11, 135, 91, 0.11);
   --accent-amber: #a85f08;
-  --accent-amber-soft: rgba(168, 95, 8, 0.11);
+  --accent-amber-soft: rgba(168, 95, 8, 0.12);
 
   --media-outline: oklch(0 0 0 / 0.1);
 
   /* Layered transparent shadow ring + Revolut diffused elevation */
   --shadow-card:
-    0 0 0 1px oklch(0 0 0 / 0.06),
-    0 8px 16px rgba(25, 28, 31, 0.04),
-    0 14px 28px rgba(25, 28, 31, 0.04);
-  --shadow-card-hover:
-    0 0 0 1px oklch(0 0 0 / 0.1),
-    0 10px 22px rgba(25, 28, 31, 0.07),
-    0 18px 34px rgba(25, 28, 31, 0.06);
-  --shadow-float:
     0 0 0 1px oklch(0 0 0 / 0.07),
-    0 10px 30px rgba(25, 28, 31, 0.12);
+    0 8px 18px rgba(22, 27, 32, 0.05),
+    0 14px 28px rgba(22, 27, 32, 0.04);
+  --shadow-card-hover:
+    0 0 0 1px oklch(0 0 0 / 0.12),
+    0 10px 22px rgba(22, 27, 32, 0.08),
+    0 18px 34px rgba(22, 27, 32, 0.06);
+  --shadow-float:
+    0 0 0 1px oklch(0 0 0 / 0.08),
+    0 10px 30px rgba(22, 27, 32, 0.13);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-icon: cubic-bezier(0.2, 0, 0, 1);

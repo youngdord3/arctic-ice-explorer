@@ -31,27 +31,37 @@ export default function NavShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-[1320px] mx-auto h-[72px] px-5 sm:px-8 flex items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 shrink-0 min-h-[44px]">
             <span
-              className="w-8 h-8 rounded-full flex items-center justify-center text-white shrink-0"
-              style={{ background: "linear-gradient(135deg, #003087 0%, #0075eb 100%)" }}
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 shadow-sm"
+              style={{ background: "linear-gradient(145deg, #002664 0%, #0075eb 100%)" }}
               aria-hidden="true"
             >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
                 <path
-                  d="M2.5 10.5L8 3.5L13.5 10.5H2.5Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinejoin="round"
+                  d="M3 10.5L10 6.5L17 10.5L10 13.5L3 10.5Z"
+                  fill="#a5e6ff"
+                  fillOpacity="0.95"
                 />
                 <path
-                  d="M3.5 13H12.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
+                  d="M3 10.5V12.6L10 15.8L17 12.6V10.5L10 13.5L3 10.5Z"
+                  fill="#ffffff"
+                  fillOpacity="0.45"
+                />
+                <path
+                  d="M5.5 7.4L10 4.5L14.5 7.4"
+                  stroke="#ffffff"
+                  strokeWidth="1.4"
                   strokeLinecap="round"
+                  strokeLinejoin="round"
                 />
               </svg>
             </span>
-            <span className="font-display text-[17px] font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
-              Arctic Ice
+            <span className="flex flex-col leading-tight">
+              <span className="font-display text-[16px] font-bold tracking-[-0.03em] text-[var(--ink-primary)]">
+                Real Ice Explorer
+              </span>
+              <span className="text-[10px] font-medium text-[var(--ink-muted)] tracking-[-0.01em]">
+                Open Data · Cambridge Bay
+              </span>
             </span>
           </Link>
 
@@ -121,7 +131,7 @@ export default function NavShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-8 flex flex-col md:flex-row justify-between gap-6 text-xs text-[var(--ink-muted)]">
           <div className="space-y-1.5 max-w-2xl">
             <p className="text-sm font-semibold text-[var(--ink-primary)]">
-              Arctic Ice Data Explorer
+              Real Ice Explorer (Independent Open-Data Project)
             </p>
             <p>
               Independent open-source scientific project. Not affiliated with or endorsed by Real

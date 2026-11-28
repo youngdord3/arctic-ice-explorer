@@ -50,39 +50,54 @@ function makeCirclePolygon(
   return coords;
 }
 
-function buildBasemapSpec(style: BasemapStyle) {
-  const tileSources: Record<BasemapStyle, { tiles: string[]; attribution: string }> = {
-    satellite: {
-      tiles: [
-        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+function buildBasemapSpec(style: BasemapStyle): import("maplibre-gl").StyleSpecification {
+  if (style === "satellite") {
+    return {
+      version: 8 as const,
+      sources: {
+        basemap: {
+          type: "raster" as const,
+          tiles: [
+            "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+          ],
+          tileSize: 256,
+          attribution: "Tiles © Esri, Maxar, Earthstar Geographics",
+        },
+      },
+      layers: [
+        {
+          id: "basemap-layer",
+          type: "raster" as const,
+          source: "basemap",
+          minzoom: 0,
+          maxzoom: 19,
+        },
       ],
-      attribution: "Tiles © Esri, Maxar, Earthstar Geographics",
-    },
-    light: {
-      tiles: [
-        "https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png",
-      ],
-      attribution: "© OpenStreetMap contributors · © CARTO",
-    },
-    dark: {
-      tiles: [
-        "https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-        "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}@2x.png",
-      ],
-      attribution: "© OpenStreetMap contributors · © CARTO",
-    },
-  };
+    };
+  }
 
-  const chosen = tileSources[style];
+  const baseUrl =
+    style === "dark"
+      ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+      : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  const refUrl =
+    style === "dark"
+      ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+      : "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
+
   return {
     version: 8 as const,
     sources: {
       basemap: {
         type: "raster" as const,
-        tiles: chosen.tiles,
+        tiles: [baseUrl],
         tileSize: 256,
-        attribution: chosen.attribution,
+        attribution: "Tiles © Esri, HERE, Garmin, OpenStreetMap contributors",
+      },
+      "basemap-labels": {
+        type: "raster" as const,
+        tiles: [refUrl],
+        tileSize: 256,
       },
     },
     layers: [
@@ -91,7 +106,14 @@ function buildBasemapSpec(style: BasemapStyle) {
         type: "raster" as const,
         source: "basemap",
         minzoom: 0,
-        maxzoom: 19,
+        maxzoom: 16,
+      },
+      {
+        id: "basemap-labels-layer",
+        type: "raster" as const,
+        source: "basemap-labels",
+        minzoom: 0,
+        maxzoom: 16,
       },
     ],
   };
@@ -267,7 +289,7 @@ export default function CambridgeBayMap({
           type: "line",
           source: "study-box",
           paint: {
-            "line-color": "#ffffff",
+            "line-color": basemap === "light" ? "#003087" : "#ffffff",
             "line-width": 2,
             "line-dasharray": [4, 3],
           },
