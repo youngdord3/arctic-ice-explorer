@@ -264,8 +264,11 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
                     </td>
                     <td className="py-2.5 px-3 font-sans">
                       {c.has_qa_note ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]">
-                          {c.notes[0]?.slice(0, 36)}
+                        <span
+                          title={c.notes.join(" · ")}
+                          className="inline-block max-w-[220px] truncate align-bottom px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-[var(--accent-amber-soft)] text-[var(--accent-amber)]"
+                        >
+                          {c.notes[0]}
                         </span>
                       ) : (
                         <span className="text-[var(--ink-muted)]">—</span>

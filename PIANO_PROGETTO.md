@@ -1,7 +1,7 @@
 # Arctic Ice Data Explorer — Piano di Progetto
 
 > Documento di riferimento del progetto. Aggiornalo ogni volta che chiudi una milestone o cambia una decisione.
-> Ultimo aggiornamento: **25 novembre 2026** — M0–M5 completate + Redesign Polar Instrument HUD & MapLibre GL (30/30 test `pytest` verdi, 7 viste statiche Next.js).
+> Ultimo aggiornamento: **28 novembre 2026** — M0–M5 completate + UI Revolut/PayPal (light/dark, MapLibre GL, 7 viste statiche) + CI GitHub Actions & audit di chiarezza completati (30/30 test `pytest` verdi). Resta solo push GitHub, deploy Vercel e contatto Real Ice.
 
 ---
 
@@ -169,7 +169,7 @@ flowchart LR
 | Deploy | Vercel | Gratuito, nessun cold start |
 
 ### Esclusi dalla v1 (aggiungere solo se servono davvero)
-FastAPI, database, PostGIS, autenticazione, upload online di nuovi dati, MapLibre (non ci sono coordinate GPS da mostrare).
+FastAPI, database, PostGIS, autenticazione, upload online di nuovi dati. *(Nota: la mappa MapLibre GL è stata inclusa in v1 ancorata a `69.1°N, 105°W` dichiarando esplicitamente che la disposizione interna degli 11 cerchi è schematica).*
 
 ---
 
@@ -299,8 +299,8 @@ arctic-ice-explorer/
 | **M2** | Thickness Analyzer con riproduzione della Tabella 2 + primo frontend | Massima | 1 weekend | ✅ Completata |
 | **M3** | Luminance Explorer (45 giorni + scrubber Worldview + test script originale) | Alta | 3–5 h | ✅ Completata |
 | **M4** | SIMBA Temperature Explorer (fase A: 5 NetCDF heatmap 2D + canale 240) | Alta | 3–5 h | ✅ Completata |
-| **M5** | Salinity Profiler (59 carote verticali + medie per trattamento + QA) + Mappa Cambridge Bay (MapLibre GL) & Polar Instrument HUD | Media | 3–4 h | ✅ Completata |
-| **M6** | Deploy su Vercel, README tecnico, GitHub Actions CI | Alta | 3–4 h | ⏳ Prossima |
+| **M5** | Salinity Profiler (59 carote verticali + medie per trattamento + QA) + Mappa Cambridge Bay (MapLibre GL) & UI Revolut/PayPal | Media | 3–4 h | ✅ Completata |
+| **M6** | README tecnico, GitHub Actions CI, push GitHub, deploy Vercel e primo contatto Real Ice | Alta | 3–4 h | 🔄 CI & README fatti; mancano push GitHub + Vercel + outreach |
 | **M7** | Studio di `RI-ardupilot`, ArduSub, ROS 2, simulazione | Successiva | — | — |
 | **M8** | AI e ottimizzazione delle missioni | Successiva | — | — |
 

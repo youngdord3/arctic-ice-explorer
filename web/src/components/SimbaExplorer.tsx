@@ -243,14 +243,17 @@ export default function SimbaExplorer() {
         </div>
 
         {hasReadmeWindow && (
-          <label className="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0 min-h-[38px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]">
+          <label
+            title="Trim to the official README active deployment window, excluding pre-installation and post-removal readings"
+            className="flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0 min-h-[38px] px-4 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-hairline)]"
+          >
             <input
               type="checkbox"
               checked={useReadmeWindow}
               onChange={(e) => setUseReadmeWindow(e.target.checked)}
               className="accent-[var(--accent-blue)]"
             />
-            <span>Apply README window</span>
+            <span>Trim to deployment window (README)</span>
           </label>
         )}
       </div>
@@ -258,10 +261,10 @@ export default function SimbaExplorer() {
       <section className="hud-panel p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-            Vertical temperature field ({buoy.id}, channels 0–239, 4 cm stride)
+            Vertical temperature field ({buoy.id}, channels 0–239)
           </h2>
           <span className="text-xs font-mono text-[var(--ink-muted)]">
-            Perceptual polar colorscale
+            4 cm display stride (from 2 cm raw NetCDF)
           </span>
         </div>
         <PlotlyChart

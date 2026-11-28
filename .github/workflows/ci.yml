@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-pipeline:
+    name: Python Pipeline & Reproducibility Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install -r pipeline/requirements.txt
+
+      - name: Cache Zenodo raw dataset (MD5-verified)
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: zenodo-19120738-v1-${{ hashFiles('pipeline/src/fetch_zenodo.py') }}
+
+      - name: Fetch and verify Zenodo dataset (videos skipped)
+        run: python pipeline/src/fetch_zenodo.py
+
+      - name: Run pytest reproducibility & QA suite (30 checks)
+        run: python -m pytest -c pipeline/pyproject.toml pipeline/tests -v
+
+  web-build:
+    name: Next.js Static Export & Typecheck
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install web dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npm run typecheck
+
+      - name: Build static export
+        run: npm run build

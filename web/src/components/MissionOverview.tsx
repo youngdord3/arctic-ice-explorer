@@ -185,10 +185,17 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
                         ? `${selectedArea.may_snow_mean_cm.toFixed(1)} cm`
                         : "—"}
                     </div>
-                    <div className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)] mt-0.5">
+                    <div
+                      className="text-[11px] font-mono tabular-nums text-[var(--ink-muted)] mt-0.5"
+                      title={
+                        selectedArea.may_unmatched_n > 0
+                          ? "Perimeter boreholes had a Reiced count different from the plot's target and are excluded from Table 2 means."
+                          : undefined
+                      }
+                    >
                       {selectedArea.may_matched_n} matched
                       {selectedArea.may_unmatched_n > 0
-                        ? ` · ${selectedArea.may_unmatched_n} edge`
+                        ? ` · ${selectedArea.may_unmatched_n} perimeter`
                         : ""}
                     </div>
                   </div>
@@ -223,12 +230,17 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
 
           <div className="hud-panel p-6 flex-1 flex flex-col justify-between space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
-                Table 2 May benchmarks
-              </h2>
+              <div>
+                <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
+                  Table 2 May benchmarks
+                </h2>
+                <p className="text-[11px] font-mono text-[var(--ink-muted)]">
+                  Bar scale: 130–200 cm (May 3–15 raw mean)
+                </p>
+              </div>
               <Link
                 href="/thickness/"
-                className="text-xs font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-0.5"
+                className="text-xs font-semibold text-[var(--accent-blue)] hover:underline inline-flex items-center gap-0.5 shrink-0"
               >
                 Full chart <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
               </Link>

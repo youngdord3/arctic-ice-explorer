@@ -8,6 +8,13 @@ import type { ThicknessAnalysis } from "@/lib/types";
 
 const GROUP_ORDER = ["Control", "Flood-Dec", "Flood-Jan", "Flood-DF", "Flood-JF"] as const;
 
+const EXCLUSION_LABELS: Record<string, string> = {
+  blank_csv_rows: "Blank CSV rows",
+  non_standard_combined_area: "Combined area label (R2-R4)",
+  snow_only_rows: "Snow-only Marker rows (no ice value)",
+  may_perimeter_reiced_mismatch: "May perimeter boreholes (Reiced ≠ plot target)",
+};
+
 function hexToRgba(hex: string, alpha: number): string {
   const clean = hex.replace("#", "");
   const r = Number.parseInt(clean.slice(0, 2), 16);
@@ -413,28 +420,28 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
           <table className="w-full text-left border-collapse hairline-table text-sm">
             <thead>
               <tr className="text-xs text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
-                <th className="py-3 px-3 font-medium">Treatment</th>
-                <th className="py-3 px-3 font-medium">Plots</th>
-                <th className="py-3 px-3 font-medium text-right">Paper (cm)</th>
-                <th className="py-3 px-3 font-medium text-right">May 3–15 Raw Mean (n)</th>
-                <th className="py-3 px-3 font-medium text-right">Diff Raw</th>
-                <th className="py-3 px-3 font-medium text-right">Poly-2 @ May 9 (±95% CI)</th>
-                <th className="py-3 px-3 font-medium text-right">Δ vs Control</th>
-                <th className="py-3 px-3 font-medium">Status</th>
+                <th className="py-3 px-3 font-medium whitespace-nowrap">Treatment</th>
+                <th className="py-3 px-3 font-medium whitespace-nowrap">Plots</th>
+                <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Paper (cm)</th>
+                <th className="py-3 px-3 font-medium text-right whitespace-nowrap">May 3–15 Raw Mean (n)</th>
+                <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Diff Raw</th>
+                <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Poly-2 @ May 9 (±95% CI)</th>
+                <th className="py-3 px-3 font-medium text-right whitespace-nowrap">Δ vs Control (Raw / Poly-2)</th>
+                <th className="py-3 px-3 font-medium whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody className="font-mono text-[13px] tabular-nums">
               {analysis.table2_reproduction.map((row) => (
                 <tr key={row.treatment} className="hover:bg-[var(--bg-elevated)]">
-                  <td className="py-3 px-3 font-sans font-semibold text-[var(--ink-primary)]">
+                  <td className="py-3 px-3 font-sans font-semibold text-[var(--ink-primary)] whitespace-nowrap">
                     <span
                       className="inline-block w-2.5 h-2.5 rounded-full mr-2 align-middle"
                       style={{ backgroundColor: colorFor(row.treatment, row.color) }}
                     />
                     {row.treatment}
                   </td>
-                  <td className="py-3 px-3 text-[var(--ink-muted)]">{row.areas.join(", ")}</td>
-                  <td className="py-3 px-3 text-right font-semibold">
+                  <td className="py-3 px-3 text-[var(--ink-muted)] whitespace-nowrap">{row.areas.join(", ")}</td>
+                  <td className="py-3 px-3 text-right font-semibold whitespace-nowrap">
                     {row.paper_cm.toFixed(0)}
                     {row.paper_delta_cm > 0 && (
                       <span className="text-xs text-[var(--ink-muted)] ml-1">
@@ -442,15 +449,15 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                       </span>
                     )}
                   </td>
-                  <td className="py-3 px-3 text-right">
+                  <td className="py-3 px-3 text-right whitespace-nowrap">
                     {row.may_raw_mean_cm.toFixed(2)} ± {row.may_raw_ci95_cm.toFixed(1)}{" "}
                     <span className="text-xs text-[var(--ink-muted)]">(n={row.may_raw_n})</span>
                   </td>
-                  <td className="py-3 px-3 text-right text-[var(--accent-emerald)] font-medium">
+                  <td className="py-3 px-3 text-right text-[var(--accent-emerald)] font-medium whitespace-nowrap">
                     {row.diff_raw_vs_paper_cm >= 0 ? "+" : ""}
                     {row.diff_raw_vs_paper_cm.toFixed(2)} cm
                   </td>
-                  <td className="py-3 px-3 text-right">
+                  <td className="py-3 px-3 text-right whitespace-nowrap">
                     {row.poly2_may09_cm.toFixed(2)} ± {row.poly2_may09_ci95_cm.toFixed(1)}
                     <span className="block text-[11px] text-[var(--ink-muted)]">
                       R²={row.poly2_r2.toFixed(3)} · diff{" "}
@@ -458,18 +465,18 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
                       {row.diff_poly2_vs_paper_cm.toFixed(2)}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-right">
+                  <td className="py-3 px-3 text-right whitespace-nowrap">
                     {row.treatment === "Control"
                       ? "—"
                       : `+${row.may_raw_delta_cm.toFixed(1)} / +${row.poly2_may09_delta_cm.toFixed(1)}`}
                   </td>
-                  <td className="py-3 px-3 font-sans text-xs">
+                  <td className="py-3 px-3 font-sans text-xs whitespace-nowrap">
                     {row.within_1cm_raw && row.within_1cm_poly2 ? (
-                      <span className="inline-block px-2.5 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-medium">
+                      <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)] font-medium">
                         Match ≤ 1 cm
                       </span>
                     ) : (
-                      <span className="inline-block px-2.5 py-1 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-medium">
+                      <span className="inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full bg-[var(--accent-amber-soft)] text-[var(--accent-amber)] font-medium">
                         Raw ≤ 1 cm · inside CI
                       </span>
                     )}
@@ -490,15 +497,22 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
             <thead>
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
                 <th className="py-2.5 px-3 font-medium">Category</th>
-                <th className="py-2.5 px-3 font-medium text-right">Rows</th>
+                <th className="py-2.5 px-3 font-medium text-right whitespace-nowrap">Rows</th>
                 <th className="py-2.5 px-3 font-medium">Scientific reason</th>
               </tr>
             </thead>
             <tbody>
               {analysis.exclusions.map((ex) => (
                 <tr key={ex.category}>
-                  <td className="py-3 px-3 font-mono text-[var(--ink-primary)]">{ex.category}</td>
-                  <td className="py-3 px-3 font-mono text-right tabular-nums font-semibold">
+                  <td className="py-3 px-3">
+                    <div className="font-medium text-[var(--ink-primary)]">
+                      {EXCLUSION_LABELS[ex.category] ?? ex.category}
+                    </div>
+                    <div className="font-mono text-[11px] text-[var(--ink-muted)]">
+                      {ex.category}
+                    </div>
+                  </td>
+                  <td className="py-3 px-3 font-mono text-right tabular-nums font-semibold whitespace-nowrap">
                     {ex.count}
                   </td>
                   <td className="py-3 px-3 text-[var(--ink-secondary)]">{ex.reason}</td>

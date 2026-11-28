@@ -121,9 +121,9 @@ export default function QAInspector({ report }: { report: QAReport }) {
                   <td className="py-3 px-3 font-mono tabular-nums text-right">
                     {row.paper_reported}
                   </td>
-                  <td className="py-3 px-3">
+                  <td className="py-3 px-3 whitespace-nowrap">
                     <span
-                      className={`inline-block px-2.5 py-1 rounded-full text-xs font-medium ${
+                      className={`inline-flex items-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium ${
                         row.matches_paper
                           ? "bg-[var(--accent-emerald-soft)] text-[var(--accent-emerald)]"
                           : "bg-[var(--accent-signal-soft)] text-[var(--accent-signal)]"
@@ -196,7 +196,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
               <tr className="text-[var(--ink-muted)] bg-[var(--bg-elevated)]">
                 <th className="py-2.5 px-3 font-medium">Severity</th>
                 <th className="py-2.5 px-3 font-medium">File</th>
-                <th className="py-2.5 px-3 font-medium text-right">Line</th>
+                <th className="py-2.5 px-3 font-medium text-right whitespace-nowrap">CSV line</th>
                 <th className="py-2.5 px-3 font-medium">Column</th>
                 <th className="py-2.5 px-3 font-medium">Rule</th>
                 <th className="py-2.5 px-3 font-medium">Observed value &amp; detail</th>
@@ -208,9 +208,9 @@ export default function QAInspector({ report }: { report: QAReport }) {
                   key={`${f.file}-${f.rule}-${f.row ?? "na"}-${idx}`}
                   className="hover:bg-[var(--bg-elevated)]"
                 >
-                  <td className="py-2.5 px-3">
+                  <td className="py-2.5 px-3 whitespace-nowrap">
                     <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium ${SEVERITY_STYLES[f.severity]}`}
+                      className={`inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium ${SEVERITY_STYLES[f.severity]}`}
                     >
                       {f.severity}
                     </span>

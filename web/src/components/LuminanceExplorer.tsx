@@ -231,8 +231,9 @@ export default function LuminanceExplorer() {
             type="button"
             onClick={() => setShowFeb((v) => !v)}
             className="btn-pill-soft h-10 px-4 text-xs"
+            title="Feb group was excluded from the manuscript figure"
           >
-            {showFeb ? "Hide Feb column" : "Include Feb column"}
+            {showFeb ? "Hide Feb group" : "Include Feb group"}
           </button>
         </div>
       </section>
@@ -251,6 +252,7 @@ export default function LuminanceExplorer() {
             <button
               key={g}
               type="button"
+              title={meta?.label ?? g}
               onClick={() => setVisibleGroups((prev) => ({ ...prev, [g]: !active }))}
               className={`min-h-[36px] px-3.5 rounded-full text-xs font-mono flex items-center gap-2 border cursor-pointer transition-[background-color,opacity,border-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 active
