@@ -128,8 +128,8 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="hud-panel p-6">
-          <div className="flex items-baseline justify-between pb-3 border-b border-[var(--border-hairline)]">
+        <div className="hud-panel p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-1.5 pb-3 border-b border-[var(--border-hairline)]">
             <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Mean vertical profiles by treatment (±1 SD)
             </h2>
@@ -141,11 +141,11 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
             data={groupTraces}
             layout={profileLayout("Bulk salinity (ppt)")}
             filename={`salinity-group-profiles-${scope}`}
-            className="w-full h-[420px]"
+            className="w-full h-[340px] sm:h-[420px]"
           />
         </div>
 
-        <div className="hud-panel p-6 flex flex-col">
+        <div className="hud-panel p-4 sm:p-6 flex flex-col">
           <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
             <div>
               <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
@@ -168,7 +168,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
             data={coreTraces}
             layout={profileLayout("Measured segment salinity (ppt)")}
             filename={`salinity-core-${selectedCore?.area}-${selectedCore?.date_iso}`}
-            className="w-full h-[360px]"
+            className="w-full h-[300px] sm:h-[360px]"
           />
 
           {selectedCore && selectedCore.notes.length > 0 && (
@@ -179,7 +179,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
         </div>
       </section>
 
-      <section className="hud-panel p-6 space-y-4">
+      <section className="hud-panel p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
@@ -191,12 +191,12 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto">
             <select
               aria-label="Filter cores by treatment"
               value={groupFilter}
               onChange={(e) => setGroupFilter(e.target.value)}
-              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
+              className="w-full sm:w-auto min-h-[42px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] text-[var(--ink-primary)]"
             >
               <option value="all">All treatments (59)</option>
               <option value="Control">Control</option>
@@ -206,7 +206,7 @@ export default function SalinityExplorer({ data }: { data: SalinityAnalysis }) {
               <option value="Flood-JF">Flood-JF</option>
             </select>
 
-            <label className="flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
+            <label className="flex items-center justify-center sm:justify-start gap-1.5 min-h-[42px] px-3.5 rounded-full text-xs font-medium bg-[var(--bg-elevated)] border border-[var(--border-hairline)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyFlagged}

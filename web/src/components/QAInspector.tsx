@@ -49,27 +49,27 @@ export default function QAInspector({ report }: { report: QAReport }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5 shrink-0">
-          <a href="/data/qa_findings.csv" download="qa_findings.csv" className="btn-pill-blue">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 w-full md:w-auto shrink-0">
+          <a href="/data/qa_findings.csv" download="qa_findings.csv" className="btn-pill-blue w-full sm:w-auto">
             <Download className="w-4 h-4" strokeWidth={1.75} />
             <span>Download CSV</span>
           </a>
-          <a href="/data/qa_report.json" download="qa_report.json" className="btn-pill-soft">
+          <a href="/data/qa_report.json" download="qa_report.json" className="btn-pill-soft w-full sm:w-auto">
             <Download className="w-4 h-4" strokeWidth={1.75} />
             <span>Download JSON</span>
           </a>
         </div>
       </section>
 
-      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="hud-panel p-5">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="hud-panel p-4 sm:p-5">
           <div className="text-xs text-[var(--ink-muted)] font-medium">Hard parse errors</div>
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-[var(--accent-emerald)]">
             {report.summary.by_severity.error}
           </div>
           <div className="mt-1 text-xs text-[var(--ink-muted)]">No broken dates or types</div>
         </div>
-        <div className="hud-panel p-5">
+        <div className="hud-panel p-4 sm:p-5">
           <div className="text-xs text-[var(--ink-muted)] font-medium">Warnings flagged</div>
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-[var(--accent-amber)]">
             {report.summary.by_severity.warning}
@@ -78,14 +78,14 @@ export default function QAInspector({ report }: { report: QAReport }) {
             Field notes, outliers, swaps
           </div>
         </div>
-        <div className="hud-panel p-5">
+        <div className="hud-panel p-4 sm:p-5">
           <div className="text-xs text-[var(--ink-muted)] font-medium">Informational notes</div>
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-[var(--ink-primary)]">
             {report.summary.by_severity.info}
           </div>
           <div className="mt-1 text-xs text-[var(--ink-muted)]">Metadata &amp; schema checks</div>
         </div>
-        <div className="showcase-dark p-5">
+        <div className="showcase-dark p-4 sm:p-5">
           <div className="text-xs text-white/70 font-medium">Logged transformations</div>
           <div className="mt-2 font-display text-3xl font-bold tabular-nums text-white">
             {report.summary.total_transformations}
@@ -94,7 +94,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
         </div>
       </section>
 
-      <section className="hud-panel p-6 space-y-4">
+      <section className="hud-panel p-4 sm:p-6 space-y-4">
         <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
           Paper count reconciliation
         </h2>
@@ -140,7 +140,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
         </div>
       </section>
 
-      <section className="hud-panel p-6 space-y-4">
+      <section className="hud-panel p-4 sm:p-6 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-lg font-bold text-[var(--ink-primary)] tabular-nums">
@@ -151,12 +151,12 @@ export default function QAInspector({ report }: { report: QAReport }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2 w-full md:w-auto">
             <select
               aria-label="Filter by severity"
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value)}
-              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              className="w-full sm:w-auto min-h-[42px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             >
               <option value="all">All severities ({report.findings.length})</option>
               <option value="error">Errors ({report.summary.by_severity.error})</option>
@@ -168,7 +168,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
               aria-label="Filter by file"
               value={fileFilter}
               onChange={(e) => setFileFilter(e.target.value)}
-              className="min-h-[38px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
+              className="w-full sm:w-auto max-w-full min-h-[42px] px-3.5 rounded-full text-xs font-medium border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             >
               <option value="all">All files ({files.length})</option>
               {files.map((f) => (
@@ -185,7 +185,7 @@ export default function QAInspector({ report }: { report: QAReport }) {
               placeholder="Search rule, value, message..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="min-h-[38px] px-4 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)] min-w-[210px]"
+              className="w-full sm:w-[220px] min-h-[42px] px-4 rounded-full text-xs border border-[var(--border-hairline)] bg-[var(--bg-elevated)] text-[var(--ink-primary)]"
             />
           </div>
         </div>

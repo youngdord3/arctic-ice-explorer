@@ -49,12 +49,12 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-            <Link href="/thickness/" className="btn-pill-dark btn-has-trailing-icon">
+          <div className="lg:col-span-4 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-2.5 sm:gap-3">
+            <Link href="/thickness/" className="btn-pill-dark btn-has-trailing-icon w-full sm:w-auto">
               <span>Explore Thickness</span>
               <ArrowRight className="w-4 h-4" strokeWidth={2} />
             </Link>
-            <Link href="/qa/" className="btn-pill-soft">
+            <Link href="/qa/" className="btn-pill-soft w-full sm:w-auto">
               <span>Inspect Data QA</span>
             </Link>
           </div>
@@ -62,8 +62,8 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
       </section>
 
       {/* Revolut Business 3-Card Contrast Strip */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <div className="showcase-dark p-5 sm:p-7 flex flex-col justify-between min-h-[156px] sm:min-h-[172px]">
           <div className="text-xs font-medium text-white/70">Max sea-ice thickening (May 3–15)</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
@@ -76,7 +76,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
           </div>
         </div>
 
-        <div className="showcase-dark p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+        <div className="showcase-dark p-5 sm:p-7 flex flex-col justify-between min-h-[156px] sm:min-h-[172px]">
           <div className="text-xs font-medium text-white/70">Published field observations</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">
@@ -89,7 +89,7 @@ export default function MissionOverview({ thickness, qa }: MissionOverviewProps)
           </div>
         </div>
 
-        <div className="showcase-blue p-6 sm:p-7 flex flex-col justify-between min-h-[172px]">
+        <div className="showcase-blue p-5 sm:p-7 flex flex-col justify-between min-h-[156px] sm:min-h-[172px]">
           <div className="text-xs font-medium text-white/80">Reproducibility checks</div>
           <div className="mt-4">
             <div className="font-display text-4xl sm:text-5xl font-bold tabular-nums tracking-[-0.03em]">

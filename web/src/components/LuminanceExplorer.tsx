@@ -270,7 +270,7 @@ export default function LuminanceExplorer() {
         })}
       </div>
 
-      <section className="hud-panel p-6">
+      <section className="hud-panel p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Relative luminance normalized to Supercontrol (S.CTR = 100)
@@ -283,7 +283,7 @@ export default function LuminanceExplorer() {
           data={trendTraces}
           layout={trendLayout}
           filename="cambridge-bay-relative-luminance-trend"
-          className="w-full h-[360px]"
+          className="w-full h-[300px] sm:h-[360px]"
         />
       </section>
 
@@ -295,8 +295,8 @@ export default function LuminanceExplorer() {
       )}
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="hud-panel p-6">
-          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
+        <div className="hud-panel p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-1.5 pb-3 border-b border-[var(--border-hairline)]">
             <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Luminance distribution ({currentDate})
             </h3>
@@ -313,12 +313,12 @@ export default function LuminanceExplorer() {
               legend: { orientation: "h", y: -0.25, x: 0, font: { size: 10 } },
             }}
             filename={`luminance-hist-${currentDate}`}
-            className="w-full h-[320px]"
+            className="w-full h-[270px] sm:h-[320px]"
           />
         </div>
 
-        <div className="hud-panel p-6">
-          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
+        <div className="hud-panel p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-1.5 pb-3 border-b border-[var(--border-hairline)]">
             <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Cumulative distribution CDF ({currentDate})
             </h3>
@@ -335,13 +335,13 @@ export default function LuminanceExplorer() {
               legend: { orientation: "h", y: -0.25, x: 0, font: { size: 10 } },
             }}
             filename={`luminance-cdf-${currentDate}`}
-            className="w-full h-[320px]"
+            className="w-full h-[270px] sm:h-[320px]"
           />
         </div>
       </section>
 
       {/* Docked Pill Timeline Scrubber (safe-area aware, 40px touch targets, optical play icon) */}
-      <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-3xl hud-glass !rounded-full px-4 sm:px-5 py-2.5">
+      <div className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-3xl hud-glass !rounded-3xl sm:!rounded-full px-3.5 sm:px-5 py-2.5">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <button
             type="button"

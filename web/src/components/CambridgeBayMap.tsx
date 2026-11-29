@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Compass, Layers, MapPin, Radio, Satellite } from "lucide-react";
+import { Compass, Layers, MapPin, Radio, Satellite, SlidersHorizontal, X } from "lucide-react";
 import type { AreaSummary } from "@/lib/types";
 import { useTheme } from "@/components/ThemeContext";
 
@@ -234,6 +234,7 @@ export default function CambridgeBayMap({
   const [showGrid, setShowGrid] = useState(true);
   const [showSimbaRings, setShowSimbaRings] = useState(true);
   const [mapReady, setMapReady] = useState(false);
+  const [mobileControlsOpen, setMobileControlsOpen] = useState(false);
 
   useEffect(() => {
     setBasemap((prev) =>
@@ -460,78 +461,139 @@ export default function CambridgeBayMap({
   };
 
   return (
-    <div className="relative w-full h-[540px] lg:h-[600px] rounded-[24px] overflow-hidden media-frame shadow-[var(--shadow-card)] bg-[#0b1524]">
-      <div ref={containerRef} className="w-full h-full" />
+    <div className="space-y-3 sm:space-y-0">
+      <div className="relative w-full h-[380px] sm:h-[540px] lg:h-[600px] rounded-[24px] overflow-hidden media-frame shadow-[var(--shadow-card)] bg-[#0b1524]">
+        <div ref={containerRef} className="w-full h-full" />
 
-      {/* Top-Left Floating Pill Controls */}
-      <div className="absolute top-4 left-4 z-10 hud-glass p-3 space-y-2.5 max-w-[248px]">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
-          <Satellite className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
-          <span>Map style</span>
-        </div>
-        <div className="grid grid-cols-3 gap-1 bg-[var(--bg-elevated)] p-1 rounded-full">
-          {(["satellite", "light", "dark"] as const).map((mode) => (
+        {/* Mobile Toggle Button for Map Controls (keeps map unobstructed on phones) */}
+        <button
+          type="button"
+          onClick={() => setMobileControlsOpen((o) => !o)}
+          aria-expanded={mobileControlsOpen}
+          className="sm:hidden absolute top-3 left-3 z-20 hud-glass !rounded-full h-10 px-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--ink-primary)] transition-transform duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
+        >
+          {mobileControlsOpen ? (
+            <>
+              <X className="w-3.5 h-3.5" strokeWidth={2} />
+              <span>Close</span>
+            </>
+          ) : (
+            <>
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
+              <span>Map layers</span>
+            </>
+          )}
+        </button>
+
+        {/* Top-Left Floating Pill Controls (always visible on sm+, toggleable on mobile) */}
+        <div
+          className={`${
+            mobileControlsOpen ? "block" : "hidden"
+          } sm:block absolute top-14 sm:top-4 left-3 sm:left-4 z-10 hud-glass p-3 space-y-2.5 w-[236px] sm:w-auto sm:max-w-[248px]`}
+        >
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[var(--ink-secondary)]">
+            <Satellite className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
+            <span>Map style</span>
+          </div>
+          <div className="grid grid-cols-3 gap-1 bg-[var(--bg-elevated)] p-1 rounded-full">
+            {(["satellite", "light", "dark"] as const).map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                onClick={() => setBasemap(mode)}
+                className={`px-2 py-1.5 rounded-full text-[11px] font-medium capitalize cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
+                  basemap === mode
+                    ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                }`}
+              >
+                {mode}
+              </button>
+            ))}
+          </div>
+
+          <div className="pt-1.5 border-t border-[var(--border-hairline)] flex flex-col gap-1.5 text-xs">
+            <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
+              <input
+                type="checkbox"
+                checked={showGrid}
+                onChange={(e) => setShowGrid(e.target.checked)}
+                className="accent-[var(--accent-blue)]"
+              />
+              <Layers className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
+              <span>1 × 1 km grid</span>
+            </label>
+            <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
+              <input
+                type="checkbox"
+                checked={showSimbaRings}
+                onChange={(e) => setShowSimbaRings(e.target.checked)}
+                className="accent-[var(--accent-amber)]"
+              />
+              <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" strokeWidth={1.75} />
+              <span>SIMBA buoys</span>
+            </label>
+          </div>
+
+          <div className="pt-1.5 border-t border-[var(--border-hairline)] grid grid-cols-2 gap-1.5">
             <button
-              key={mode}
               type="button"
-              onClick={() => setBasemap(mode)}
-              className={`px-2 py-1.5 rounded-full text-[11px] font-medium capitalize cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
-                basemap === mode
-                  ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
-                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-              }`}
+              onClick={() => {
+                flyTo(STUDY_CENTER, 13.6);
+                setMobileControlsOpen(false);
+              }}
+              className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
             >
-              {mode}
+              <Compass className="w-3 h-3 text-[var(--accent-blue)]" strokeWidth={1.75} />
+              <span>Study grid</span>
             </button>
-          ))}
+            <button
+              type="button"
+              onClick={() => {
+                flyTo([-104.99, 69.102], 11.2);
+                setMobileControlsOpen(false);
+              }}
+              className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
+            >
+              <MapPin className="w-3 h-3 text-[var(--accent-signal)]" strokeWidth={1.75} />
+              <span>Full bay</span>
+            </button>
+          </div>
         </div>
 
-        <div className="pt-1.5 border-t border-[var(--border-hairline)] flex flex-col gap-1.5 text-xs">
-          <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
-            <input
-              type="checkbox"
-              checked={showGrid}
-              onChange={(e) => setShowGrid(e.target.checked)}
-              className="accent-[var(--accent-blue)]"
-            />
-            <Layers className="w-3.5 h-3.5 text-[var(--accent-blue)]" strokeWidth={1.75} />
-            <span>1 × 1 km grid</span>
-          </label>
-          <label className="flex items-center gap-2 min-h-[28px] cursor-pointer text-[var(--ink-secondary)]">
-            <input
-              type="checkbox"
-              checked={showSimbaRings}
-              onChange={(e) => setShowSimbaRings(e.target.checked)}
-              className="accent-[var(--accent-amber)]"
-            />
-            <Radio className="w-3.5 h-3.5 text-[var(--accent-amber)]" strokeWidth={1.75} />
-            <span>SIMBA buoys</span>
-          </label>
-        </div>
-
-        <div className="pt-1.5 border-t border-[var(--border-hairline)] grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            onClick={() => flyTo(STUDY_CENTER, 13.6)}
-            className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
-          >
-            <Compass className="w-3 h-3 text-[var(--accent-blue)]" strokeWidth={1.75} />
-            <span>Study grid</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => flyTo([-104.99, 69.102], 11.2)}
-            className="flex items-center justify-center gap-1 min-h-[34px] rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] text-[var(--ink-primary)] hover:bg-[var(--bg-inset)] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] cursor-pointer"
-          >
-            <MapPin className="w-3 h-3 text-[var(--accent-signal)]" strokeWidth={1.75} />
-            <span>Full bay</span>
-          </button>
+        {/* Bottom-Left Floating Legend on Tablet/Desktop (sm+) */}
+        <div className="hidden sm:block absolute bottom-4 left-4 z-10 hud-glass px-4 py-3 max-w-[340px] space-y-2">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#64748b]" /> Control
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e5482b]" /> Flood-Dec
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#0075eb]" /> Flood-Jan
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#7c3aed]" /> Flood-DF
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00b4d8]" /> Flood-JF
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full border-2 border-[#f7c948]" /> SIMBA
+            </span>
+          </div>
+          <p className="text-[11px] text-[var(--ink-muted)] leading-snug">
+            Anchored at <span className="font-mono text-[var(--ink-secondary)] tabular-nums">69.1°N, 105°W</span>.
+            Internal positions of the 11 circular plots are schematic because the public CSVs omit
+            per-borehole GPS.
+          </p>
         </div>
       </div>
 
-      {/* Bottom-Left Floating Legend + Schematic Disclaimer */}
-      <div className="absolute bottom-4 left-4 z-10 hud-glass px-4 py-3 max-w-[340px] space-y-2">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
+      {/* Compact Below-Map Legend on Mobile (< sm) so the map canvas stays clean */}
+      <div className="sm:hidden hud-panel px-4 py-3 space-y-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium">
           <span className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#64748b]" /> Control
           </span>
@@ -553,8 +615,7 @@ export default function CambridgeBayMap({
         </div>
         <p className="text-[11px] text-[var(--ink-muted)] leading-snug">
           Anchored at <span className="font-mono text-[var(--ink-secondary)] tabular-nums">69.1°N, 105°W</span>.
-          Internal positions of the 11 circular plots are schematic because the public CSVs omit
-          per-borehole GPS.
+          Plot positions are schematic (public CSVs omit per-borehole GPS).
         </p>
       </div>
     </div>

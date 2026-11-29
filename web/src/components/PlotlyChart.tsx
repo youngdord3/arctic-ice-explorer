@@ -26,6 +26,7 @@ export default function PlotlyChart({
     let cancelled = false;
     let plotlyModule: typeof import("plotly.js-cartesian-dist-min").default | null = null;
 
+    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
     const isDark = theme === "dark";
     const textColor = isDark ? "#c7cfd9" : "#434e59";
     const gridColor = isDark ? "rgba(255,255,255,0.08)" : "rgba(22, 27, 32, 0.08)";
@@ -39,18 +40,28 @@ export default function PlotlyChart({
         gridcolor: gridColor,
         linecolor: axisLineColor,
         zerolinecolor: gridColor,
-        tickfont: { family: "JetBrains Mono, monospace", size: 11, color: textColor },
-        titlefont: { family: "Inter, system-ui, sans-serif", size: 12, color: textColor },
+        tickfont: { family: "JetBrains Mono, monospace", size: isMobile ? 10 : 11, color: textColor },
+        titlefont: { family: "Inter, system-ui, sans-serif", size: isMobile ? 11 : 12, color: textColor },
         ...base,
       };
     };
+
+    const rawMargin = (layout.margin ?? {}) as Record<string, number | undefined>;
+    const adaptedMargin = isMobile
+      ? {
+          t: Math.min(rawMargin.t ?? 24, 24),
+          r: layout.yaxis2 ? 44 : Math.min(rawMargin.r ?? 16, 48),
+          b: Math.max(rawMargin.b ?? 52, 56),
+          l: Math.min(rawMargin.l ?? 52, 48),
+        }
+      : layout.margin;
 
     const themedLayout: PlotlyLayout = {
       paper_bgcolor: "rgba(0,0,0,0)",
       plot_bgcolor: "rgba(0,0,0,0)",
       font: {
         family: "Inter, system-ui, sans-serif",
-        size: 12,
+        size: isMobile ? 11 : 12,
         color: textColor,
       },
       hoverlabel: {
@@ -63,6 +74,7 @@ export default function PlotlyChart({
         },
       },
       ...layout,
+      ...(adaptedMargin ? { margin: adaptedMargin } : {}),
       xaxis: mergeAxis(layout.xaxis),
       yaxis: mergeAxis(layout.yaxis),
       ...(layout.yaxis2 ? { yaxis2: mergeAxis(layout.yaxis2) } : {}),
@@ -75,6 +87,7 @@ export default function PlotlyChart({
       await plotlyModule.react(containerRef.current, data, themedLayout, {
         responsive: true,
         displaylogo: false,
+        displayModeBar: isMobile ? false : "hover",
         modeBarButtonsToRemove: ["lasso2d", "select2d", "autoScale2d"],
         toImageButtonOptions: {
           format: "png",
@@ -95,5 +108,5 @@ export default function PlotlyChart({
     };
   }, [data, layout, config, filename, theme]);
 
-  return <div ref={containerRef} className={className ?? "w-full h-[460px]"} />;
+  return <div ref={containerRef} className={className ?? "w-full h-[380px] sm:h-[460px]"} />;
 }

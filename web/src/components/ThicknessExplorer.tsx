@@ -284,7 +284,7 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-9 hud-panel p-6">
+        <div className="lg:col-span-9 hud-panel p-4 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
             <div>
               <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
@@ -312,12 +312,12 @@ export default function ThicknessExplorer({ analysis }: { analysis: ThicknessAna
               data={traces}
               layout={layout}
               filename="cambridge-bay-thickness-poly2"
-              className="w-full h-[500px]"
+              className="w-full h-[360px] sm:h-[500px]"
             />
           </div>
         </div>
 
-        <aside className="lg:col-span-3 hud-panel p-6 space-y-5">
+        <aside className="lg:col-span-3 hud-panel p-4 sm:p-6 space-y-5">
           <div>
             <h3 className="font-display text-base font-bold text-[var(--ink-primary)]">
               Treatment groups

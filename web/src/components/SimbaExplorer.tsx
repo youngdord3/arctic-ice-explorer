@@ -171,13 +171,13 @@ export default function SimbaExplorer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 bg-[var(--bg-elevated)] p-1 rounded-full border border-[var(--border-hairline)]">
+        <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 bg-[var(--bg-elevated)] p-1 rounded-full border border-[var(--border-hairline)] w-full sm:w-auto">
           {(["winter", "melt", "full"] as const).map((m) => (
             <button
               key={m}
               type="button"
               onClick={() => setRangeMode(m)}
-              className={`min-h-[34px] px-3.5 rounded-full text-xs font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
+              className={`min-h-[36px] px-3 sm:px-3.5 rounded-full text-xs font-medium cursor-pointer transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.96] ${
                 rangeMode === m
                   ? "bg-[var(--ink-primary)] text-[var(--bg-surface)] shadow-sm"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
@@ -223,7 +223,7 @@ export default function SimbaExplorer() {
         })}
       </div>
 
-      <div className="hud-panel p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div className="hud-panel p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
             <span className="font-semibold text-[var(--ink-primary)]">{buoy.filename}</span>
@@ -258,7 +258,7 @@ export default function SimbaExplorer() {
         )}
       </div>
 
-      <section className="hud-panel p-6">
+      <section className="hud-panel p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Vertical temperature field ({buoy.id}, channels 0–239)
@@ -271,11 +271,11 @@ export default function SimbaExplorer() {
           data={heatmapTraces}
           layout={heatmapLayout}
           filename={`simba-heatmap-${buoy.id}`}
-          className="w-full h-[460px]"
+          className="w-full h-[340px] sm:h-[460px]"
         />
       </section>
 
-      <section className="hud-panel p-6">
+      <section className="hud-panel p-4 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
           <h2 className="font-display text-base font-bold text-[var(--ink-primary)]">
             Channel 240: external ambient air temperature
@@ -304,7 +304,7 @@ export default function SimbaExplorer() {
             ],
           }}
           filename={`simba-air-ch240-${buoy.id}`}
-          className="w-full h-[210px]"
+          className="w-full h-[200px] sm:h-[210px]"
         />
       </section>
 
