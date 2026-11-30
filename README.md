@@ -2,7 +2,9 @@
 
 Open-source data pipeline and static web platform to inspect and reproduce the published results of the **Real Ice 2024/25 Cambridge Bay** sea-ice artificial flooding field campaign (Nunavut, Canada).
 
-> **Status:** v1 complete (M0–M6 ready for deployment). Verified by **30 automated `pytest` checks** covering Table 2 thickness reproduction, drone luminance parity with the authors' script, SIMBA channel-240 separation, 59 salinity cores, and 57 file-level QA rules. See [`docs/methodology.md`](docs/methodology.md) and [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md).
+**Live Explorer:** https://arctic-ice-explorer.vercel.app/
+
+> **Status:** v1 deployed live on Vercel (M0–M6 complete). Verified by **30 automated `pytest` checks** covering Table 2 thickness reproduction, drone luminance parity with the authors' script, SIMBA channel-240 separation, 59 salinity cores, and 57 file-level QA rules. See [`docs/methodology.md`](docs/methodology.md) and [`PIANO_PROGETTO.md`](PIANO_PROGETTO.md).
 
 ## What it reproduces
 
