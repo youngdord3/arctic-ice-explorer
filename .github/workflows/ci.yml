@@ -28,12 +28,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: data/raw
-          key: zenodo-19120738-v1-${{ hashFiles('pipeline/src/fetch_zenodo.py') }}
+          key: zenodo-19120738-v1
+          restore-keys: |
+            zenodo-19120738-
 
       - name: Fetch and verify Zenodo dataset (videos skipped)
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
         run: python pipeline/src/fetch_zenodo.py
 
-      - name: Run pytest reproducibility & QA suite (30 checks)
+      - name: Run pytest reproducibility & QA suite
         run: python -m pytest -c pipeline/pyproject.toml pipeline/tests -v
 
   web-build:
