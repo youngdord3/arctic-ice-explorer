@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T19:17:24+00:00",
+  "generated_at": "2026-12-18T08:17:49+00:00",
   "metadata": {
     "zenodo_doi": "10.5281/zenodo.19120738",
     "paper_doi": "10.1029/2025EF007894",
@@ -267,7 +267,7 @@
       "may_unmatched_n": 0,
       "may_snow_mean_cm": 24.54,
       "simba_file": "SIMBA4_C1.nc",
-      "note": "Unflooded control plot. SIMBA4_C1.nc filename vs paper C1/C2 discrepancy flagged in QA."
+      "note": "Unflooded control plot. SIMBA4_C1.nc filename matches README_data.docx and Figure 12 caption (Data & Methods C1/C2 swap flagged in QA)."
     },
     {
       "area": "C2",
@@ -282,7 +282,7 @@
       "may_unmatched_n": 0,
       "may_snow_mean_cm": 24.0,
       "simba_file": "SIMBA2_C2.nc",
-      "note": "Melt-pond drained on 2025-05-29 (12 x 5 cm boreholes). SIMBA2_C2.nc filename vs paper C1/C2 discrepancy flagged in QA."
+      "note": "Melt-pond drained on 2025-05-29 (12 x 5 cm boreholes). SIMBA2_C2.nc filename matches README_data.docx and Figure 12 caption (Data & Methods C1/C2 swap flagged in QA)."
     },
     {
       "area": "C3",

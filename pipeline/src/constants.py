@@ -144,7 +144,8 @@ SIMBA_SPECS: tuple[SimbaSpec, ...] = (
         readme_end="2025-02-10",
         note=(
             "README specifies 2025-01-25 to 2025-02-10 (pre/post-placement records present). "
-            "Note discrepancy: manuscript text attributes the Jan–Feb wildlife-damaged SIMBA to C2."
+            "Filename matches README_data.docx and Figure 12 caption; Data & Methods text swaps C1/C2 "
+            "(likely manuscript typo per author correspondence, pending team confirmation)."
         ),
     ),
     SimbaSpec(
@@ -179,7 +180,8 @@ SIMBA_SPECS: tuple[SimbaSpec, ...] = (
         readme_end="2025-07-01",
         note=(
             "Relocated SIMBA2; README specifies 2025-05-15 to 2025-07-01 (pre-placement records present). "
-            "Note discrepancy: manuscript text describes R3 SIMBA relocation to C1."
+            "Filename matches README_data.docx and Figure 12 caption; Data & Methods text swaps C1/C2 "
+            "(likely manuscript typo per author correspondence, pending team confirmation)."
         ),
     ),
 )

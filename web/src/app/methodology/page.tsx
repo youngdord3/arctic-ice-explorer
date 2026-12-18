@@ -84,14 +84,18 @@ export default function MethodologyPage() {
           <li>
             Relative luminance is not physical broadband albedo. Values derive from
             gamma-linearized DJI FC9113 RGB orthomosaics baselined to <code>S.CTR = 100</code>. On{" "}
-            <code>2025-07-04</code>, the <code>Jan+Feb</code> column is 100% NaN in the source CSV.
+            <code>2025-07-04</code>, the <code>Jan+Feb</code> column is 100% NaN in the source CSV;
+            a dataset author confirmed this is expected due to partial drone flight coverage leaving
+            the Jan+Feb sector uncovered that day.
           </li>
           <li>
             In the SIMBA NetCDF files, channel index 240 records external ambient air temperature
             and is plotted separately from the 240-thermistor vertical string. Official Zenodo
             filenames (<code>SIMBA4_C1.nc</code> in Jan–Feb, <code>SIMBA2_C2.nc</code> in May–Jul)
-            are kept unchanged while noting that the manuscript text swaps <code>C1</code> and{" "}
-            <code>C2</code>.
+            match <code>README_data.docx</code> and the paper&apos;s Figure 12 caption; author
+            correspondence indicates the swapped <code>C1</code>/<code>C2</code> labels in the{" "}
+            <em>Data and Methods</em> paragraph are a likely manuscript typo (pending team
+            confirmation).
           </li>
           <li>
             Reconciled totals match the paper: 1,040 ice thickness measurements, 923 paired snow

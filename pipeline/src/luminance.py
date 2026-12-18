@@ -61,7 +61,7 @@ KEY_EVENTS = [
     },
     {
         "date_iso": "2025-07-04",
-        "label": "QA gap: Jan+Feb histogram 100% NaN on this date",
+        "label": "Expected coverage gap: Jan+Feb 100% NaN (partial drone coverage, confirmed by author)",
         "kind": "qa",
     },
 ]

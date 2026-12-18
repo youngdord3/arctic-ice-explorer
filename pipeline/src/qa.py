@@ -556,6 +556,9 @@ def check_luminance(raw_dir: Path = RAW_DATA_DIR) -> tuple[list[QAFinding], list
                 continue
             series = pd.to_numeric(raw_df[col], errors="coerce")
             if series.isna().all():
+                is_confirmed_jul4_gap = (
+                    path.name == "20250704_histogram.csv" and col == "Jan+Feb_perc"
+                )
                 findings.append(
                     QAFinding(
                         file=path.name,
@@ -563,8 +566,13 @@ def check_luminance(raw_dir: Path = RAW_DATA_DIR) -> tuple[list[QAFinding], list
                         column=col,
                         value="100% NaN",
                         rule="histogram_group_missing_for_date",
-                        severity="warning",
-                        message=f"Active luminance group '{col}' is completely empty (NaN) in {path.name}.",
+                        severity="info" if is_confirmed_jul4_gap else "warning",
+                        message=(
+                            "Active luminance group 'Jan+Feb_perc' is completely empty (NaN) in 20250704_histogram.csv. "
+                            "Confirmed expected by dataset author: partial drone flight coverage on 2025-07-04 left the Jan+Feb sector uncovered."
+                            if is_confirmed_jul4_gap
+                            else f"Active luminance group '{col}' is completely empty (NaN) in {path.name}."
+                        ),
                     )
                 )
                 continue
@@ -699,8 +707,9 @@ def check_simba(raw_dir: Path = RAW_DATA_DIR) -> tuple[list[QAFinding], list[Tra
                 rule="simba_c1_c2_paper_discrepancy",
                 severity="warning",
                 message=(
-                    "Manuscript text states the Jan-Feb wildlife-damaged SIMBA was in C2 and R3 moved to C1 in May, "
-                    "whereas Zenodo filenames and README_data.docx label them SIMBA4_C1.nc (Jan-Feb) and SIMBA2_C2.nc (May-Jul)."
+                    "Manuscript Data & Methods text states the Jan-Feb wildlife-damaged SIMBA was in C2 and R3 moved to C1 in May, "
+                    "whereas Zenodo filenames, README_data.docx, and the paper's Figure 12 caption label them SIMBA4_C1.nc (Jan-Feb) and SIMBA2_C2.nc (May-Jul). "
+                    "Author correspondence indicates a likely typo in Data & Methods (pending team confirmation)."
                 ),
             )
         )
@@ -729,7 +738,7 @@ def check_readme(raw_dir: Path = RAW_DATA_DIR) -> list[QAFinding]:
                 value="Note in the paper we don't include",
                 rule="readme_truncated_sentence",
                 severity="info",
-                message="Official README contains a truncated sentence under Ice_snow_data.csv (likely referring to the 11 snow-only rows on 20-May-25).",
+                message="Official README contains a truncated sentence under Ice_snow_data.csv (likely referring to the 11 snow-only rows on 20-May-25); noted by dataset author for future revision.",
             )
         )
     if "histrogram" in text.lower():

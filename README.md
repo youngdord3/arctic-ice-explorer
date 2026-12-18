@@ -30,7 +30,7 @@ Built with Next.js 15 (`output: "export"`, zero backend), TypeScript, Tailwind C
 | `/simba/` | SIMBA 2D Thermal | 5 NetCDF thermistor strings (4 physical buoys) with external ambient air channel 240 isolated |
 | `/salinity/` | Salinity Core Profiler | Vertical depth profiles by treatment (±1 SD) plus interactive table of all 59 ice cores |
 | `/qa/` | Data Quality Audit | 57 traceable findings with 1-based source CSV line numbers, 12 logged transformations, CSV/JSON downloads |
-| `/methodology/` | Methodology & Caveats | Statistical guardrails, licensing, and documented discrepancies (`C1`/`C2` swap, `2025-07-04` NaN column) |
+| `/methodology/` | Methodology & Caveats | Statistical guardrails, licensing, and documented caveats & author clarifications (SIMBA Fig. 12 alignment, `2025-07-04` partial drone coverage) |
 
 ## Quick start
 

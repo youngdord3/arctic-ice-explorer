@@ -97,9 +97,10 @@ def analyze_simba(raw_dir: Path = RAW_DATA_DIR, depth_stride: int = 2) -> dict[s
                 "ambient air temperature sensor and is plotted separately."
             ),
             "discrepancy_note": (
-                "Manuscript text attributes the Jan–Feb wildlife-damaged buoy to C2 and the relocated "
-                "buoy to C1, whereas Zenodo filenames and README_data.docx label them SIMBA4_C1.nc "
-                "(Jan–Feb) and SIMBA2_C2.nc (May–Jul). Official filenames are preserved verbatim."
+                "Zenodo filenames and README_data.docx label them SIMBA4_C1.nc (Jan–Feb) and "
+                "SIMBA2_C2.nc (May–Jul), consistent with the paper's Figure 12 caption. "
+                "The Data & Methods paragraph instead swaps C1 and C2 (likely a manuscript typo "
+                "per author correspondence, pending team confirmation). Official filenames are preserved verbatim."
             ),
             "reference_isotherm_c": -0.5,
             "sensitivity_isotherms_c": [-0.2, -0.5, -1.0, -1.5],

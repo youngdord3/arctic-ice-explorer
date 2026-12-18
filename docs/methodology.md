@@ -87,7 +87,7 @@ During the May survey (`2025-05-03` to `2025-05-15`), grid boreholes inside trea
 - **File count:** `45` daily CSV files spanning `2025-02-17` to `2025-07-07` (`100` luminance bins `0..99` per file).
 - **Column-order variation:** Two distinct column orderings exist across the 45 files (`Jan+Feb` and `Dec+Jan (NEXP)` swap positions). All loaders read columns strictly by name.
 - **Empty columns:** `Dec+Jan (NEXP)` and `Dec+Jan+Feb (NEXP)` (`_cumul` and `_perc`) are 100% `NaN` in all files.
-- **Single-day missing group:** `20250704_histogram.csv` has 100% `NaN` for `Jan+Feb_cumul` and `Jan+Feb_perc` (outside the authors' May 23 – July 3 plot window, flagged explicitly by `qa.py`).
+- **Single-day missing group (confirmed expected):** `20250704_histogram.csv` has 100% `NaN` for `Jan+Feb_cumul` and `Jan+Feb_perc` (outside the authors' May 23 – July 3 plot window, flagged as informational by `qa.py`). Dataset author Tommaso Di Gioacchino confirmed on 2026-12-17 that this is not a data error: partial drone flight coverage on 2025-07-04 left the `Jan+Feb` sector uncovered.
 - **Original author algorithm (`relative_luminance_code.py`):**
   1. For each daily file and treatment group (`S.CTR`, `CTR`, `Dec`, `Jan`, `Dec+Feb`, `Jan+Feb`), compute weighted mean luminance bin: $\bar{L} = \sum_{b=0}^{99} b \cdot p_b / \sum_{b=0}^{99} p_b$.
   2. Normalize relative to supercontrol (`S.CTR`): $L_{\text{rel}} = (\bar{L}_{\text{group}} / \bar{L}_{\text{S.CTR}}) \times 100$.
@@ -111,8 +111,9 @@ During the May survey (`2025-05-03` to `2025-05-15`), grid boreholes inside trea
   - `SIMBA5_R7.nc`: raw `2025-01-18` → `2025-07-01` (`656` steps, `91` NaNs)
   - `SIMBA2_C2.nc`: raw `2025-04-30` → `2025-06-30` (`241` steps, `0` NaNs) | **README active window: `2025-05-15` → `2025-07-01`**
 - **Documented labeling discrepancy (`C1` vs `C2`):**
-  - The *Earth's Future* manuscript states that the Jan–Feb wildlife-damaged SIMBA was installed in **`C2`** and that the `R3` SIMBA was relocated to **`C1`** in mid-May.
-  - Conversely, both the Zenodo NetCDF filenames and `README_data.docx` label the Jan–Feb file **`SIMBA4_C1.nc`** and the May–Jul relocated file **`SIMBA2_C2.nc`**.
+  - The *Earth's Future* *Data and Methods* text states that the Jan–Feb wildlife-damaged SIMBA was installed in **`C2`** and that the `R3` SIMBA was relocated to **`C1`** in mid-May.
+  - Conversely, the Zenodo NetCDF filenames, `README_data.docx`, and the paper's **Figure 12 caption** label the Jan–Feb file **`SIMBA4_C1.nc`** and the May–Jul relocated file **`SIMBA2_C2.nc`**.
+  - **Author correspondence (2026-12-17):** Tommaso Di Gioacchino noted that the Zenodo filenames align with the Figure 12 caption and that the *Data and Methods* SIMBA paragraph likely contains a typo (forwarded to the team for confirmation).
   - **Policy in this codebase:** Follow the official Zenodo filenames and `README_data.docx` windows verbatim, and surface this discrepancy explicitly in the QA report and UI rather than silently renaming files.
 - **Ablation / melt-rate threshold (M4 Phase B):** Reference isotherm **`-0.5 °C`**, with sensitivity analysis across **`-0.2 °C` to `-1.5 °C`**, implemented only after Phase A temperature visualization is verified.
 

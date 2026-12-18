@@ -287,12 +287,23 @@ export default function LuminanceExplorer() {
         />
       </section>
 
-      {missingOnDay.length > 0 && (
-        <div className="hud-panel px-5 py-3 text-xs font-mono text-[var(--accent-signal)] bg-[var(--accent-signal-soft)]">
-          On {currentDate} ({currentHist?.source_file}), {missingOnDay.join(", ")} is 100% NaN in
-          the source Zenodo CSV.
-        </div>
-      )}
+      {missingOnDay.length > 0 &&
+        (currentDate === "2025-07-04" &&
+        missingOnDay.length === 1 &&
+        missingOnDay[0] === "Jan+Feb" ? (
+          <div className="hud-panel px-5 py-3 text-xs text-[var(--ink-secondary)] bg-[var(--bg-elevated)]">
+            On <span className="font-mono">{currentDate}</span> (
+            <span className="font-mono">{currentHist?.source_file}</span>),{" "}
+            <span className="font-mono">Jan+Feb</span> is 100% NaN in the source Zenodo CSV —
+            confirmed expected by a dataset author (partial drone coverage on that flight left the
+            Jan+Feb sector uncovered).
+          </div>
+        ) : (
+          <div className="hud-panel px-5 py-3 text-xs font-mono text-[var(--accent-signal)] bg-[var(--accent-signal-soft)]">
+            On {currentDate} ({currentHist?.source_file}), {missingOnDay.join(", ")} is 100% NaN in
+            the source Zenodo CSV.
+          </div>
+        ))}
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="hud-panel p-4 sm:p-6">

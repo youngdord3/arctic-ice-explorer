@@ -47,6 +47,19 @@ def test_run_qa_on_real_dataset(tmp_path: Path) -> None:
     }
     assert expected_rules.issubset(rules)
 
+    jul4_findings = [
+        f
+        for f in report.findings
+        if f.rule == "histogram_group_missing_for_date" and f.file == "20250704_histogram.csv"
+    ]
+    assert len(jul4_findings) == 1
+    assert jul4_findings[0].severity == "info"
+    assert "partial drone" in jul4_findings[0].message.lower()
+
+    simba_discrepancy = [f for f in report.findings if f.rule == "simba_c1_c2_paper_discrepancy"]
+    assert len(simba_discrepancy) == 1
+    assert "Figure 12" in simba_discrepancy[0].message
+
     # JSON and CSV outputs must be valid and non-empty
     json_path = tmp_path / "qa_report.json"
     csv_path = tmp_path / "qa_findings.csv"

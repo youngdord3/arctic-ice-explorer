@@ -322,9 +322,9 @@ def analyze_thickness(raw_dir: Path = RAW_DATA_DIR) -> dict[str, object]:
 
             note = None
             if area == "C2":
-                note = "Melt-pond drained on 2025-05-29 (12 x 5 cm boreholes). SIMBA2_C2.nc filename vs paper C1/C2 discrepancy flagged in QA."
+                note = "Melt-pond drained on 2025-05-29 (12 x 5 cm boreholes). SIMBA2_C2.nc filename matches README_data.docx and Figure 12 caption (Data & Methods C1/C2 swap flagged in QA)."
             elif area == "C1":
-                note = "Unflooded control plot. SIMBA4_C1.nc filename vs paper C1/C2 discrepancy flagged in QA."
+                note = "Unflooded control plot. SIMBA4_C1.nc filename matches README_data.docx and Figure 12 caption (Data & Methods C1/C2 swap flagged in QA)."
 
             areas_payload.append(
                 {

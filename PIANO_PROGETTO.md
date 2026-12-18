@@ -384,10 +384,10 @@ arctic-ice-explorer/
 - [x] Perché le osservazioni di neve sono 934 nel CSV e 923 nel paper? → **Risolto:** 11 righe solo-neve (`Thickness = NaN`, `Point = Marker`) del `20-May-25` (`934 - 11 = 923`).
 - [x] Perché le carote identificabili sembrano 63 (`core_length` non nulli) e il paper ne cita 59? → **Risolto:** le carote uniche (`segment == 1`) sono esattamente **59**; i 63 valori non nulli sono solo `core_length` ripetuto su tutti i segmenti delle prime 10 carote.
 - [x] I sensori SIMBA sono numerati dall'alto verso il basso? → **Risolto:** sì, indici `0..239` top-down (aria → neve → ghiaccio → oceano), mentre l'indice **`240`** (241° canale) è il sensore di temperatura aria esterna e va separato!
-- [ ] Confermare con il team la frase troncata nel README (*"Note in the paper we don't include…"*) e lo scambio `C1`/`C2` tra testo del paper e nomi file `SIMBA4_C1.nc` / `SIMBA2_C2.nc`.
+- [~] Confermare con il team la frase troncata nel README (*"Note in the paper we don't include…"*) e lo scambio `C1`/`C2` tra testo del paper e nomi file `SIMBA4_C1.nc` / `SIMBA2_C2.nc`. → **Aggiornamento (17 dic 2026, Tommaso Di Gioacchino):** nota presa sulla frase troncata nel README; i nomi file su Zenodo risultano coerenti con la didascalia della **Figura 12** e il testo in *Data and Methods* contiene probabilmente un refuso (segnalazione girata al team per conferma finale).
 - [ ] La colonna `CTR` degli istogrammi corrisponde solo all'area C2 (come indicato nella legenda di `relative_luminance_code.py`)?
 - [ ] Come vanno interpretate le 3 righe `R2-R4` (`12-Dec-24`), i 2 `Reiced = 2` senza `DateReiced2` in `R7` e i `DateReiced` di dicembre in `R5`/`R7`?
-- [ ] Perché `Jan+Feb_perc` / `Jan+Feb_cumul` sono 100% `NaN` in `20250704_histogram.csv`?
+- [x] Perché `Jan+Feb_perc` / `Jan+Feb_cumul` sono 100% `NaN` in `20250704_histogram.csv`? → **Risolto (17 dic 2026, Tommaso Di Gioacchino):** nessun errore nei dati — quel giorno il volo del drone non ha coperto tutta l'area e la zona `Jan+Feb` è rimasta scoperta.
 
 ---
 
